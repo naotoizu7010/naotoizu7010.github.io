@@ -303,6 +303,79 @@ a.hp-news-row:hover .hp-news-arrow { color: var(--df-fg); transform: translateX(
 .hp-muted { font-size: 0.82em; color: var(--df-fg-mute); }
 .hp-gap { display: inline-block; width: 0.5em; }
 
+/* 用語の補足 (TermNote)。用語と「?」が別の行に分かれないようにする */
+.hp-term { white-space: nowrap; }
+.hp-note { position: relative; display: inline-block; margin-left: 2px; }
+.hp-note-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-family: var(--df-text);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--df-fg-mute);
+  vertical-align: 1px;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+/* 見た目は小さいまま、指で押せる範囲だけ広げる */
+.hp-note-btn::before { content: ''; position: absolute; inset: -12px; }
+.hp-note-btn:hover,
+.hp-note-btn[aria-expanded='true'] {
+  color: var(--df-paper);
+  background: var(--df-blue);
+  border-color: var(--df-blue);
+}
+.hp-note-btn:focus-visible { outline: 2px solid var(--df-blue); outline-offset: 3px; }
+.hp-note-bubble {
+  --note-shift: 0px; /* 画面端からはみ出すぶんのずらし量 (home-ui.ts が入れる) */
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 10px);
+  left: 50%;
+  width: min(280px, calc(100vw - 32px));
+  padding: 14px 16px;
+  border: 1px solid var(--df-line);
+  border-radius: 12px;
+  background: var(--df-paper);
+  box-shadow: var(--hp-shadow);
+  font-family: var(--df-text);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: var(--df-fg);
+  white-space: normal;
+  transform: translateX(calc(-50% + var(--note-shift)));
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.15s, visibility 0.15s;
+}
+/* 「?」を指す三角 */
+.hp-note-bubble::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: calc(50% - var(--note-shift));
+  width: 10px;
+  height: 10px;
+  border: solid var(--df-line);
+  border-width: 1px 0 0 1px;
+  background: var(--df-paper);
+  transform: translateX(-50%) rotate(45deg);
+}
+/* 「?」から吹き出しへマウスを移すあいだに閉じないよう、すき間を埋める */
+.hp-note-bubble::after { content: ''; position: absolute; inset: -12px 0 100%; }
+.hp-note-bubble a { margin-left: 0.5em; font-weight: 600; color: var(--df-blue); white-space: nowrap; }
+.hp-note.is-open .hp-note-bubble,
+html:not(.hp-js) .hp-note:is(:hover, :focus-within) .hp-note-bubble {
+  visibility: visible;
+  opacity: 1;
+}
+
 /* ---------------------------------------------------------------
    PERSONALITY — 濃色セクション
    --------------------------------------------------------------- */
