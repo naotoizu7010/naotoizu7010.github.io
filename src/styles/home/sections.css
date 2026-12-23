@@ -306,7 +306,7 @@ a.hp-news-row:hover .hp-news-arrow { color: var(--df-fg); transform: translateX(
 /* 用語の補足 (TermNote)。用語と「?」が別の行に分かれないようにする */
 .hp-term { white-space: nowrap; }
 /* 上付きに見せる。vertical-align だと行の高さが変わるので top でずらす */
-.hp-note { position: relative; top: -7px; display: inline-flex; margin-left: -3px; }
+.hp-note { position: relative; top: -4px; display: inline-flex; margin-left: -3px; }
 .hp-note-btn {
   position: relative;
   display: block;
@@ -334,7 +334,7 @@ a.hp-news-row:hover .hp-news-arrow { color: var(--df-fg); transform: translateX(
   --note-shift: 0px; /* 画面端からはみ出すぶんのずらし量 (home-ui.ts が入れる) */
   position: absolute;
   z-index: 5;
-  top: calc(100% + 17px);
+  top: calc(100% + 14px);
   left: 50%;
   width: min(280px, calc(100vw - 32px));
   padding: 14px 16px;
@@ -367,7 +367,7 @@ a.hp-news-row:hover .hp-news-arrow { color: var(--df-fg); transform: translateX(
   transform: translateX(-50%) rotate(45deg);
 }
 /* 「?」から吹き出しへマウスを移すあいだに閉じないよう、すき間を埋める */
-.hp-note-bubble::after { content: ''; position: absolute; inset: -19px 0 100%; }
+.hp-note-bubble::after { content: ''; position: absolute; inset: -16px 0 100%; }
 .hp-note-bubble a { margin-left: 0.5em; font-weight: 600; color: var(--df-blue); white-space: nowrap; }
 .hp-note.is-open .hp-note-bubble,
 html:not(.hp-js) .hp-note:is(:hover, :focus-within) .hp-note-bubble {
