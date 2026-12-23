@@ -5,9 +5,14 @@
    既存の docs/README.md の情報を構造化して使用。
    ---------------------------------------------------------------- */
 import Base from '../layouts/Base.astro';
+import CvLines from '../components/CvLines.astro';
 import ThemeSwitch from '../components/ThemeSwitch.astro';
-import { cv } from '../data/content.ts';
+import { cvAt } from '../data/content.ts';
 import '../styles/cv.css';
+
+// ビルドした日（日本時間）の CV を出す。CV_DATE を渡すと、その日の内容を先に確認できる
+const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' });
+const cv = cvAt(process.env.CV_DATE ?? today);
 ---
 
 <Base title="CV — 大泉直人 / Naoto Oizumi" description="大泉直人の学歴・職歴。">
@@ -18,7 +23,7 @@ import '../styles/cv.css';
         <ThemeSwitch />
       </div>
       <h1 class="cv-name">大泉直人 <span lang="en">Naoto Oizumi</span></h1>
-      <p class="cv-sub">last update: 2026/12/23</p>
+      <p class="cv-sub">last update: {cv.updated}</p>
     </header>
 
     <section class="cv-block">
@@ -27,7 +32,7 @@ import '../styles/cv.css';
         {cv.basic.map((b) => (
           <div class="cv-row">
             <dt>{b.k}</dt>
-            <dd>{b.v}</dd>
+            <dd>{'lines' in b ? <CvLines lines={b.lines} /> : b.v}</dd>
           </div>
         ))}
       </dl>
@@ -41,30 +46,34 @@ import '../styles/cv.css';
             <time>{e.period}</time>
             <div>
               <h3>
-                {e.href ? (
+                {e.lines ? (
+                  <a class="cv-lines-link" href={e.href} target="_blank" rel="noopener"><CvLines lines={e.lines} /></a>
+                ) : e.href ? (
                   <a href={e.href} target="_blank" rel="noopener">{e.title}</a>
                 ) : (
                   e.title
                 )}
               </h3>
               {e.role && <p class="cv-role">{e.role}</p>}
-              <p>
-                {'noteParts' in e ? (
-                  e.noteParts.map((part) => (
-                    part.href ? (
-                      <a href={part.href} target="_blank" rel="noopener">{part.text}</a>
-                    ) : (
-                      part.text
-                    )
-                  ))
-                ) : (
-                  e.note
-                )}
-                {'advisor' in e && (
-                  <span class="cv-advisor">（指導教員：{e.advisor}）</span>
-                )}
-              </p>
-              {'theme' in e && <p>{e.theme}</p>}
+              {(e.noteParts || e.note) && (
+                <p>
+                  {e.noteParts ? (
+                    e.noteParts.map((part) => (
+                      part.href ? (
+                        <a href={part.href} target="_blank" rel="noopener">{part.text}</a>
+                      ) : (
+                        part.text
+                      )
+                    ))
+                  ) : (
+                    e.note
+                  )}
+                  {e.advisor && (
+                    <span class="cv-advisor">（指導教員：{e.advisor}）</span>
+                  )}
+                </p>
+              )}
+              {e.theme && <p>{e.theme}</p>}
             </div>
           </li>
         ))}

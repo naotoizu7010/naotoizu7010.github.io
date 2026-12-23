@@ -155,13 +155,14 @@ html[data-pre-theme='dark'] {
   font-size: 17px;
   line-height: 1.45;
   letter-spacing: -0.005em;
-}
-
-/* 1行に入らないときは、まず所属の区切りで、それでも入らなければ空白の位置で改行する */
-.cv-title-part {
-  display: inline-block;
+  /* 単語の途中ではなく空白の位置で改行する */
   word-break: keep-all;
   overflow-wrap: anywhere;
+}
+
+/* 1行に入らないときは、まず所属の区切りで改行する */
+.cv-title-part {
+  display: inline-block;
 }
 
 .cv-events h3 a {
@@ -172,6 +173,29 @@ html[data-pre-theme='dark'] {
 
 .cv-events h3 a:hover {
   color: var(--cv-link-hover);
+  border-bottom-color: var(--cv-link-hover);
+}
+
+.cv-line {
+  display: block;
+}
+
+.cv-line-sub {
+  font-size: 12px;
+  color: var(--cv-fg-mute);
+}
+
+/* 行ごとに分かれるリンクは、下線を文字の側に引く */
+.cv-events h3 .cv-lines-link {
+  border-bottom: 0;
+}
+
+.cv-lines-link .cv-line-text {
+  border-bottom: 1px solid var(--cv-line);
+  transition: border-color 0.15s;
+}
+
+.cv-lines-link:hover .cv-line-text {
   border-bottom-color: var(--cv-link-hover);
 }
 
