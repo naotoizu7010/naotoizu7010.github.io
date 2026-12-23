@@ -5,6 +5,7 @@
    旧トップページと同じく、基本情報はAboutの中に置く。
    ---------------------------------------------------------------- */
 import { content } from '../../data/content.ts';
+import TermNote from './TermNote.astro';
 
 const C = content;
 ---
@@ -55,9 +56,11 @@ const C = content;
                           class:list={[
                             part.tone === 'muted' && 'hp-muted',
                             part.tone === 'gap' && 'hp-gap',
+                            part.note && 'hp-term',
                           ]}
                         >
                           {part.text}
+                          {part.note && <TermNote term={part.text.trim()} note={part.note} />}
                         </span>
                       ),
                     )

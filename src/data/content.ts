@@ -96,7 +96,15 @@ export const content = {
             href: 'https://www.aist.go.jp/aist_j/information/about_aist.html',
             tone: 'muted',
           },
-          { text: ' 連携大学院', tone: 'muted' },
+          {
+            text: ' 連携大学院',
+            tone: 'muted',
+            note: {
+              text: '大学外の研究機関で研究を行い、大学の学位を取得できる制度。',
+              href: 'https://www.aist.go.jp/aist_j/researcher/aboutus/pgs/',
+              cta: 'くわしく',
+            },
+          },
         ],
       },
       { k: '専門', v: '人流解析' },

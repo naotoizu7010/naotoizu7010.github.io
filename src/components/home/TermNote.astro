@@ -1,0 +1,28 @@
+---
+/* ----------------------------------------------------------------
+   src/components/home/TermNote.astro
+   用語の右上に置く小さな丸い「?」と、ホバー / タップで開く補足の吹き出し。
+   開閉と、画面端からはみ出さないための位置調整は scripts/home-ui.ts。
+   ---------------------------------------------------------------- */
+import type { TermNote } from '../../data/types.ts';
+
+interface Props {
+  term: string;
+  note: TermNote;
+}
+const { term, note } = Astro.props;
+const id = `note-${term}`;
+---
+
+<span class="hp-note">
+  <button class="hp-note-btn" type="button" aria-label={`${term}とは`} aria-expanded="false" aria-controls={id}>
+    {/* 文字の「?」はフォントによって中央からずれるので、図形で描く */}
+    <svg viewBox="0 0 14 14" aria-hidden="true">
+      <circle class="ring" cx="7" cy="7" r="6.5" />
+      <path class="mark" d="M5.2 5.35a1.8 1.8 0 1 1 2.65 1.6C7.25 7.3 7 7.6 7 8.25M7 10.3v.01" />
+    </svg>
+  </button>
+  <span class="hp-note-bubble" id={id}>
+    {note.text}<a href={note.href} target="_blank" rel="noopener" aria-label={`${term}について${note.cta}`}>{note.cta}</a>
+  </span>
+</span>

@@ -1,4 +1,11 @@
-export type TextPart = { text: string; href?: string; tone?: 'muted' | 'gap' };
+/* 用語の横の「?」から開く補足。text のあとに cta のリンクを続ける */
+export type TermNote = { text: string; href: string; cta: string };
+export type TextPart = {
+  text: string;
+  href?: string;
+  tone?: 'muted' | 'gap';
+  note?: TermNote; // href のない part にだけ付けられる
+};
 export type FactItem = { k: string; v: string; vParts?: TextPart[] };
 
 export type ResearchItem = {
