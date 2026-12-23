@@ -61,14 +61,6 @@ html[data-pre-theme='dark'] {
   text-transform: uppercase;
 }
 
-.cv-sub a {
-  color: inherit;
-}
-
-.cv-sub a:hover {
-  color: var(--cv-accent);
-}
-
 .cv-block {
   margin-top: 48px;
   padding-top: 32px;
@@ -192,6 +184,7 @@ html[data-pre-theme='dark'] {
   line-height: 1.7;
 }
 
+.cv-sub a,
 .cv-events p a,
 .cv-role a,
 .oldhp-text a,
@@ -204,6 +197,7 @@ html[data-pre-theme='dark'] {
   transition: color 0.15s, text-decoration-color 0.15s;
 }
 
+.cv-sub a:hover,
 .cv-events p a:hover,
 .cv-role a:hover,
 .oldhp-text a:hover,
