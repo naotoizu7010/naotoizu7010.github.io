@@ -18,7 +18,7 @@ import '../styles/cv.css';
         <ThemeSwitch />
       </div>
       <h1 class="cv-name">大泉直人 <span lang="en">Naoto Oizumi</span></h1>
-      <p class="cv-sub">last update: 2026/5/19</p>
+      <p class="cv-sub">last update: 2026/12/23</p>
     </header>
 
     <section class="cv-block">
@@ -27,17 +27,7 @@ import '../styles/cv.css';
         {cv.basic.map((b) => (
           <div class="cv-row">
             <dt>{b.k}</dt>
-            <dd>
-              {b.k === '所属' ? (
-                <>
-                  筑波大学 理工学群 社会工学類
-                  <br class="cv-mobile-break" />
-                  学部4年
-                </>
-              ) : (
-                b.v
-              )}
-            </dd>
+            <dd>{b.v}</dd>
           </div>
         ))}
       </dl>
@@ -70,7 +60,11 @@ import '../styles/cv.css';
                 ) : (
                   e.note
                 )}
+                {'advisor' in e && (
+                  <span class="cv-advisor">（指導教員：{e.advisor}）</span>
+                )}
               </p>
+              {'theme' in e && <p>{e.theme}</p>}
             </div>
           </li>
         ))}
@@ -88,17 +82,14 @@ import '../styles/cv.css';
                 {'titleParts' in e ? (
                   e.titleParts.map((part, index) => (
                     <>
-                      {index > 0 && (
-                        <>
-                          <span class="cv-desktop-space"> </span>
-                          <br class="cv-mobile-break" />
-                        </>
-                      )}
-                      {part.href ? (
-                        <a href={part.href} target="_blank" rel="noopener">{part.text}</a>
-                      ) : (
-                        part.text
-                      )}
+                      {index > 0 && ' '}
+                      <span class="cv-title-part">
+                        {part.href ? (
+                          <a href={part.href} target="_blank" rel="noopener">{part.text}</a>
+                        ) : (
+                          part.text
+                        )}
+                      </span>
                     </>
                   ))
                 ) : e.href ? (

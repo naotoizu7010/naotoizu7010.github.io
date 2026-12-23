@@ -272,11 +272,12 @@ export const cv = {
       period: '2023.04 -',
       title: '筑波大学 理工学群 社会工学類',
       role: '経営工学主専攻',
-      note: '大西研究室 — 大規模スタジアムにおける人流解析',
+      note: '大規模人流データ解析研究室',
       noteParts: [
-        { text: '大西研究室', href: 'http://onishi-lab.jp/' },
-        { text: ' — 大規模スタジアムにおける人流解析' },
+        { text: '大規模人流データ解析研究室', href: 'http://onishi-lab.jp/' },
       ],
+      advisor: '大西正輝',
+      theme: '大規模スタジアムにおける人流解析',
       href: 'https://www.sk.tsukuba.ac.jp/College/index.php',
     },
   ],
@@ -308,7 +309,7 @@ export const cv = {
   ],
   affiliations: [
     {
-      name: '大西研究室 (産業技術総合研究所 人工知能研究センター 社会知能研究チーム)',
+      name: '大規模人流データ解析研究室 (産業技術総合研究所 人工知能研究センター 社会知能研究チーム)',
       href: 'http://onishi-lab.jp/',
       note: '連携大学院制度を使っています',
     },
