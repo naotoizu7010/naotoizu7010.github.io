@@ -401,9 +401,11 @@ const cvGraduate = {
   },
 };
 
-/* date は 'YYYY-MM-DD' */
+/* date は 'YYYY-MM-DD'。英語ページ（/en）の切り替えにも使う */
+export const isGraduateAt = (date: string) => date >= cvGraduate.from;
+
 export const cvAt = (date: string) =>
-  date >= cvGraduate.from ? cvGraduate.data : cv;
+  isGraduateAt(date) ? cvGraduate.data : cv;
 
 /* 業績データ — /research ページで使う。type ごとの見出しの下に新しい順で並べる */
 export const publications: Publication[] = [

@@ -118,6 +118,27 @@ html[data-pre-theme='dark'] {
   font-size: 16px;
 }
 
+/* 英語ページの大学院の所属。間に挟む学術院・研究群を小さく薄くする */
+.en-affiliation-sub {
+  display: block;
+  margin: 2px 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--cv-fg-mute);
+}
+
+/* 1行に入らないときは、まず名称の区切りで改行する */
+.en-part {
+  display: inline-block;
+}
+
+/* スマホでは1つの名称も1行に入らないので、区切らずに続けて流す */
+@media (max-width: 460px) {
+  .en-part {
+    display: inline;
+  }
+}
+
 .cv-mobile-break {
   display: none;
 }
