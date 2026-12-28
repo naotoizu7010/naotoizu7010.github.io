@@ -125,6 +125,11 @@
   color: var(--cv-fg);
 }
 
+/* 学会誌に載った受賞要旨の掲載情報 */
+.pub-list .pub-award-abstract {
+  margin-top: 8px;
+}
+
 /* 業績一覧でも受賞した発表がひと目でわかるよう、賞名を赤で添える */
 .pub-list .pub-award {
   margin-top: 4px;

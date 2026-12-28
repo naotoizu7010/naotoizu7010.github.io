@@ -82,7 +82,13 @@ export type Publication = {
   inJapanese?: boolean; // 本文が日本語。英語ページで「(in Japanese)」を添える
   ja?: PublicationText; // 英語の業績では省略し、日本語ページでも en を使う
   en: PublicationText;
-  award?: { ja: string; en: string; href?: string };
+  award?: {
+    ja: string;
+    en: string;
+    href?: string;
+    // 学会誌などに載った受賞要旨。受賞欄にだけ出す。doi は「10.」から始まる本体
+    abstract?: { ja: string; en: string; doi: string; jstage?: string };
+  };
   links?: { ja: string; en: string; href: string }[];
   pdf?: string; // 論文PDFへのURL（またはサイト内のパス）
   jstage?: string; // J-STAGE の論文ページURL

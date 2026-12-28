@@ -101,7 +101,7 @@ const years = [...new Set(sorted.map(yearOf))];
         </a>
       </div>
       <h1 class="cv-name">Research</h1>
-      <p class="cv-sub">{t.lastUpdate}2026/11/2</p>
+      <p class="cv-sub">{t.lastUpdate}2026/12/28</p>
       <div class="pub-years" role="group" aria-label={t.yearFilter}>
         <button type="button" data-year="all" aria-pressed="true">{t.allYears}</button>
         {years.map((y) => (
@@ -212,6 +212,17 @@ const years = [...new Set(sorted.map(yearOf))];
                     <p>“{x.title}{x.subtitle && <><br />{x.subtitle}</>}”</p>
                   ) : (
                     <p>「{x.title}{x.subtitle && <><br />{x.subtitle}</>}」</p>
+                  )}
+                  {award.abstract && (
+                    <>
+                      <p class="pub-award-abstract">{award.abstract[lang]}</p>
+                      <p class="pub-links">
+                        <a href={doiUrl(award.abstract.doi)} target="_blank" rel="noopener">DOI: {award.abstract.doi}</a>
+                        {award.abstract.jstage && (
+                          <a href={award.abstract.jstage} target="_blank" rel="noopener">J-STAGE</a>
+                        )}
+                      </p>
+                    </>
                   )}
                 </div>
               </li>
