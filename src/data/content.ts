@@ -52,8 +52,8 @@ export const content = {
   news: [
     {
       date: '2026-12-22',
-      tag: 'AWARD',
-      accent: 'red',
+      tag: 'PAPER',
+      accent: 'green',
       title: '地理情報システム学会大会優秀発表賞の受賞要旨が『GIS－理論と応用』34巻3号に公開されました',
       href: '/research/#award-gisa2026',
     },
