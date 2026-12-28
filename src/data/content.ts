@@ -385,6 +385,7 @@ export const publications: Publication[] = [
       place: 'Institute of Science Tokyo, Ookayama Campus',
       period: 'Oct. 31–Nov. 1, 2026',
     },
+    pdfOnRequest: true,
     // 賞の公式な英語名は見つからないため、英語は自前の訳
     award: {
       ja: '大会優秀発表賞',
@@ -395,6 +396,7 @@ export const publications: Publication[] = [
         en: 'Abstract: Theory and Applications of GIS, Vol. 34, No. 3, p. 54, published Dec. 22, 2026 (in Japanese)',
         doi: '10.5638/thagis.34.3.6',
         jstage: 'https://www.jstage.jst.go.jp/article/thagis/34/3/34_34.3.6/_article/-char/ja',
+        pdf: 'https://www.jstage.jst.go.jp/article/thagis/34/3/34_34.3.6/_pdf/-char/ja',
       },
     },
     links: [

@@ -7,6 +7,8 @@
    データは src/data/content.ts の publications、見た目は cv.css を共有。
    ---------------------------------------------------------------- */
 import Base from '../layouts/Base.astro';
+import DoiButton from './DoiButton.astro';
+import PdfLink from './PdfLink.astro';
 import { publications } from '../data/content.ts';
 import type { Publication } from '../data/content.ts';
 import type { Lang } from '../data/types';
@@ -32,8 +34,8 @@ const t = {
     yearFilter: '年で絞り込む',
     contact: '連絡先：',
     contactBody: '各 SNS の DM、または naoto-oizumi[at]aist.go.jp',
-    copyDoi: 'クリックでDOIのURLをコピー',
-    copied: 'コピーしました',
+    pdfOnRequest: 'PDFはお問い合わせください',
+    pdfAbstract: 'PDF（受賞要旨）',
   },
   en: {
     title: 'Research — Naoto Oizumi',
@@ -47,8 +49,8 @@ const t = {
     yearFilter: 'Filter by year',
     contact: 'Contact: ',
     contactBody: 'DM on social media, or naoto-oizumi[at]aist.go.jp',
-    copyDoi: 'Click to copy DOI URL',
-    copied: 'Copied!',
+    pdfOnRequest: 'Please contact me for the PDF',
+    pdfAbstract: 'PDF (Award abstract)',
   },
 }[lang];
 
@@ -75,8 +77,6 @@ const groups = sections
   .map((s) => ({ label: s[lang], items: sorted.filter((p) => p.type === s.type) }))
   .filter((g) => g.items.length > 0);
 const awards = sorted.filter((p) => p.award);
-
-const doiUrl = (doi: string) => `https://doi.org/${doi}`;
 
 const formatDate = (date: string) => date.replace('-', '.');
 const yearOf = (p: Publication) => p.date.slice(0, 4);
@@ -148,29 +148,16 @@ const years = [...new Set(sorted.map(yearOf))];
                         )}
                       </p>
                     )}
-                    {(p.pdf || p.jstage || p.doi) && (
+                    {(p.pdf || p.pdfOnRequest || p.award?.abstract?.pdf || p.jstage || p.doi) && (
                       <p class="pub-actions">
-                        {p.pdf && (
-                          <a class="pub-btn" href={p.pdf} target="_blank" rel="noopener">PDF</a>
+                        {(p.pdf || p.pdfOnRequest) && <PdfLink href={p.pdf} note={t.pdfOnRequest} />}
+                        {p.award?.abstract?.pdf && (
+                          <PdfLink href={p.award.abstract.pdf} label={t.pdfAbstract} />
                         )}
                         {p.jstage && (
                           <a class="pub-btn" href={p.jstage} target="_blank" rel="noopener">J-STAGE</a>
                         )}
-                        {p.doi && (
-                          <button
-                            type="button"
-                            class="pub-btn pub-doi"
-                            data-doi={doiUrl(p.doi)}
-                            data-copied={t.copied}
-                            aria-label={`DOI: ${doiUrl(p.doi)}（${t.copyDoi}）`}
-                          >
-                            DOI
-                            <span class="pub-doi-tip" aria-hidden="true">
-                              <span class="pub-doi-url">{doiUrl(p.doi)}</span>
-                              <span class="pub-doi-hint">{t.copyDoi}</span>
-                            </span>
-                          </button>
-                        )}
+                        {p.doi && <DoiButton doi={p.doi} lang={lang} />}
                       </p>
                     )}
                     {p.links && (
@@ -216,10 +203,11 @@ const years = [...new Set(sorted.map(yearOf))];
                   {award.abstract && (
                     <>
                       <p class="pub-award-abstract">{award.abstract[lang]}</p>
-                      <p class="pub-links">
-                        <a href={doiUrl(award.abstract.doi)} target="_blank" rel="noopener">DOI: {award.abstract.doi}</a>
+                      <p class="pub-actions">
+                        {award.abstract.pdf && <PdfLink href={award.abstract.pdf} />}
+                        <DoiButton doi={award.abstract.doi} lang={lang} />
                         {award.abstract.jstage && (
-                          <a href={award.abstract.jstage} target="_blank" rel="noopener">J-STAGE</a>
+                          <a class="pub-btn" href={award.abstract.jstage} target="_blank" rel="noopener">J-STAGE</a>
                         )}
                       </p>
                     </>
@@ -261,33 +249,4 @@ const years = [...new Set(sorted.map(yearOf))];
   };
 
   buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.year ?? 'all')));
-
-  // DOI ボタン。クリックで DOI の URL をコピーし、吹き出しを「コピーしました」に切り替える
-  document.querySelectorAll<HTMLButtonElement>('.pub-doi').forEach((btn) => {
-    const hint = btn.querySelector<HTMLElement>('.pub-doi-hint');
-    const original = hint?.textContent ?? '';
-    let timer: number | undefined;
-
-    btn.addEventListener('click', async () => {
-      const url = btn.dataset.doi ?? '';
-      try {
-        await navigator.clipboard.writeText(url);
-      } catch {
-        // clipboard API が使えない環境向けの予備
-        const ta = document.createElement('textarea');
-        ta.value = url;
-        document.body.append(ta);
-        ta.select();
-        document.execCommand('copy');
-        ta.remove();
-      }
-      btn.classList.add('is-copied');
-      if (hint) hint.textContent = btn.dataset.copied ?? '';
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        btn.classList.remove('is-copied');
-        if (hint) hint.textContent = original;
-      }, 1600);
-    });
-  });
 </script>

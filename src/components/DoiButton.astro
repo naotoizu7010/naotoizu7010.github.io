@@ -1,0 +1,79 @@
+---
+/* DOI のチップ。押すと DOI の URL をコピーし、吹き出しで知らせる。
+   見た目は research.css の .pub-btn / .pub-doi。アイコンは Lucide の copy と check */
+import type { Lang } from '../data/types';
+
+interface Props {
+  doi: string; // 「10.」から始まる DOI 本体
+  lang: Lang;
+}
+
+const { doi, lang } = Astro.props;
+const url = `https://doi.org/${doi}`;
+
+const t = {
+  ja: { copy: 'クリックでコピー', copied: 'DOIをコピーしました', failed: 'コピーできませんでした' },
+  en: { copy: 'Click to copy', copied: 'DOI copied', failed: 'Could not copy' },
+}[lang];
+---
+
+<span class="pub-tip-box pub-doi">
+  <button
+    type="button"
+    class="pub-btn"
+    data-doi={url}
+    data-copied={t.copied}
+    data-failed={t.failed}
+    aria-label={`DOI ${doi} ${t.copy}`}
+  >
+    DOI
+    <svg class="pub-doi-copy" viewBox="0 0 24 24" aria-hidden="true">
+      <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+    </svg>
+    <svg class="pub-doi-check" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20 6 9 17l-5-5"></path>
+    </svg>
+  </button>
+  <span class="pub-tip" role="status">{t.copy}</span>
+</span>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.pub-doi').forEach((root) => {
+    const btn = root.querySelector<HTMLButtonElement>('button')!;
+    const tip = root.querySelector<HTMLElement>('.pub-tip')!;
+    const original = tip.textContent ?? '';
+    let timer: number | undefined;
+
+    const copy = async (text: string) => {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        // clipboard API が使えない環境向けの予備
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        document.body.append(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        btn.focus({ preventScroll: true });
+        return ok;
+      }
+    };
+
+    btn.addEventListener('click', async () => {
+      const ok = await copy(btn.dataset.doi ?? '');
+      tip.textContent = (ok ? btn.dataset.copied : btn.dataset.failed) ?? '';
+      root.classList.add('is-notice');
+      root.classList.toggle('is-copied', ok);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        root.classList.remove('is-notice', 'is-copied');
+        // 吹き出しが消えきってから文言を戻す
+        timer = window.setTimeout(() => (tip.textContent = original), 200);
+      }, 1800);
+    });
+  });
+</script>

@@ -86,11 +86,12 @@ export type Publication = {
     ja: string;
     en: string;
     href?: string;
-    // 学会誌などに載った受賞要旨。受賞欄にだけ出す。doi は「10.」から始まる本体
-    abstract?: { ja: string; en: string; doi: string; jstage?: string };
+    // 学会誌などに載った受賞要旨。受賞欄に出し、pdf だけは業績一覧にもチップで出す。doi は「10.」から始まる本体
+    abstract?: { ja: string; en: string; doi: string; jstage?: string; pdf?: string };
   };
   links?: { ja: string; en: string; href: string }[];
   pdf?: string; // 論文PDFへのURL（またはサイト内のパス）
+  pdfOnRequest?: boolean; // PDFを公開していない業績で、問い合わせを案内する「PDF」チップを出す
   jstage?: string; // J-STAGE の論文ページURL
   doi?: string; // 「10.」から始まる DOI 本体。表示時に https://doi.org/ を付ける
 };
