@@ -1,0 +1,39 @@
+---
+/* PDF のチップ。href があれば新しいタブで開き、なければ note の案内を吹き出しで出す。
+   見た目は research.css の .pub-btn / .pub-tip。アイコンは Lucide の file-text */
+interface Props {
+  href?: string;
+  label?: string;
+  note?: string; // href がないときの案内（例:「PDFはお問い合わせください」）
+}
+
+const { href, label = 'PDF', note } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const attrs = href ? { href, target: '_blank', rel: 'noopener' } : { type: 'button', 'data-pdf-note': '' };
+---
+
+<span class="pub-tip-box">
+  <Tag class="pub-btn" {...attrs}>
+    {label}
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+      <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+      <path d="M10 9H8"></path>
+      <path d="M16 13H8"></path>
+      <path d="M16 17H8"></path>
+    </svg>
+  </Tag>
+  {!href && note && <span class="pub-tip" role="status">{note}</span>}
+</span>
+
+<script>
+  // ホバーのないスマホでも案内を読めるよう、押したときにもしばらく出す
+  document.querySelectorAll<HTMLButtonElement>('[data-pdf-note]').forEach((btn) => {
+    let timer: number | undefined;
+    btn.addEventListener('click', () => {
+      btn.parentElement?.classList.add('is-notice');
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => btn.parentElement?.classList.remove('is-notice'), 2400);
+    });
+  });
+</script>

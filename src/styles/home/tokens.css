@@ -9,6 +9,7 @@
   /* --- 配色: data-flow/core.css と同じ値 --- */
   --df-red: #E5374B;
   --df-blue: #2A56F0;
+  --df-green: #40B620;
   --df-bg: #F7F8FB;
   --df-paper: #FFFFFF;
   --df-fg: #0A0F1F;
@@ -48,6 +49,7 @@
 .hp-root[data-theme='dark'] {
   --df-red: #FF4E62;
   --df-blue: #5A7CFF;
+  --df-green: #66C54C;
   --df-bg: #060814;
   --df-paper: #101733;
   --df-fg: #ECEFFB;

@@ -44,8 +44,8 @@ export type LinkItem = {
 /* トップのお知らせ1件分。date は 'YYYY-MM-DD' で、新しい順に並べるのに使う */
 export type NewsItem = {
   date: string;
-  tag: string; // 'AWARD' 'TALK' 'MEDIA' 'UPDATE' など。英大文字で短く
-  accent?: 'red' | 'blue'; // タグの色。省略すると灰色
+  tag: string; // 'AWARD' 'PAPER' 'TALK' 'MEDIA' 'UPDATE' など。英大文字で短く
+  accent?: 'red' | 'blue' | 'green'; // タグの色。省略すると灰色
   title: string;
   href?: string; // 外部リンクは新しいタブで開く
 };
@@ -82,9 +82,16 @@ export type Publication = {
   inJapanese?: boolean; // 本文が日本語。英語ページで「(in Japanese)」を添える
   ja?: PublicationText; // 英語の業績では省略し、日本語ページでも en を使う
   en: PublicationText;
-  award?: { ja: string; en: string; href?: string };
+  award?: {
+    ja: string;
+    en: string;
+    href?: string;
+    // 学会誌などに載った受賞要旨。受賞欄に出し、pdf だけは業績一覧にもチップで出す。doi は「10.」から始まる本体
+    abstract?: { ja: string; en: string; doi: string; jstage?: string; pdf?: string };
+  };
   links?: { ja: string; en: string; href: string }[];
   pdf?: string; // 論文PDFへのURL（またはサイト内のパス）
+  pdfOnRequest?: boolean; // PDFを公開していない業績で、問い合わせを案内する「PDF」チップを出す
   jstage?: string; // J-STAGE の論文ページURL
   doi?: string; // 「10.」から始まる DOI 本体。表示時に https://doi.org/ を付ける
 };

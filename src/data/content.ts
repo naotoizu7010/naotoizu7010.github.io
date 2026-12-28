@@ -51,6 +51,13 @@ export const content = {
   /* News — ヒーロー直下のお知らせ。新しいものを上に足す。トップには先頭から5件まで出す */
   news: [
     {
+      date: '2026-12-22',
+      tag: 'PAPER',
+      accent: 'green',
+      title: '地理情報システム学会大会優秀発表賞の受賞要旨が『GIS－理論と応用』34巻3号に公開されました',
+      href: '/research/#award-gisa2026',
+    },
+    {
       date: '2026-11-01',
       tag: 'AWARD',
       accent: 'red',
@@ -378,8 +385,20 @@ export const publications: Publication[] = [
       place: 'Institute of Science Tokyo, Ookayama Campus',
       period: 'Oct. 31–Nov. 1, 2026',
     },
+    pdfOnRequest: true,
     // 賞の公式な英語名は見つからないため、英語は自前の訳
-    award: { ja: '大会優秀発表賞', en: 'Excellent Presentation Award', href: 'https://www.gisa-japan.org/awards/post.html' },
+    award: {
+      ja: '大会優秀発表賞',
+      en: 'Excellent Presentation Award',
+      href: 'https://www.gisa-japan.org/awards/post.html',
+      abstract: {
+        ja: '受賞要旨：「2026年度大会優秀発表賞・ポスターセッション賞要旨」，『GIS－理論と応用』，34巻3号，p.54，2026年12月22日公開',
+        en: 'Abstract: Theory and Applications of GIS, Vol. 34, No. 3, p. 54, published Dec. 22, 2026 (in Japanese)',
+        doi: '10.5638/thagis.34.3.6',
+        jstage: 'https://www.jstage.jst.go.jp/article/thagis/34/3/34_34.3.6/_article/-char/ja',
+        pdf: 'https://www.jstage.jst.go.jp/article/thagis/34/3/34_34.3.6/_pdf/-char/ja',
+      },
+    },
     links: [
       {
         ja: '関連：ホームゲーム来場者移動レポート（鹿島アントラーズ）',
