@@ -76,10 +76,11 @@ html[data-pre-theme='dark'] .hb-card {
   --slope: -3.4deg; /* セクション上端の斜めカットと同じ傾き */
   position: relative;
   z-index: 2;
-  padding: 32px 0 4px;
+  padding: 32px 0 24px;
   overflow-x: auto;
 }
 html.hp-js .hb-rail {
+  padding-bottom: 4px;
   overflow: visible;
   touch-action: pan-y;
   cursor: grab;
@@ -90,6 +91,9 @@ html.hp-js .hb-rail.is-dragging { cursor: grabbing; }
 .hb-track {
   display: flex;
   width: max-content;
+}
+/* JS なしの列は枠の中でスクロールするので、傾けると下が切れる */
+html.hp-js .hb-track {
   transform: rotateZ(var(--slope)) translate3d(var(--x, 0px), 0, 0);
   transform-origin: 50vw 50%;
 }

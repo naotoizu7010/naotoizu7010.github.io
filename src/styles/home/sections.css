@@ -128,22 +128,18 @@ a.hp-news-row:hover .hp-news-arrow { color: var(--df-fg); transform: translateX(
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: clamp(20px, 2vw, 32px);
 }
-/* 4枚のときは 4列 → 2×2 → 1列。3列 (3+1で1枚あまる) は挟まない。
-   860px からは間を 20→12px、カードの左右の余白を 28→16px に詰めて、
-   いちばん長いタイトル (Personality、107px) が収まる 680px まで4列を保つ。
+/* 3枚のときは 3列 → 1列。2列 (2+1で1枚あまる) は挟まない。
+   680px からは間とカードの左右の余白を詰めて、いちばん長いタイトルを1行に収める。
    タイトルの文言を変えたら見直す */
-.hp-cards--4 { grid-template-columns: repeat(4, 1fr); }
-@media (min-width: 680px) and (max-width: 860px) {
-  .hp-cards--4 { gap: clamp(12px, 4.44vw - 18.2px, 20px); }
-  .hp-cards--4 > .hp-card { padding-inline: clamp(16px, 6.67vw - 29.3px, 28px); }
+.hp-cards--3 { grid-template-columns: repeat(3, 1fr); }
+@media (min-width: 560.02px) and (max-width: 680px) {
+  .hp-cards--3 { gap: 12px; }
+  .hp-cards--3 > .hp-card { padding-inline: 16px; }
   /* 「詳しく見る」と矢印も1行に収める */
-  .hp-cards--4 .hp-more { gap: 8px; white-space: nowrap; }
-}
-@media (max-width: 679.98px) {
-  .hp-cards--4 { grid-template-columns: repeat(2, 1fr); }
+  .hp-cards--3 .hp-more { gap: 8px; white-space: nowrap; }
 }
 @media (max-width: 560px) {
-  .hp-cards--4 { grid-template-columns: 1fr; }
+  .hp-cards--3 { grid-template-columns: 1fr; }
 }
 
 /* 旧 .df-link-card / .df-act-node と同じく、奇数=赤 / 偶数=青で交互に */
@@ -202,24 +198,24 @@ a.hp-news-row:hover .hp-news-arrow { color: var(--df-fg); transform: translateX(
   letter-spacing: -0.005em;
 }
 /* Links のカードは説明文がないので、タイトルと「詳しく見る」の間をここで空ける */
-.hp-cards--4 .hp-card-title {
+.hp-cards--3 .hp-card-title {
   margin-bottom: 24px;
 }
 /* 縦1列のときは「番号・タイトル・矢印」を横に並べて、カードの高さを抑える */
 @media (max-width: 560px) {
-  .hp-cards--4 { gap: 12px; }
-  .hp-cards--4 > .hp-card {
+  .hp-cards--3 { gap: 12px; }
+  .hp-cards--3 > .hp-card {
     flex-direction: row;
     align-items: center;
     gap: 16px;
     padding: 18px 20px;
   }
   /* 三角はカードの高さの約4割。PC (96px / 237px) と同じ比率にする */
-  .hp-cards--4 > .hp-card::before { width: 28px; height: 28px; }
-  .hp-cards--4 .hp-card-no { margin: 0; font-size: 28px; }
-  .hp-cards--4 .hp-card-title { flex: 1; margin: 0; }
+  .hp-cards--3 > .hp-card::before { width: 28px; height: 28px; }
+  .hp-cards--3 .hp-card-no { margin: 0; font-size: 28px; }
+  .hp-cards--3 .hp-card-title { flex: 1; margin: 0; }
   /* 「詳しく見る」は見た目だけ消す。読み上げには残る */
-  .hp-cards--4 .hp-more { gap: 0; font-size: 0; }
+  .hp-cards--3 .hp-more { gap: 0; font-size: 0; }
 }
 .hp-card-sub {
   margin: 0 0 20px;

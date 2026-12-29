@@ -202,14 +202,6 @@ export const content = {
     lead: 'もっとくわしく。',
     items: [
       {
-        kind: 'personality',
-        title: 'Personality',
-        body: '好きなもの、休日の過ごし方、\n研究の外側にある関心はこちら。',
-        href: '/personality',
-        cta: 'open',
-        accent: 'red',
-      },
-      {
         kind: 'research',
         title: '研究情報',
         body: '研究テーマと、論文・発表の一覧。',
