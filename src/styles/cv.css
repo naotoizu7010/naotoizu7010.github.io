@@ -211,6 +211,20 @@ html[data-pre-theme='dark'] {
   margin: 0 0 8px;
 }
 
+/* 本文の注記リンク (.cv-events p a) と同じく、薄い下線をホバーで濃くする */
+.cv-foot-contact a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--cv-fg-mute) 48%, transparent);
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+
+.cv-foot-contact a:hover {
+  color: var(--cv-note-link-hover);
+  text-decoration-color: var(--cv-note-link-hover);
+}
+
 .cv-foot-back {
   margin-top: 32px;
 }
