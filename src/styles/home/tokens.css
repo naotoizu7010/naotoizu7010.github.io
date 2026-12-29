@@ -10,6 +10,8 @@
   --df-red: #E5374B;
   --df-blue: #2A56F0;
   --df-green: #40B620;
+  --df-orange: #FA6C00; /* 橙と青緑はダークでも同じ値 */
+  --df-teal: #02B8AD;
   --df-bg: #F7F8FB;
   --df-paper: #FFFFFF;
   --df-fg: #0A0F1F;
@@ -91,7 +93,8 @@
 /* ダークでは濃色セクションと白セクションが同じ色になるので、続くとき (Links) は地の色に落とす */
 .hp-root[data-theme='dark'] .hp-section--ink + .hp-section--paper { background: var(--df-bg); }
 
-/* 見出しの上に置く「バー + ラベル」 */
+/* 見出しの上に置く「バー + ラベル」。背景の透かし文字と重複するため各セクションからは外した。
+   いまは非表示の Mission だけが使っている */
 .hp-eyebrow {
   display: inline-flex;
   align-items: center;
@@ -114,10 +117,6 @@
   text-transform: uppercase;
   color: var(--df-red);
 }
-.hp-eyebrow--blue::before { background: var(--df-blue); }
-.hp-eyebrow--blue span { color: var(--df-blue); }
-.hp-section--ink .hp-eyebrow::before { background: var(--df-red); }
-.hp-section--ink .hp-eyebrow span { color: rgba(255, 255, 255, 0.8); }
 
 .hp-h2 {
   font-family: var(--df-ja);
@@ -157,7 +156,9 @@
 .hp-watermark--left { top: 12px; left: -2%; }
 .hp-watermark--right { top: 12px; right: -2%; }
 .hp-watermark--red { color: color-mix(in srgb, var(--df-red) 7%, transparent); }
-.hp-section--ink .hp-watermark { color: rgba(255, 255, 255, 0.05); }
+.hp-section--ink .hp-watermark,
+/* ダークの News は濃色の地なので、青だと沈む。Personality と同じ白にする */
+.hp-root[data-theme='dark'] .hp-news .hp-watermark { color: rgba(255, 255, 255, 0.05); }
 
 /* 透かし文字を置くセクションは、本文をその下に逃がす */
 .hp-section--wm > .hp-container { padding-top: clamp(40px, 6vw, 96px); }

@@ -92,15 +92,9 @@
   padding: calc(96px + var(--hp-header-h)) 0 100px;
   position: relative;
   min-height: 720px;
-  overflow: hidden;
-}
-.df-hero-inner {
-  position: relative;
-  z-index: 2;
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 56px;
   align-items: center;
+  overflow: hidden;
 }
 .df-hero-title {
   font-family: 'Noto Sans JP', sans-serif;
@@ -120,23 +114,7 @@
   max-width: 600px;
   white-space: pre-line;
 }
-.df-hero-right {
-  width: 100%;
-  max-width: 440px;
-  justify-self: end;
-}
-.df-hero-photo-wrap {
-  aspect-ratio: 1 / 1;
-  background: var(--df-paper);
-  border: 1px solid var(--df-line);
-  border-radius: 6px;
-  overflow: hidden;
-}
-/* ピクセルアートは拡大してもにじませない */
-.df-hero-photo-wrap img { image-rendering: pixelated; }
-
 @media (min-width: 760px) and (max-width: 1120px) {
-  .df-hero-inner { gap: 40px; }
   .df-hero-title { font-size: 88px; letter-spacing: -0.035em; }
 }
 @media (min-width: 1121px) and (max-width: 1280px) {
@@ -236,10 +214,8 @@
   .df-page-bg-flows { opacity: 0.7; }
 
   .df-hero { padding: calc(32px + var(--hp-header-h)) 0 56px; min-height: 0; }
-  .df-hero-inner { grid-template-columns: 1fr; gap: 40px; align-items: stretch; }
   .df-hero-title { font-size: 56px; letter-spacing: -0.035em; }
   .df-hero-sub { font-size: 15px; margin-top: 20px; }
-  .df-hero-right { max-width: 280px; justify-self: center; margin-top: 8px; }
 
   .df-footer { padding: 56px 0 28px; }
   .df-footer-top { grid-template-columns: 1fr; gap: 36px; padding-bottom: 32px; }

@@ -23,6 +23,10 @@
   border-top: 1px solid var(--df-line);
 }
 .hp-news-list li { border-bottom: 1px solid var(--df-line); }
+/* 右下の「一覧を見る →」。全件は /news に載せる */
+.hp-news-all { display: flex; justify-content: flex-end; margin-top: 24px; }
+.hp-news-all .hp-more:hover { color: var(--df-red); }
+.hp-news-all .hp-more:hover::after { transform: translateX(2px); }
 
 .hp-news-row {
   display: grid;
@@ -39,8 +43,9 @@
   letter-spacing: 0.06em;
   color: var(--df-fg-mute);
 }
+/* タグが複数あるとき、PC では縦に積んでタイトルの左端をそろえ、スマホでは日付の右に並べる */
+.hp-news-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .hp-news-tag {
-  justify-self: start;
   padding: 4px 10px;
   border-radius: 999px;
   border: 1px solid var(--df-line);
@@ -52,6 +57,8 @@
 .hp-news-tag--red { border-color: var(--df-red); color: var(--df-red); }
 .hp-news-tag--blue { border-color: var(--df-blue); color: var(--df-blue); }
 .hp-news-tag--green { border-color: var(--df-green); color: var(--df-green); }
+.hp-news-tag--orange { border-color: var(--df-orange); color: var(--df-orange); }
+.hp-news-tag--teal { border-color: var(--df-teal); color: var(--df-teal); }
 .hp-news-title {
   font-family: var(--df-ja);
   font-size: 14.5px;
@@ -255,58 +262,60 @@ a.hp-news-row:hover .hp-news-arrow { color: var(--df-fg); transform: translateX(
 }
 
 /* ---------------------------------------------------------------
-   ABOUT — 2カラム + ハイライト
+   ABOUT — 2カラム
    --------------------------------------------------------------- */
+/* 100cqi は本文の幅 (左右の余白を除いた幅)。本文の幅が狭くなると、次の順に変わる。
+     1. 986px まで: 値の右の空きだけが詰まる。ほかの大きさは変わらない
+     2. 900px まで: 項目名と値の間が詰まる (項目名の列 --label が 150px から 64px に)
+     3. 900px 以下: 「産業技術総合研究所 連携大学院」を2行目に送る (responsive.css)。
+        空いたぶん、また右の空きだけが詰まる
+     4. 682px 以下: 似顔絵と間が同じ比率で縮む
+     5. 630px 以下: 縦積み (responsive.css)
+   --left は「似顔絵 + 間」の幅 (346 + 58)。836px は --left と1行のときのいちばん長い値、
+   278px は項目名の列と2行のときのいちばん長い値の合計。値の文言を変えたら見直す */
+#about > .hp-container { container: about / inline-size; }
 .hp-about-inner {
+  --left: min(404px, 100cqi - 278px);
+  --me: calc(var(--left) * 0.8564);
+  --label: clamp(64px, 100cqi - 836px, 150px);
+  /* 表の下端を似顔絵の下端に揃える、行の上下の余白 */
+  --row-pad: calc(var(--me) * 0.1146 - 15.15px);
   display: grid;
-  grid-template-columns: 0.95fr 1.15fr;
-  gap: clamp(40px, 5vw, 80px);
+  grid-template-columns: var(--me) minmax(0, 1fr);
+  column-gap: calc(var(--left) * 0.1436);
   align-items: start;
 }
-.hp-about-highlight { margin-top: 36px; }
-.hp-highlight {
-  padding-top: 20px;
-  border-top: 2px solid var(--df-line-strong);
+/* 長い方の行「研究する大学生です。」が、ちょうど似顔絵の幅になる大きさ */
+.hp-about-inner .hp-h2 { font-size: calc(var(--me) / 9.1); white-space: nowrap; }
+.hp-about-photo {
+  margin-top: calc(var(--me) * 0.09);
+  border: 1px solid var(--df-line);
+  border-radius: 6px;
+  overflow: hidden;
 }
-.hp-highlight .k {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--df-mono);
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--df-fg-mute);
-  margin-bottom: 12px;
-}
-.hp-highlight .k::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--df-red);
-}
-.hp-highlight:nth-child(even) .k::before { background: var(--df-blue); }
-.hp-highlight .v {
-  font-size: 14.5px;
-  line-height: 1.95;
-  letter-spacing: 0.02em;
-}
+/* ピクセルアートは拡大してもにじませない */
+.hp-about-photo img { image-rendering: pixelated; }
 
 /* ---------------------------------------------------------------
    基本情報 — 定義リスト (会社概要のテーブル相当)。About の右カラムに置く
    --------------------------------------------------------------- */
+/* 値は途中で折り返さない。列の幅を全行で揃えるため、行は表の列をそのまま使う (subgrid) */
 .hp-table {
+  display: grid;
+  grid-template-columns: var(--label) 1fr;
   margin: 0;
   border-top: 2px solid var(--df-line-strong);
 }
 .hp-row {
   display: grid;
-  grid-template-columns: minmax(96px, 160px) 1fr;
-  gap: 16px 24px;
-  padding: 22px 4px;
+  grid-column: 1 / -1;
+  grid-template-columns: var(--label) 1fr;
+  grid-template-columns: subgrid;
+  padding: var(--row-pad) 0 var(--row-pad) 4px;
   border-bottom: 1px solid var(--df-line);
 }
+/* 表の終わりの線は、いちばん上の線と同じにする */
+.hp-row:last-child { border-bottom: 2px solid var(--df-line-strong); }
 .hp-row dt {
   font-family: var(--df-mono);
   font-size: 11px;
@@ -321,6 +330,7 @@ a.hp-news-row:hover .hp-news-arrow { color: var(--df-fg); transform: translateX(
   font-size: 16px;
   line-height: 1.8;
   font-weight: 600;
+  white-space: nowrap;
 }
 .hp-row dd a {
   text-decoration: underline;
@@ -351,8 +361,11 @@ a.hp-news-row:hover .hp-news-arrow { color: var(--df-fg); transform: translateX(
 .hp-note-btn .mark { stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .hp-note-btn .ring,
 .hp-note-btn .mark { transition: fill 0.15s, stroke 0.15s; }
-/* 見た目は小さいまま、指で押せる範囲だけ広げる */
-.hp-note-btn::before { content: ''; position: absolute; inset: -15px; }
+/* 見た目は小さいまま、反応する範囲だけ少し広げる。指で操作する端末では大きめにとる */
+.hp-note-btn::before { content: ''; position: absolute; inset: -3px; }
+@media (pointer: coarse) {
+  .hp-note-btn::before { inset: -15px; }
+}
 .hp-note-btn:hover,
 .hp-note-btn[aria-expanded='true'] {
   color: var(--df-blue);
@@ -431,7 +444,6 @@ html:not(.hp-js) .hp-note:is(:hover, :focus-within) .hp-note-bubble {
 }
 .hp-bite:hover { background: rgba(255, 255, 255, 0.14); transform: translateY(-2px); }
 .hp-bite .emo { font-size: 18px; line-height: 1; }
-.hp-pers-actions { margin-top: 36px; }
 .hp-btn--onink {
   background: #fff;
   color: var(--hp-ink);

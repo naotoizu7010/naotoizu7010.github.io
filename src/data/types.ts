@@ -41,11 +41,13 @@ export type LinkItem = {
   accent?: 'red' | 'blue' | 'fg';
 };
 
-/* トップのお知らせ1件分。date は 'YYYY-MM-DD' で、新しい順に並べるのに使う */
+/* お知らせのタグ。色はタグごとに決まっていて、components/NewsList.astro の tagColor で割り当てる */
+export type NewsTag = 'AWARD' | 'PAPER' | 'TALK' | 'ARTICLE' | 'MEDIA';
+
+/* お知らせ1件分。date は 'YYYY-MM-DD' で、新しい順に並べるのに使う */
 export type NewsItem = {
   date: string;
-  tag: string; // 'AWARD' 'PAPER' 'TALK' 'MEDIA' 'UPDATE' など。英大文字で短く
-  accent?: 'red' | 'blue' | 'green'; // タグの色。省略すると灰色
+  tags: NewsTag[]; // 複数付けられる。並べた順に表示する
   title: string;
   href?: string; // 外部リンクは新しいタブで開く
 };

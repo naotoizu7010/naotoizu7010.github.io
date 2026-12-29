@@ -1,0 +1,99 @@
+/* /news 専用の追加分。外枠は cv.css、行の組み方はトップページのお知らせ
+   (home/sections.css の .hp-news-*) とそろえる */
+
+:root {
+  --news-red: #e5374b;
+  --news-blue: #2a56f0;
+  --news-green: #40b620;
+  /* 橙と青緑はダークでも同じ値 */
+  --news-orange: #fa6c00;
+  --news-teal: #02b8ad;
+}
+
+html[data-pre-theme='dark'] {
+  --news-red: #ff4e62;
+  --news-blue: #5a7cff;
+  --news-green: #66c54c;
+}
+
+.hp-news-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--cv-line);
+}
+
+.hp-news-list li {
+  border-bottom: 1px solid var(--cv-line);
+}
+
+.hp-news-row {
+  display: grid;
+  grid-template-columns: 88px 76px 1fr 20px;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 12px;
+  color: var(--cv-fg);
+}
+
+a.hp-news-row {
+  transition: background 0.24s;
+}
+
+a.hp-news-row:hover {
+  background: color-mix(in srgb, var(--cv-fg) 4%, transparent);
+}
+
+.hp-news-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--cv-fg-mute);
+}
+
+/* タグが複数あるとき、PC では縦に積んでタイトルの左端をそろえ、スマホでは日付の右に並べる */
+.hp-news-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hp-news-tag {
+  padding: 4px 10px;
+  border: 1px solid var(--cv-line);
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--cv-fg-mute);
+}
+
+.hp-news-tag--red { border-color: var(--news-red); color: var(--news-red); }
+.hp-news-tag--blue { border-color: var(--news-blue); color: var(--news-blue); }
+.hp-news-tag--green { border-color: var(--news-green); color: var(--news-green); }
+.hp-news-tag--orange { border-color: var(--news-orange); color: var(--news-orange); }
+.hp-news-tag--teal { border-color: var(--news-teal); color: var(--news-teal); }
+
+.hp-news-title {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 14.5px;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+}
+
+.hp-news-arrow {
+  font-size: 16px;
+  color: var(--cv-fg-mute);
+}
+
+/* スマホでは「日付・タグ」の行と「タイトル」の行に分ける */
+@media (max-width: 620px) {
+  .hp-news-row {
+    grid-template-columns: auto 1fr 20px;
+    gap: 8px 12px;
+    padding: 18px 12px;
+  }
+
+  .hp-news-title { grid-column: 1 / 3; grid-row: 2; }
+  .hp-news-arrow { grid-column: 3; grid-row: 1 / 3; }
+}
