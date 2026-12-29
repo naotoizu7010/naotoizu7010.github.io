@@ -137,25 +137,41 @@
   background: var(--df-fg);
 }
 
-/* モバイルメニュー */
+/* モバイルメニュー — 画面の上端から、中身の高さのぶんだけ下りてくる */
 .df-menu {
   position: fixed;
-  inset: 0;
+  inset: 0 0 auto;
   z-index: 70;
+  max-height: 100vh;
+  max-height: 100dvh;
   background: var(--df-paper);
-  padding: 24px var(--hp-pad) 40px;
-  display: flex;
-  flex-direction: column;
+  border-radius: 0 0 var(--hp-radius) var(--hp-radius);
+  padding: 24px var(--hp-pad) 12px;
   /* 横向きや文字拡大で中身が画面より高くなったとき、
      menu.ts が body のスクロールを止めるのでここでスクロールできるようにする */
   overflow-y: auto;
   overscroll-behavior: contain;
+  visibility: hidden;
+  transform: translateY(-100%);
+  transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.36s;
+}
+.df-menu.is-open { visibility: visible; transform: none; }
+/* メニューの後ろのページを暗くする。押すと閉じる (menu.ts) */
+.df-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background: rgba(10, 15, 31, 0.4);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-12px);
-  transition: opacity 0.28s, transform 0.28s, visibility 0.28s;
+  transition: opacity 0.28s, visibility 0.28s;
 }
-.df-menu.is-open { opacity: 1; visibility: visible; transform: none; }
+.hp-root[data-theme='dark'] .df-menu-backdrop { background: rgba(0, 0, 0, 0.6); }
+.df-menu.is-open + .df-menu-backdrop { opacity: 1; visibility: visible; }
+@media (prefers-reduced-motion: reduce) {
+  .df-menu,
+  .df-menu-backdrop { transition: none; }
+}
 .df-menu-head {
   display: flex;
   align-items: center;
@@ -167,6 +183,11 @@
   font-size: 11px;
   letter-spacing: 0.3em;
   color: var(--df-fg-mute);
+}
+.df-menu-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 .df-menu-close {
   position: relative;
@@ -188,7 +209,7 @@
 .df-menu-close span:first-child { transform: rotate(45deg); }
 .df-menu-close span:last-child { transform: rotate(-45deg); }
 
-.df-menu-list { margin-top: 24px; flex: 1; }
+.df-menu-list { margin-top: 12px; }
 .df-menu-link {
   display: flex;
   align-items: center;
@@ -199,6 +220,7 @@
   font-size: 20px;
   font-weight: 700;
 }
+.df-menu-list li:last-child .df-menu-link { border-bottom: 0; }
 .df-menu-num {
   font-family: var(--df-mono);
   font-size: 11px;
@@ -212,12 +234,4 @@
   font-weight: 700;
   font-size: 18px;
   color: var(--df-fg-mute);
-}
-
-.df-menu-foot {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding-top: 24px;
 }

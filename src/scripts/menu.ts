@@ -31,7 +31,8 @@ export function mountMenu() {
     b.dataset.menuReady = '1';
     b.addEventListener('click', open);
   });
-  document.querySelectorAll<HTMLElement>('.df-menu-close').forEach((b) => {
+  // 閉じるボタンと、メニューの外側 (背面の暗い部分)
+  document.querySelectorAll<HTMLElement>('.df-menu-close, .df-menu-backdrop').forEach((b) => {
     if (b.dataset.menuReady === '1') return;
     b.dataset.menuReady = '1';
     b.addEventListener('click', close);

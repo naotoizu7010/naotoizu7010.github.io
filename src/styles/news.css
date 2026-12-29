@@ -16,6 +16,11 @@ html[data-pre-theme='dark'] {
   --news-green: #66c54c;
 }
 
+/* 日付・タグ・タイトルが横に並ぶので、Research や CV (760px) より広くとる */
+.cv-root.news-root {
+  max-width: 960px;
+}
+
 .hp-news-list {
   margin: 0;
   padding: 0;
@@ -81,9 +86,161 @@ a.hp-news-row:hover {
   letter-spacing: 0.02em;
 }
 
+/* 1行に収まらないときは、title の \n の位置で改行する。前半だけで1行を超える狭さでは、普通に折り返す */
+.hp-news-title {
+  container-type: inline-size;
+}
+
+@container (min-width: 342px) {
+  .hp-news-title > span {
+    display: inline-block;
+  }
+}
+
 .hp-news-arrow {
   font-size: 16px;
   color: var(--cv-fg-mute);
+}
+
+/* --- 押すと下に開く行 (NewsAccordion.astro) --- */
+summary.hp-news-row {
+  cursor: pointer;
+  list-style: none;
+  transition: background 0.24s;
+}
+
+summary.hp-news-row::-webkit-details-marker {
+  display: none;
+}
+
+/* スマホでは押したあともホバー扱いが残るので、マウスのある環境に限る */
+@media (hover: hover) {
+  summary.hp-news-row:hover {
+    background: color-mix(in srgb, var(--cv-fg) 4%, transparent);
+  }
+
+  /* トップページのボタン (.hp-btn) と同じだけ浮かせる */
+  summary.hp-news-row:hover .news-toggle {
+    translate: 0 -2px;
+    stroke: var(--cv-fg);
+  }
+}
+
+summary.hp-news-row:focus-visible {
+  outline: 2px solid var(--cv-link-hover);
+  outline-offset: -2px;
+}
+
+.news-item {
+  scroll-margin-top: 24px;
+}
+
+/* 下向きの V 字（Lucide の chevron-down）。開くと上を向く */
+.news-toggle {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--cv-fg-mute);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), translate 0.24s, stroke 0.24s;
+}
+
+.news-item[open]:not(.is-closing) .news-toggle {
+  transform: rotate(180deg);
+}
+
+/* PC では詳細の左端を、行のタイトルの左端にそろえる (12 + 88 + 16 + 76 + 16) */
+.news-detail-inner {
+  padding: 12px 48px 32px 208px;
+}
+
+.news-article {
+  display: grid;
+  gap: 16px;
+}
+
+.news-article p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: var(--cv-fg);
+}
+
+.news-article figure {
+  margin: 0;
+}
+
+.news-article img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--cv-line);
+  border-radius: 6px;
+}
+
+.news-article figcaption {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--cv-fg-mute);
+}
+
+.news-article .news-article-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.news-article-links a {
+  color: var(--cv-link-hover);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* --- ページ番号。今のページを塗りつぶす (research.css の年の切り替えと同じ見た目) --- */
+.news-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 40px;
+}
+
+.news-pager a {
+  min-width: 40px;
+  padding: 12px;
+  border: 1px solid var(--cv-line);
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  line-height: 1;
+  text-align: center;
+  color: var(--cv-fg-mute);
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.news-pager a:hover {
+  color: var(--cv-fg);
+  border-color: var(--cv-fg-mute);
+}
+
+.news-pager a[aria-current='page'] {
+  background: var(--cv-fg);
+  border-color: var(--cv-fg);
+  color: var(--cv-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .news-toggle {
+    transition: none;
+  }
+
+  summary.hp-news-row:hover .news-toggle {
+    translate: none;
+  }
 }
 
 /* スマホでは「日付・タグ」の行と「タイトル」の行に分ける */
@@ -95,5 +252,7 @@ a.hp-news-row:hover {
   }
 
   .hp-news-title { grid-column: 1 / 3; grid-row: 2; }
-  .hp-news-arrow { grid-column: 3; grid-row: 1 / 3; }
+  .hp-news-arrow,
+  .news-toggle { grid-column: 3; grid-row: 1 / 3; }
+  .news-detail-inner { padding: 8px 12px 24px; }
 }

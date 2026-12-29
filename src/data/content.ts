@@ -23,6 +23,8 @@ export type {
   TextPart,
 } from './types';
 
+import { contactEndpoint } from './contact.ts';
+
 export const content = {
   name_ja: '大泉直人',
   name_en: 'Naoto Oizumi',
@@ -42,30 +44,32 @@ export const content = {
 
   /* ナビゲーション */
   nav: [
+    { label: 'News', href: '#news' },
     { label: 'About', href: '#about' },
     { label: 'Personality', href: '#personality' },
     { label: 'Links', href: '#links' },
   ] satisfies NavItem[],
 
-  /* News — ヒーロー直下のお知らせ。新しいものを上に足す。トップには新しい3件だけを出し、全件は /news に載せる */
+  /* News — ヒーロー直下のお知らせ。新しいものを上に足す。トップには新しい3件だけを出し、全件は /news に載せる。
+     /news で開いたときの詳細は、research（業績）か article（記事）で指定する。書き方は types.ts の NewsItem */
   news: [
     {
       date: '2026-12-22',
       tags: ['PAPER'],
-      title: '地理情報システム学会大会優秀発表賞の受賞要旨が『GIS－理論と応用』34巻3号に公開されました',
-      href: '/research/#award-gisa2026',
+      title: '地理情報システム学会大会優秀発表賞の受賞要旨が\n『GIS－理論と応用』34巻3号に公開されました',
+      research: 'award-gisa2026',
     },
     {
       date: '2026-11-01',
       tags: ['AWARD'],
-      title: '第35回地理情報システム学会学術研究発表大会で大会優秀発表賞を受賞しました',
-      href: '/research/#award-gisa2026',
+      title: '第35回地理情報システム学会学術研究発表大会で、\n大会優秀発表賞を受賞しました',
+      research: 'award-gisa2026',
     },
     {
       date: '2026-10-31',
       tags: ['TALK'],
-      title: '第35回地理情報システム学会学術研究発表大会で、Jリーグ来場者の行動分析について発表しました',
-      href: '/research/#gisa2026',
+      title: '第35回地理情報システム学会学術研究発表大会で、\nJリーグ来場者の行動分析について発表しました',
+      research: 'gisa2026',
     },
   ] satisfies NewsItem[],
 
@@ -234,7 +238,7 @@ export const content = {
     big_top: '人の流れを、',
     big_red: 'データで、',
     big_blue: '見てみよう。',
-    cta_label: 'お問い合わせ（準備中）',
+    cta_label: contactEndpoint ? 'お問い合わせ' : 'お問い合わせ（準備中）',
     cta_href: '/contact',
     sns: [
       { label: 'Twitter / X', href: 'https://x.com/naotoizu_7010' },

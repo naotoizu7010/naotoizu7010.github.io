@@ -10,7 +10,7 @@ Astro で構築し、GitHub Pages で公開
 
 ## 開発環境
 
-Node.js は 22 系を想定
+Node.js は 22 系（22.23.4 以上）を想定
 
 ```bash
 npm install

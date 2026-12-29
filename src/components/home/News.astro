@@ -5,16 +5,16 @@
    新しい3件だけを出し、全件は /news に載せる。
    中身は content.ts の news。0件のときはセクションごと出さない。
    ---------------------------------------------------------------- */
-import { content } from '../../data/content.ts';
+import { news } from '../../data/news.ts';
 import NewsList from '../NewsList.astro';
 
 const MAX = 3;
 ---
 
-{content.news.length > 0 && (
+{news.length > 0 && (
   <section class="hp-section hp-section--paper hp-section--wm hp-news" id="news">
     <div class="hp-cut hp-cut--top hp-cut--bg" aria-hidden="true"></div>
-    <div class="hp-watermark hp-watermark--right" aria-hidden="true">News</div>
+    <div class="hp-watermark hp-watermark--right hp-watermark--red" aria-hidden="true">News</div>
 
     <div class="hp-container">
       <div class="hp-news-inner">

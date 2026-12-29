@@ -3,12 +3,12 @@
    src/components/ResearchPage.astro
    研究者向けページの本体。/research と /en/research で共通に使い、
    lang で見出しや業績の表記を切り替える。
+   業績1件の表示は PubEntry.astro。
    論文・発表は区分（type）ごとに新しい順で並べ、受賞は別の節にまとめる。
    データは src/data/content.ts の publications、見た目は cv.css を共有。
    ---------------------------------------------------------------- */
 import Base from '../layouts/Base.astro';
-import DoiButton from './DoiButton.astro';
-import PdfLink from './PdfLink.astro';
+import PubEntry from './PubEntry.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
 import { publications } from '../data/content.ts';
 import type { Publication } from '../data/content.ts';
@@ -29,14 +29,11 @@ const t = {
     top: '/',
     publications: '発表・論文',
     awards: '受賞',
-    inJapanese: '',
     lastUpdate: '最終更新：',
     allYears: 'すべて',
     yearFilter: '年で絞り込む',
-    contact: '連絡先：',
-    contactBody: '各 SNS の DM、または naoto-oizumi[at]aist.go.jp',
-    pdfOnRequest: 'PDFはお問い合わせください',
-    pdfAbstract: 'PDF（受賞要旨）',
+    contact: 'お問い合わせフォーム',
+    contactHref: '/contact',
   },
   en: {
     title: 'Research — Naoto Oizumi',
@@ -44,14 +41,11 @@ const t = {
     top: '/en',
     publications: 'Publications',
     awards: 'Awards',
-    inJapanese: ' (in Japanese)',
     lastUpdate: 'last update: ',
     allYears: 'All',
     yearFilter: 'Filter by year',
-    contact: 'Contact: ',
-    contactBody: 'DM on social media, or naoto-oizumi[at]aist.go.jp',
-    pdfOnRequest: 'Please contact me for the PDF',
-    pdfAbstract: 'PDF (Award abstract)',
+    contact: 'Contact form',
+    contactHref: '/en/contact',
   },
 }[lang];
 
@@ -64,14 +58,6 @@ const sections: { type: Publication['type']; ja: string; en: string }[] = [
   { type: 'preprint', ja: 'プレプリント', en: 'Preprints' },
   { type: 'talk', ja: '講演', en: 'Talks' },
 ];
-
-const selfNames = ['大泉直人', 'Naoto Oizumi'];
-// 英語の業績は半角カンマ、日本語の業績は全角カンマで著者を区切る
-const authorSep = (authors: string[]) => (/^[\x00-\x7F]+$/.test(authors.join('')) ? ', ' : '，');
-
-// 日本語ページで ja がない業績（英語の業績）は en の表記を使う
-const textOf = (p: Publication) => (lang === 'ja' ? p.ja ?? p.en : p.en);
-const noteOf = (p: Publication) => (p.inJapanese ? t.inJapanese : '');
 
 const sorted = [...publications].sort((a, b) => b.date.localeCompare(a.date));
 const groups = sections
@@ -121,57 +107,10 @@ const years = [...new Set(sorted.map(yearOf))];
           <h3 class="pub-h3">{g.label}</h3>
           <ol class="cv-events pub-list">
             {g.items.map((p) => {
-              const x = textOf(p);
               return (
                 <li data-year={yearOf(p)} id={p.id}>
                   <time>{formatDate(p.date)}</time>
-                  <div>
-                    <h4>
-                      {x.title}
-                      {x.subtitle && <><br />{x.subtitle}</>}
-                    </h4>
-                    <p class="pub-authors">
-                      {x.authors.map((a, i) => (
-                        <>
-                          {i > 0 && authorSep(x.authors)}
-                          {selfNames.includes(a) ? <strong>{a}</strong> : a}
-                        </>
-                      ))}
-                    </p>
-                    <p>
-                      {x.venue}{noteOf(p)}
-                      <br />
-                      {x.period}{x.place && `${lang === 'en' ? ', ' : '，'}${x.place}`}
-                    </p>
-                    {p.award && (
-                      <p class="pub-award">
-                        {p.award.href ? (
-                          <a href={p.award.href} target="_blank" rel="noopener">{p.award[lang]}</a>
-                        ) : (
-                          p.award[lang]
-                        )}
-                      </p>
-                    )}
-                    {(p.pdf || p.pdfOnRequest || p.award?.abstract?.pdf || p.jstage || p.doi) && (
-                      <p class="pub-actions">
-                        {(p.pdf || p.pdfOnRequest) && <PdfLink href={p.pdf} note={t.pdfOnRequest} />}
-                        {p.award?.abstract?.pdf && (
-                          <PdfLink href={p.award.abstract.pdf} label={t.pdfAbstract} />
-                        )}
-                        {p.jstage && (
-                          <a class="pub-btn" href={p.jstage} target="_blank" rel="noopener">J-STAGE</a>
-                        )}
-                        {p.doi && <DoiButton doi={p.doi} lang={lang} />}
-                      </p>
-                    )}
-                    {p.links && (
-                      <p class="pub-links">
-                        {p.links.map((l) => (
-                          <a href={l.href} target="_blank" rel="noopener">{l[lang]}</a>
-                        ))}
-                      </p>
-                    )}
-                  </div>
+                  <PubEntry pub={p} lang={lang} />
                 </li>
               );
             })}
@@ -185,38 +124,10 @@ const years = [...new Set(sorted.map(yearOf))];
         <h2 class="cv-h2">{t.awards}</h2>
         <ol class="cv-events pub-list">
           {awards.map((p) => {
-            const x = textOf(p);
-            const award = p.award!;
             return (
               <li data-year={yearOf(p)} id={p.id && `award-${p.id}`}>
                 <time>{formatDate(p.date)}</time>
-                <div>
-                  <h4>
-                    {award.href ? (
-                      <a href={award.href} target="_blank" rel="noopener">{award[lang]}</a>
-                    ) : (
-                      award[lang]
-                    )}
-                  </h4>
-                  <p class="pub-award-venue">{x.venue.split(',')[0]}</p>
-                  {lang === 'en' ? (
-                    <p>“{x.title}{x.subtitle && <><br />{x.subtitle}</>}”</p>
-                  ) : (
-                    <p>「{x.title}{x.subtitle && <><br />{x.subtitle}</>}」</p>
-                  )}
-                  {award.abstract && (
-                    <>
-                      <p class="pub-award-abstract">{award.abstract[lang]}</p>
-                      <p class="pub-actions">
-                        {award.abstract.pdf && <PdfLink href={award.abstract.pdf} />}
-                        <DoiButton doi={award.abstract.doi} lang={lang} />
-                        {award.abstract.jstage && (
-                          <a class="pub-btn" href={award.abstract.jstage} target="_blank" rel="noopener">J-STAGE</a>
-                        )}
-                      </p>
-                    </>
-                  )}
-                </div>
+                <PubEntry pub={p} lang={lang} award />
               </li>
             );
           })}
@@ -225,10 +136,8 @@ const years = [...new Set(sorted.map(yearOf))];
     )}
 
     <footer class="cv-foot">
-      <p>
-        {t.contact}
-        <br class="cv-mobile-break" />
-        {t.contactBody}
+      <p class="cv-foot-contact">
+        <a href={t.contactHref}>{t.contact}</a>
       </p>
       <p class="cv-foot-back">
         <a href={t.top}>← Back to top</a>
