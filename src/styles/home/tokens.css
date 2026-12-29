@@ -10,6 +10,7 @@
   --df-red: #E5374B;
   --df-blue: #2A56F0;
   --df-green: #40B620;
+  --df-purple: #BA30E8;
   --df-orange: #FA6C00; /* 橙と青緑はダークでも同じ値 */
   --df-teal: #02B8AD;
   --df-bg: #F7F8FB;
@@ -51,6 +52,7 @@
   --df-red: #FF4E62;
   --df-blue: #5A7CFF;
   --df-green: #66C54C;
+  --df-purple: #C653F0;
   --df-bg: #060814;
   --df-paper: #101733;
   --df-fg: #ECEFFB;

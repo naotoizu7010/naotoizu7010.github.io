@@ -71,6 +71,47 @@ export const content = {
       title: '第35回地理情報システム学会学術研究発表大会で、\nJリーグ来場者の行動分析について発表しました',
       research: 'gisa2026',
     },
+    {
+      // 掲載記事と保存版の一覧は docs/media-coverage.md
+      date: '2026-06-30',
+      tags: ['RELEASE'],
+      title: '鹿島アントラーズから\n「ホームゲーム来場者移動レポート」が公開されました',
+      article: {
+        id: 'antlers-visitor-report',
+        body: [
+          '鹿島アントラーズが、産業技術総合研究所と共に、「ホームゲーム来場者移動レポート」を公開しました。\nＪ１百年構想リーグ ホームゲーム全9試合（2026年2月〜5月）を対象に、来場者がなにで・どこから・いつスタジアムに来ているかをまとめたものです。',
+          {
+            links: [
+              {
+                text: '「ホームゲーム来場者移動レポート（明治安田Ｊ１百年構想リーグ版）」公開のお知らせ（鹿島アントラーズ）',
+                href: 'https://www.antlers.co.jp/blogs/news/260630ez5xeu',
+              },
+              {
+                text: '鹿島アントラーズ、観戦者の移動実態を可視化、来場者8割の自動車利用、CO2排出の96％占める（Yahoo!ニュース）',
+                href: 'https://news.yahoo.co.jp/articles/595ec317fab706cabda1b2cd1e042bc5ce65786e',
+              },
+            ],
+          },
+          '2026年12月には、鹿島アントラーズがJリーグの気候アクションのランキング「Sport Positive Leagues（SPL）」で、全60クラブ中の初代1位に選ばれました。\n本レポートも、主な取り組みの一つとして紹介されています。',
+          {
+            links: [
+              {
+                text: 'Ｊリーグ初公表の気候アクション・ランキング「Sport Positive Leagues」初代1位獲得のお知らせ（鹿島アントラーズ）',
+                href: 'https://www.antlers.co.jp/blogs/news/2612083hjedr',
+              },
+              {
+                text: 'J.League Sport Positive Leagues Awards 2026（Jリーグ公式）',
+                href: 'https://www.jleague.jp/special/sustainability/planet/spl/awards/',
+              },
+              {
+                text: '鹿島が気候アクション・ランキング『Sport Positive Leagues』で初代1位を獲得（サッカーキング）',
+                href: 'https://www.soccer-king.jp/news/japan/jl/20261208/2235945.html',
+              },
+            ],
+          },
+        ],
+      },
+    },
   ] satisfies NewsItem[],
 
   /* About */

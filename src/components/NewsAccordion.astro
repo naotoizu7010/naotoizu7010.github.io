@@ -4,6 +4,7 @@
    /news のお知らせの行。押すと下に開いて詳細を出す。
    - research … Research ページの該当する業績・受賞だけを出す
    - article  … その場で読む記事（文章・画像・リンク）
+   両方あるときは、記事の下に業績を出す。
    どちらもなく href だけのものは、これまでどおり矢印つきのリンクにする。
    <details> なので JS がなくても開閉できる。JS は開閉の動きだけを足す。
    見た目は news.css。
@@ -28,13 +29,16 @@ const findPub = (anchor: string) => {
   if (!pub || (award && !pub.award)) throw new Error(`お知らせの research: '${anchor}' に当たる業績がありません`);
   return { pub, award };
 };
+
+// リンクの文言を、本体と末尾の「（媒体名）」に分ける。媒体名は途中で改行させず、まとめて次の行に送る
+const splitSource = (text: string) => text.split(/(?=（[^（）]*）$)/);
 ---
 
 <ul class="hp-news-list">
   {items.map((n) => {
     const entry = n.research ? findPub(n.research) : undefined;
     return (
-      <li>
+      <li data-year={n.date.slice(0, 4)} data-tags={n.tags.join(' ')}>
         {entry || n.article ? (
           <details class="news-item" id={n.article?.id}>
             <summary class="hp-news-row">
@@ -45,33 +49,34 @@ const findPub = (anchor: string) => {
             </summary>
             <div class="news-detail">
               <div class="news-detail-inner">
-                {entry && (
-                  <div class="cv-events pub-list">
-                    <PubEntry pub={entry.pub} lang="ja" award={entry.award} />
-                  </div>
-                )}
                 {n.article && (
                   <div class="news-article">
-                    {n.article.body.map((text) => <p>{text}</p>)}
+                    {n.article.body.map((block) =>
+                      typeof block === 'string' ? (
+                        <p class="news-article-text">{block}</p>
+                      ) : (
+                        <p class="news-article-links">
+                          {block.links.map((l) => (
+                            <a
+                              href={l.href}
+                              target={isExternal(l.href) ? '_blank' : undefined}
+                              rel={isExternal(l.href) ? 'noopener' : undefined}
+                            >{splitSource(l.text).map((part, i) => (i ? <span class="news-link-source">{part}</span> : part))}</a>
+                          ))}
+                        </p>
+                      ),
+                    )}
                     {n.article.image && (
                       <figure>
                         <img src={n.article.image.src} alt={n.article.image.alt} loading="lazy" />
                         {n.article.image.caption && <figcaption>{n.article.image.caption}</figcaption>}
                       </figure>
                     )}
-                    {n.article.links && (
-                      <p class="news-article-links">
-                        {n.article.links.map((l) => (
-                          <a
-                            href={l.href}
-                            target={isExternal(l.href) ? '_blank' : undefined}
-                            rel={isExternal(l.href) ? 'noopener' : undefined}
-                          >
-                            {l.text}
-                          </a>
-                        ))}
-                      </p>
-                    )}
+                  </div>
+                )}
+                {entry && (
+                  <div class="cv-events pub-list">
+                    <PubEntry pub={entry.pub} lang="ja" award={entry.award} />
                   </div>
                 )}
               </div>
@@ -125,16 +130,4 @@ const findPub = (anchor: string) => {
       };
     });
   });
-
-  // /news/#<id> で来たら、その記事を開いて見せる
-  const openByHash = () => {
-    const id = decodeURIComponent(location.hash.slice(1));
-    const item = id && document.getElementById(id);
-    if (item instanceof HTMLDetailsElement) {
-      item.open = true;
-      item.scrollIntoView();
-    }
-  };
-  openByHash();
-  window.addEventListener('hashchange', openByHash);
 </script>
