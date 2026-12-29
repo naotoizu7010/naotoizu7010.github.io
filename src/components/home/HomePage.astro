@@ -6,6 +6,7 @@
    - 色とフォントは data-flow 版のトークンをそのまま使用
    - クライアント側の動きは scripts/ の TS で実装
    ---------------------------------------------------------------- */
+import Intro from './Intro.astro';
 import Header from './Header.astro';
 import Hero from './Hero.astro';
 import News from './News.astro';
@@ -27,6 +28,7 @@ import '../../styles/home.css';
 </script>
 
 <div class="df-root hp-root" data-theme="light">
+  <Intro />
   <Header />
   <main>
     <Hero />
@@ -41,6 +43,7 @@ import '../../styles/home.css';
 </div>
 
 <script>
+  import '../../scripts/hero-video.ts';
   import '../../scripts/theme.ts';
   import '../../scripts/menu.ts';
   import '../../scripts/data-flow-bg.ts';

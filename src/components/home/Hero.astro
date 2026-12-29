@@ -1,12 +1,8 @@
 ---
 /* ----------------------------------------------------------------
    src/components/home/Hero.astro
-   旧トップページ (data-flow) のヒーローをもとにしたもの。
-   見出しと紹介文だけを置く。似顔絵は About にある。
+   見出しだけを置く。背景の動画は Intro.astro が後ろに敷く。
    ---------------------------------------------------------------- */
-import { content } from '../../data/content.ts';
-
-const C = content;
 ---
 
 <section class="df-hero" id="top">
@@ -15,6 +11,5 @@ const C = content;
       <span class="red">人の</span><span class="blue">流れ</span><span>を、</span><br />
       <span>読む。</span>
     </h1>
-    <p class="df-hero-sub">{C.hero.sub}</p>
   </div>
 </section>

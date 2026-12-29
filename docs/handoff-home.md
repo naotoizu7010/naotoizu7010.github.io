@@ -2,7 +2,7 @@
 
 新トップページ (`/`) の実装メモ。作業を引き継ぐとき、または中断した作業を再開するときに読む。
 
-作業ブランチ: `claude/homepage-design-update-bdb8fd`
+作業ブランチ: `claude/hero-video`
 
 ## いまの状態
 
@@ -13,7 +13,7 @@
 
 | # | セクション | 背景 | ファイル |
 | --- | --- | --- | --- |
-| 1 | ヒーロー | 地の色 (グリッド + ドット) | `src/components/home/Hero.astro` |
+| 1 | ヒーロー | 動画 (`Intro.astro`) | `src/components/home/Hero.astro` |
 | — | News (お知らせ) | 白 | `src/components/home/News.astro` (中身は `content.ts` の `news`。新しい3件だけを出し、全件は `/news`。0件なら出ない) |
 | — | ~~Mission (My Theme)~~ | 白 | `src/components/home/Mission.astro` **← 非表示中** |
 | 2 | About + 基本情報 | 薄グレー | `src/components/home/About.astro` |
@@ -26,8 +26,27 @@ Activities を戻すときは、`HomePage.astro` の2か所のコメントを外
 `{ label: 'Activities', href: '#activities' }` を足す。あわせて `Personality.astro` の `hp-cut` と、
 `tokens.css` のダークの `--hp-ink` (元は `#060813`)、`.hp-section--ink + .hp-section--paper` の行、`sections.css` の `#personality` の行も元に戻し、見出しの上の番号 (`02 / Personality`) を 03 にする。
 
-ヒーローとフッターは旧トップページ (data-flow 版) の markup をそのまま使っている。
+フッターは旧トップページ (data-flow 版) の markup をそのまま使っている。
 背景のグリッド・流れる曲線・ドットのアニメーションも旧版のまま (`src/scripts/data-flow-bg.ts`)。
+
+## ローディングとオープニング
+
+最初に開いたときは、ローディング画面 → 動画を全画面で再生 → 引きの途中（7.2秒）でヘッダーと見出しを出す。
+2周目からは見出しの後ろで流れる。動画は17.9秒で繰り返す。
+
+- 仕組みと流さない条件: `src/components/home/Intro.astro` の先頭のコメント
+- 読み込みの順番: HTML だけでローディングを出し、そのあとに動画を読む。このため CSS は HTML に入れ
+  （`astro.config.mjs` の `inlineStylesheets`）、フォントの CSS は描画を止めない形で読む（`Base.astro`）
+- 進行（待つ時間の上限、本文を出す秒）: `src/scripts/hero-video.ts` の先頭
+  - ローディングは最短 2 秒。30 秒たっても動画が読めなければ、本文と静止画を先に出し、読めしだい動画に替える
+- ローディングの絵: `src/scripts/loader-flow.ts`。待つほど輪に人がたまる。道も人も乱数で作った架空のもの
+- 見た目: `src/styles/home/intro.css`
+- 動画: `public/hero/opening-{pc,sp}-{light,dark}.mp4`（PC 2560×1440、スマホ 864×1870、30fps）。
+  画面の形（縦横比 3/4 以下はスマホ用）とテーマに合う1本だけを読む。
+  引いた位置（8.5秒）から始められるよう、そこにキーフレームを置く（`-force_key_frames 8.5`）
+- 静止画: `public/hero/still-*.jpg`。動画の 8.5 秒と同じ絵。読み込み中や、動画を流せないときの代わり
+- 動画と静止画の元は別に管理している。カットの秒数を変えたら、`hero-video.ts` の `CUTS` と `REVEAL_AT` も直す
+- オープニングは同じタブでは1回だけ流れる。確認するときは `/?intro` を開く（`/?intro=3` なら3カット目から始まる）
 
 ## 【要対応】Mission (My Theme) セクションを作り直す
 
@@ -62,12 +81,13 @@ Activities を戻すときは、`HomePage.astro` の2か所のコメントを外
 
 ### スタイル
 
-- `src/styles/home.css` が入口。中身は `src/styles/home/` の4ファイル:
+- `src/styles/home.css` が入口。中身は `src/styles/home/` の6ファイル:
   - `tokens.css` — 色・フォント・レイアウト変数、共通パーツ (eyebrow / 見出し / ボタン / 透かし文字 / 斜めカット)
   - `legacy.css` — 旧デザインのヒーローとフッター、背景アニメーション
   - `header.css` — 固定ヘッダーとモバイルメニュー
   - `sections.css` — 各セクションのレイアウト
   - `responsive.css` — タブレット / スマホの組み替え
+  - `intro.css` — ヒーローの背景の動画、ローディング、オープニング
 - 色とフォントの変数は `.hp-root` に定義。値は `src/styles/data-flow/core.css` からのコピー。
   **新しい色は足していない。** 色を触るときは両方を揃えること。
 - クラスの接頭辞は `hp-`。ただし旧デザイン由来のものと、

@@ -99,7 +99,8 @@
 .df-hero-title {
   font-family: 'Noto Sans JP', sans-serif;
   font-weight: 900;
-  font-size: 116px;
+  /* 幅 780px までは 116px のまま。そこからは画面幅と同じ比率で縮む (116 / 780 = 14.87%) */
+  font-size: min(116px, 14.87vw);
   line-height: 0.96;
   letter-spacing: -0.04em;
   white-space: nowrap;
@@ -107,19 +108,6 @@
 }
 .df-hero-title .red { color: var(--df-red); }
 .df-hero-title .blue { color: var(--df-blue); }
-.df-hero-sub {
-  margin-top: 32px;
-  font-size: 17px;
-  line-height: 1.8;
-  max-width: 600px;
-  white-space: pre-line;
-}
-@media (min-width: 760px) and (max-width: 1120px) {
-  .df-hero-title { font-size: 88px; letter-spacing: -0.035em; }
-}
-@media (min-width: 1121px) and (max-width: 1280px) {
-  .df-hero-title { font-size: 100px; }
-}
 
 /* ---------------------------------------------------------------
    FOOTER
@@ -223,8 +211,6 @@
   .df-page-bg-flows { opacity: 0.7; }
 
   .df-hero { padding: calc(32px + var(--hp-header-h)) 0 56px; min-height: 0; }
-  .df-hero-title { font-size: 56px; letter-spacing: -0.035em; }
-  .df-hero-sub { font-size: 15px; margin-top: 20px; }
 
   .df-footer { padding: 56px 0 28px; }
   .df-footer-top { grid-template-columns: 1fr; gap: 36px; padding-bottom: 32px; }
