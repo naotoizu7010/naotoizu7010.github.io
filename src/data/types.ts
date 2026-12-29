@@ -41,7 +41,7 @@ export type LinkItem = {
   accent?: 'red' | 'blue' | 'fg';
 };
 
-/* お知らせのタグ。色はタグごとに決まっていて、components/NewsRow.astro の tagColor で割り当てる */
+/* お知らせのタグ。色はタグごとに決まっていて、data/news.ts の tagColor で割り当てる */
 export type NewsTag = 'AWARD' | 'PAPER' | 'TALK' | 'ARTICLE' | 'MEDIA' | 'RELEASE';
 
 /* 記事の1段落。文章は文字列で書く（\n で改行）。links は1行に1つずつ並べて出す */

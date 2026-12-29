@@ -1,0 +1,186 @@
+---
+/* ----------------------------------------------------------------
+   src/pages/news.astro
+   お知らせの一覧（全件）。年と区分（タグ）で絞り込め、10件を超えるとページに分ける。
+   全件を HTML に入れておき、絞り込みとページ分けは下の script で行う（JS がなければ全件が並ぶ）。
+   選んだ内容は ?year=2026&tag=AWARD&page=2 の形で URL に残す。
+   中身は content.ts の news、外枠の見た目は cv.css、年の切り替えは research.css を共有。
+   ---------------------------------------------------------------- */
+import Base from '../layouts/Base.astro';
+import ThemeSwitch from '../components/ThemeSwitch.astro';
+import NewsAccordion from '../components/NewsAccordion.astro';
+import { news, tagColor } from '../data/news.ts';
+import type { NewsTag } from '../data/types';
+import '../styles/cv.css';
+import '../styles/research.css';
+import '../styles/news.css';
+
+// 切り替えに出す年と区分。お知らせのあるものだけを出す。年は新しい順、区分は tagColor の順に並べる
+const years = [...new Set(news.map((n) => n.date.slice(0, 4)))];
+const tags = (Object.keys(tagColor) as NewsTag[]).filter((t) => news.some((n) => n.tags.includes(t)));
+const filters: { key: string; label: string; options: { value: string; color?: string }[] }[] = [
+  { key: 'year', label: '年で絞り込む', options: years.map((value) => ({ value })) },
+  { key: 'tag', label: '区分で絞り込む', options: tags.map((value) => ({ value, color: tagColor[value] })) },
+];
+---
+
+<Base title="News — 大泉直人 / Naoto Oizumi" description="大泉直人の受賞・論文・発表などのお知らせ一覧。">
+  <main class="cv-root news-root">
+    <header class="cv-header">
+      <div class="cv-topbar">
+        <a href="/" class="cv-back">← Back to top</a>
+        <div class="cv-switches">
+          <ThemeSwitch lang="ja" />
+        </div>
+      </div>
+      <h1 class="cv-name">News</h1>
+      {filters.map((f) => (
+        <div class="pub-years" role="group" aria-label={f.label} data-filter={f.key}>
+          <button type="button" data-value="all" aria-pressed="true">すべて</button>
+          {/* 「すべて」は左に固定し、残りは入りきらないと横にスクロールする */}
+          <div class="news-chips">
+            {f.options.map(({ value, color }) => (
+              <button type="button" data-value={value} data-color={color} aria-pressed="false">{value}</button>
+            ))}
+          </div>
+        </div>
+      ))}
+    </header>
+
+    <NewsAccordion items={news} />
+
+    <p class="news-empty" role="status" hidden>当てはまるニュースはありません</p>
+
+    <nav class="news-pager" aria-label="お知らせのページ" hidden></nav>
+
+    <footer class="cv-foot">
+      <p class="cv-foot-back">
+        <a href="/">← Back to top</a>
+      </p>
+    </footer>
+  </main>
+</Base>
+
+<script>
+  const PAGE_SIZE = 10;
+  const root = document.querySelector<HTMLElement>('.news-root')!;
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>('.pub-years button')];
+  const rows = [...root.querySelectorAll<HTMLElement>('.hp-news-list > li')];
+  const pager = root.querySelector<HTMLElement>('.news-pager')!;
+  const empty = root.querySelector<HTMLElement>('.news-empty')!;
+
+  // 横スクロールするボタンの列。続きがある側の端だけを、スクロールした量に合わせてぼかす (news.css)
+  const chips = [...root.querySelectorAll<HTMLElement>('.news-chips')];
+  const FADE = 32;
+  const updateFade = (el: HTMLElement) => {
+    const rest = el.scrollWidth - el.clientWidth - el.scrollLeft;
+    el.style.setProperty('--fade-left', `${Math.min(FADE, Math.max(0, el.scrollLeft))}px`);
+    el.style.setProperty('--fade-right', `${Math.min(FADE, Math.max(0, rest))}px`);
+  };
+  // 選んだボタンが端に隠れていたら、列の中央まで動かす
+  const revealSelected = (el: HTMLElement) => {
+    const b = el.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!b) return;
+    const box = el.getBoundingClientRect();
+    const r = b.getBoundingClientRect();
+    if (r.left >= box.left + FADE && r.right <= box.right - FADE) return;
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollBy({ left: r.left + r.width / 2 - (box.left + box.width / 2), behavior: smooth ? 'smooth' : 'auto' });
+  };
+  const resized = new ResizeObserver((entries) => entries.forEach((e) => updateFade(e.target as HTMLElement)));
+  chips.forEach((el) => {
+    el.addEventListener('scroll', () => updateFade(el), { passive: true });
+    resized.observe(el);
+  });
+
+  type State = { year: string; tag: string; page: number };
+  const ALL: State = { year: 'all', tag: 'all', page: 1 };
+  let current = ALL; // いま表示している内容
+
+  const keyOf = (b: HTMLElement) => b.closest<HTMLElement>('[data-filter]')!.dataset.filter as 'year' | 'tag';
+
+  // 年と区分の両方に当てはまるもの
+  const rowsOf = ({ year, tag }: State) =>
+    rows.filter(
+      (li) =>
+        (year === 'all' || li.dataset.year === year) && (tag === 'all' || li.dataset.tags!.split(' ').includes(tag)),
+    );
+
+  const urlOf = ({ year, tag, page }: State) => {
+    const q = new URLSearchParams();
+    if (year !== 'all') q.set('year', year);
+    if (tag !== 'all') q.set('tag', tag);
+    if (page > 1) q.set('page', String(page));
+    const query = q.toString();
+    return location.pathname + (query && `?${query}`);
+  };
+
+  const render = (state: State) => {
+    current = state;
+    const { page } = state;
+    const matched = rowsOf(state);
+    const shown = new Set(matched.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE));
+    rows.forEach((li) => (li.hidden = !shown.has(li)));
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === state[keyOf(b)])));
+    empty.hidden = matched.length > 0;
+    chips.forEach(revealSelected);
+
+    const last = Math.ceil(matched.length / PAGE_SIZE);
+    pager.hidden = last <= 1;
+    pager.replaceChildren(
+      ...Array.from({ length: last }, (_, i) => {
+        const a = document.createElement('a');
+        a.href = urlOf({ ...state, page: i + 1 });
+        a.textContent = String(i + 1);
+        a.setAttribute('aria-label', `${i + 1}ページ目`);
+        if (i + 1 === page) a.setAttribute('aria-current', 'page');
+        return a;
+      }),
+    );
+  };
+
+  // URL の年・区分・ページを表示する。ボタンにない年や区分は「すべて」、ないページは1ページ目に戻す
+  const renderFromUrl = () => {
+    const q = new URLSearchParams(location.search);
+    const pick = (key: 'year' | 'tag') =>
+      buttons.find((b) => keyOf(b) === key && b.dataset.value === q.get(key))?.dataset.value ?? 'all';
+    const state = { year: pick('year'), tag: pick('tag'), page: 1 };
+    const last = Math.ceil(rowsOf(state).length / PAGE_SIZE);
+    const p = Number(q.get('page') ?? 1);
+    render({ ...state, page: Number.isInteger(p) && p >= 1 && p <= last ? p : 1 });
+  };
+
+  // /news/#<id> で来たら、その記事のあるページに切り替え、開いて見せる
+  const openByHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const item = id && document.getElementById(id);
+    if (!(item instanceof HTMLDetailsElement)) return;
+    const li = item.closest('li')!;
+    if (li.hidden) render({ ...ALL, page: Math.floor(rows.indexOf(li) / PAGE_SIZE) + 1 });
+    item.open = true;
+    item.scrollIntoView();
+  };
+
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      history.pushState(null, '', urlOf({ ...current, [keyOf(b)]: b.dataset.value!, page: 1 }));
+      renderFromUrl();
+    }),
+  );
+
+  pager.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest('a');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // 新しいタブで開く操作はそのまま通す
+    e.preventDefault();
+    history.pushState(null, '', a.href);
+    renderFromUrl();
+    window.scrollTo(0, 0);
+    // 押したリンクは作り直されて消えるので、キーボード操作の位置を今のページ番号に戻す
+    pager.querySelector<HTMLElement>('[aria-current]')?.focus({ preventScroll: true });
+  });
+
+  window.addEventListener('popstate', renderFromUrl);
+  window.addEventListener('hashchange', openByHash);
+  renderFromUrl();
+  openByHash();
+</script>

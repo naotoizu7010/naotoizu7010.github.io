@@ -38,7 +38,7 @@ const splitSource = (text: string) => text.split(/(?=（[^（）]*）$)/);
   {items.map((n) => {
     const entry = n.research ? findPub(n.research) : undefined;
     return (
-      <li>
+      <li data-year={n.date.slice(0, 4)} data-tags={n.tags.join(' ')}>
         {entry || n.article ? (
           <details class="news-item" id={n.article?.id}>
             <summary class="hp-news-row">
@@ -130,16 +130,4 @@ const splitSource = (text: string) => text.split(/(?=（[^（）]*）$)/);
       };
     });
   });
-
-  // /news/#<id> で来たら、その記事を開いて見せる
-  const openByHash = () => {
-    const id = decodeURIComponent(location.hash.slice(1));
-    const item = id && document.getElementById(id);
-    if (item instanceof HTMLDetailsElement) {
-      item.open = true;
-      item.scrollIntoView();
-    }
-  };
-  openByHash();
-  window.addEventListener('hashchange', openByHash);
 </script>

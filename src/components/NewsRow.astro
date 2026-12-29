@@ -4,22 +4,14 @@
    お知らせ1行の中身（日付 / タグ / タイトル）。
    トップの NewsList.astro と、/news の NewsAccordion.astro で共通に使う。
    ---------------------------------------------------------------- */
-import type { NewsItem, NewsTag } from '../data/types';
+import { tagColor } from '../data/news.ts';
+import type { NewsItem } from '../data/types';
 
 interface Props {
   item: NewsItem;
 }
 
 const { item } = Astro.props;
-
-const tagColor: Record<NewsTag, string> = {
-  AWARD: 'red',
-  PAPER: 'green',
-  TALK: 'blue',
-  ARTICLE: 'orange',
-  MEDIA: 'teal',
-  RELEASE: 'purple',
-};
 
 // タイトルを単語で区切る。/news で開いたとき、改行位置を変えずに単語ごとに太字を重ねるため (news.css)。
 // 助詞などのひらがなと、行頭に来てはいけない記号は前の語に、開きかっこは次の語に付ける

@@ -23,6 +23,11 @@ html[data-pre-theme='dark'] {
   max-width: 960px;
 }
 
+/* 絞り込みのボタンと一覧を近づける */
+.news-root .cv-header {
+  margin-bottom: 32px;
+}
+
 /* 一覧の最後の罫線がそのまま区切りになる。フッターの線も出すと空の行に見えるので消し、線のぶん空いていた余白を詰める */
 .news-root .cv-foot {
   margin-top: 40px;
@@ -257,6 +262,81 @@ summary.hp-news-row:focus-visible {
   white-space: nowrap;
 }
 
+/* 年の切り替えの下に、区分の切り替えを並べる */
+.pub-years + .pub-years {
+  margin-top: 12px;
+}
+
+/* ボタンはいつも1行に並べる。「すべて」は左に固定し、残り (.news-chips) は入りきらないと横にスクロールする */
+.news-root .pub-years {
+  flex-wrap: nowrap;
+}
+
+.news-root .pub-years button {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* 端のぼかしの幅 (--fade-left / --fade-right) は news.astro の script が入れる。
+   余白とその打ち消しは、フォーカスの枠線が切れないようにするため */
+.news-chips {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+  margin: -4px;
+  padding: 4px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  --fade: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--fade-left, 0px),
+    #000 calc(100% - var(--fade-right, 0px)),
+    transparent
+  );
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
+}
+
+.news-chips::-webkit-scrollbar {
+  display: none;
+}
+
+/* 選んでいる区分は、一覧のタグと同じ色で塗る。
+   文字は白にし、白では読みにくい明るい色（緑・橙・青緑）とダークモードでは濃い色にする */
+.pub-years button[data-color][aria-pressed='true'] {
+  background: var(--tag-color);
+  border-color: var(--tag-color);
+  color: #fff;
+}
+
+.pub-years button[data-color='red'] { --tag-color: var(--news-red); }
+.pub-years button[data-color='blue'] { --tag-color: var(--news-blue); }
+.pub-years button[data-color='green'] { --tag-color: var(--news-green); }
+.pub-years button[data-color='orange'] { --tag-color: var(--news-orange); }
+.pub-years button[data-color='teal'] { --tag-color: var(--news-teal); }
+.pub-years button[data-color='purple'] { --tag-color: var(--news-purple); }
+
+.pub-years button:is([data-color='green'], [data-color='orange'], [data-color='teal'])[aria-pressed='true'] {
+  color: var(--cv-fg);
+}
+
+html[data-pre-theme='dark'] .pub-years button[data-color][aria-pressed='true'] {
+  color: var(--cv-bg);
+}
+
+/* 絞り込みに当てはまるものがないとき */
+.news-empty {
+  margin: 0;
+  padding: 22px 12px;
+  border-bottom: 1px solid var(--cv-line);
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--cv-fg-mute);
+}
+
 /* --- ページ番号。今のページを塗りつぶす (research.css の年の切り替えと同じ見た目) --- */
 .news-pager {
   display: flex;
@@ -264,6 +344,10 @@ summary.hp-news-row:focus-visible {
   justify-content: center;
   gap: 8px;
   margin-top: 40px;
+}
+
+.news-pager[hidden] {
+  display: none;
 }
 
 .news-pager a {

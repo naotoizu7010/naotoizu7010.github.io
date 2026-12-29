@@ -1,5 +1,15 @@
 import { content } from './content.ts';
-import type { NewsItem } from './types';
+import type { NewsItem, NewsTag } from './types';
+
+/* タグの色。/news の区分の切り替えは、この順に並べる */
+export const tagColor: Record<NewsTag, string> = {
+  AWARD: 'red',
+  PAPER: 'green',
+  TALK: 'blue',
+  ARTICLE: 'orange',
+  MEDIA: 'teal',
+  RELEASE: 'purple',
+};
 
 /* お知らせを新しい順に並べたもの。トップと /news で使う */
 export const news: NewsItem[] = [...content.news].sort((a, b) => b.date.localeCompare(a.date));
