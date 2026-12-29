@@ -17,10 +17,75 @@ const LIMITS = { name: 100, affiliation: 200, email: 254, message: 4000 };
 // 1時間に受け付ける件数。いたずらでメールの送信枠を使い切られないようにする
 const MAX_PER_HOUR = 20;
 
+// シートの列幅 (px)。HEADERS と同じ順
+const COLUMN_WIDTHS = [170, 150, 210, 230, 130, 520, 100];
+
+// シートの配色 (naoto palette)
+const COLORS = {
+  text: '#0A0F1F',
+  note: '#6A7286',
+  line: '#DDE2EC',
+  headerText: '#FFFFFF',
+  header: '#2A56F0',
+  name: '#F1F3FE',
+  sent: '#CCEBC3',
+  unsent: '#FADBDF',
+};
+
 /** 最初に1回、エディタから実行する。権限を許可すると、シートを作ってテストメールを送る */
 function setup() {
-  getSheet_();
+  formatSheet();
   MailApp.sendEmail(getRecipient_(), '【サイト】お問い合わせフォームの設定確認', 'このメールが届けば、通知の設定は完了です。');
+}
+
+/**
+ * シートの見た目を整える。エディタから実行する。記録した内容は変えない。
+ * 何度実行してもよいが、手で変えた列幅や条件付き書式はここの設定に戻る。
+ * まだ空の行にも書式を付けておくので、あとから届いた行も同じ見た目になる。
+ */
+function formatSheet() {
+  const sheet = getSheet_();
+  const columns = HEADERS.length;
+  const rows = Math.max(sheet.getMaxRows() - 1, 1);
+  const column = (name) => sheet.getRange(2, HEADERS.indexOf(name) + 1, rows, 1);
+
+  COLUMN_WIDTHS.forEach((width, i) => sheet.setColumnWidth(i + 1, width));
+  sheet.setHiddenGridlines(true);
+  sheet.setTabColor(COLORS.header);
+
+  sheet.setRowHeight(1, 36);
+  sheet.getRange(1, 1, 1, columns)
+    .setBackground(COLORS.header)
+    .setFontColor(COLORS.headerText)
+    .setFontWeight('bold')
+    .setVerticalAlignment('middle');
+
+  sheet.getRange(2, 1, rows, columns)
+    .setFontColor(COLORS.text)
+    .setVerticalAlignment('top')
+    .setWrapStrategy(SpreadsheetApp.WrapStrategy.WRAP)
+    .setBorder(null, null, true, null, null, true, COLORS.line, SpreadsheetApp.BorderStyle.SOLID);
+
+  column('受信日時').setNumberFormat('yyyy/mm/dd (ddd) hh:mm').setHorizontalAlignment('left').setFontColor(COLORS.note);
+  column('お名前').setFontWeight('bold');
+  column('通知メール').setHorizontalAlignment('center');
+
+  // 届いている行だけ、お名前に薄い色を敷き、通知メールの成否を色で分ける
+  const rule = (name, formula, color) => SpreadsheetApp.newConditionalFormatRule()
+    .whenFormulaSatisfied(formula)
+    .setBackground(color)
+    .setRanges([column(name)])
+    .build();
+  sheet.setConditionalFormatRules([
+    rule('お名前', '=$B2<>""', COLORS.name),
+    rule('通知メール', '=$G2="送信済み"', COLORS.sent),
+    rule('通知メール', '=$G2="未送信"', COLORS.unsent),
+  ]);
+
+  // 用件は画面に出していない間ずっと空なので、列を隠す
+  const topic = HEADERS.indexOf('用件') + 1;
+  if (column('用件').getValues().some(([value]) => value !== '')) sheet.showColumns(topic);
+  else sheet.hideColumns(topic);
 }
 
 /** URL をブラウザで開いたときの動作確認用 */
