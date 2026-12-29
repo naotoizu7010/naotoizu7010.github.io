@@ -17,10 +17,14 @@
 | — | News (お知らせ) | 白 | `src/components/home/News.astro` (中身は `content.ts` の `news`。0件なら出ない) |
 | — | ~~Mission (My Theme)~~ | 白 | `src/components/home/Mission.astro` **← 非表示中** |
 | 2 | About + 基本情報 | 薄グレー | `src/components/home/About.astro` |
-| 3 | Activities | 白 | `src/components/home/Activities.astro` |
-| 4 | Personality | 濃紺 | `src/components/home/Personality.astro` |
-| 5 | Links | 白 | `src/components/home/Links.astro` |
-| 6 | フッター | 濃紺 | `src/components/home/Footer.astro` |
+| — | ~~Activities~~ | 白 | `src/components/home/Activities.astro` **← 非表示** |
+| 3 | Personality | 濃紺 (上は斜めカット) | `src/components/home/Personality.astro` |
+| 4 | Links | 白 (ダークでは地の色) | `src/components/home/Links.astro` |
+| 5 | フッター | 濃紺 | `src/components/home/Footer.astro` |
+
+Activities を戻すときは、`HomePage.astro` の2か所のコメントを外し、`content.ts` の `nav` に
+`{ label: 'Activities', href: '#activities' }` を足す。あわせて `Personality.astro` の `hp-cut` と、
+`tokens.css` のダークの `--hp-ink` (元は `#060813`)、`.hp-section--ink + .hp-section--paper` の行、`sections.css` の `#personality` の行も元に戻し、見出しの上の番号 (`02 / Personality`) を 03 にする。
 
 ヒーローとフッターは旧トップページ (data-flow 版) の markup をそのまま使っている。
 背景のグリッド・流れる曲線・ドットのアニメーションも旧版のまま (`src/scripts/data-flow-bg.ts`)。

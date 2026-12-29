@@ -43,7 +43,6 @@ export const content = {
   /* ナビゲーション */
   nav: [
     { label: 'About', href: '#about' },
-    { label: 'Activities', href: '#activities' },
     { label: 'Personality', href: '#personality' },
     { label: 'Links', href: '#links' },
   ] satisfies NavItem[],

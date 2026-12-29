@@ -8,17 +8,11 @@ import { content } from '../../data/content.ts';
 const C = content;
 ---
 
-<section class="hp-section hp-section--paper hp-section--wm" id="links">
+{/* 見出しは背景の透かし文字と重なるので置かない。読み上げ用の名前だけ付ける */}
+<section class="hp-section hp-section--paper hp-section--wm" id="links" aria-label={C.links.heading}>
   <div class="hp-watermark hp-watermark--left hp-watermark--red" aria-hidden="true">Links</div>
 
   <div class="hp-container">
-    <div class="hp-head hp-head--split hp-reveal">
-      <div>
-        <span class="hp-eyebrow"><span>04 / Links</span></span>
-        <h2 class="hp-h2">{C.links.heading}</h2>
-      </div>
-    </div>
-
     <div class="hp-cards hp-cards--4">
       {C.links.items.map((l, i) => {
         const external = l.href.startsWith('http');
