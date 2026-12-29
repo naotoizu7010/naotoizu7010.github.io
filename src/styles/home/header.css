@@ -14,8 +14,11 @@
   background: var(--df-paper);
   transition: box-shadow 0.4s;
 }
-.hp-header.is-stuck { box-shadow: 0 4px 24px rgba(10, 15, 31, 0.08); }
-.hp-root[data-theme='dark'] .hp-header.is-stuck { box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6); }
+/* 480px 以下は帯そのものがない (responsive.css) ので、影もつけない */
+@media (min-width: 480.02px) {
+  .hp-header.is-stuck { box-shadow: 0 4px 24px rgba(10, 15, 31, 0.08); }
+  .hp-root[data-theme='dark'] .hp-header.is-stuck { box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6); }
+}
 
 .hp-header-inner {
   max-width: var(--hp-container);
@@ -32,34 +35,8 @@
 .hp-brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  min-height: 30px; /* 文字だけだと押せる範囲が狭いので、高さを確保する */
   flex-shrink: 0;
-}
-.hp-brand-mark {
-  position: relative;
-  width: 30px;
-  height: 30px;
-  border: 1.5px solid var(--df-line-strong);
-  border-radius: 50%;
-  flex: 0 0 auto;
-}
-.hp-brand-mark::before {
-  content: '';
-  position: absolute;
-  inset: 5px;
-  border-radius: 50%;
-  background: var(--df-red);
-}
-.hp-brand-mark::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: -3px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--df-blue);
-  transform: translateX(-50%);
 }
 .hp-brand-name {
   display: block;
@@ -69,22 +46,12 @@
   letter-spacing: -0.01em;
   line-height: 1.2;
 }
-.hp-brand-sub {
-  display: block;
-  margin-top: 2px;
-  font-family: var(--df-mono);
-  font-size: 9px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--df-fg-mute);
-  white-space: nowrap;
-}
 
 /* ナビ */
 .hp-nav {
   display: flex;
   align-items: center;
-  margin-left: auto;
+  margin-inline: auto; /* 名前と EN の中央 */
 }
 /* 旧 .df-nav-link と同じく mono + 赤/青のドット */
 .hp-nav-link {

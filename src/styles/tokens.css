@@ -1,9 +1,7 @@
 /* ----------------------------------------------------------------
    src/styles/tokens.css
-   フォント読み込みと、両ページ共通のリセット・ベースタイポ。
+   両ページ共通のリセット・ベースタイポ。
    ---------------------------------------------------------------- */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
-
 *,
 *::before,
 *::after {

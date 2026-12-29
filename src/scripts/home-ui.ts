@@ -3,6 +3,7 @@
    トップページの軽い動き。
    - スクロールで各ブロックをフェードアップ (.hp-reveal → .is-in)
    - ヘッダーに影をつける (.hp-header → .is-stuck)
+   - 3本線の色を背景に合わせる (.hp-header → .is-over-ink / .is-over-footer)
    - 用語の補足の開閉 (.hp-note → .is-open)
    prefers-reduced-motion: reduce のときはフェードを行わず即表示。
    ---------------------------------------------------------------- */
@@ -39,11 +40,24 @@ function mountHeader() {
   const header = document.querySelector<HTMLElement>('.hp-header');
   if (!header) return;
 
+  // スマホでは帯がなく3本線が直接重なるので、地の色が変わる場所の上かどうかを伝える
+  const ink = document.querySelector<HTMLElement>('.hp-section--ink');
+  const footer = document.querySelector<HTMLElement>('.hp-root > footer');
+  const isUnder = (el: HTMLElement | null, y: number) => {
+    if (!el) return false;
+    const r = el.getBoundingClientRect();
+    return r.top <= y && r.bottom > y;
+  };
+
   const update = () => {
+    const y = header.offsetHeight / 2;
     header.classList.toggle('is-stuck', window.scrollY > 8);
+    header.classList.toggle('is-over-ink', isUnder(ink, y));
+    header.classList.toggle('is-over-footer', isUnder(footer, y));
   };
   update();
   window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update, { passive: true });
 }
 
 /* マウスはホバー、タッチとキーボードは「?」を押して開閉する */

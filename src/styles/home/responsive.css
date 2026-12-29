@@ -6,16 +6,12 @@
 
 @media (max-width: 1080px) {
   .hp-nav-link { padding: 0 10px; font-size: 12px; }
-  .hp-brand-sub { display: none; }
 }
 
 @media (max-width: 900px) {
   .hp-nav { display: none; }
-  .hp-header .hp-lang,
-  .hp-header .df-theme-toggle { display: none; }
   .df-burger { display: flex; }
   .hp-header-inner { justify-content: space-between; }
-  .hp-brand-sub { display: block; }
 
   .hp-head--split { flex-direction: column; align-items: flex-start; gap: 20px; }
   .hp-head--split .hp-head-lead { text-align: left; max-width: none; }
@@ -25,6 +21,38 @@
     grid-template-columns: 1fr;
   }
   .hp-news-inner { gap: 8px; }
+}
+
+/* スマホの縦では帯も名前も出さず、メニューの3本線だけを画面に直接浮かべる。
+   EN とテーマ切り替えはメニューの中にある */
+@media (max-width: 480px) {
+  .hp-header { background: none; pointer-events: none; }
+  .hp-brand,
+  .hp-header .hp-lang,
+  .hp-header .df-theme-toggle { display: none; }
+  .hp-header-inner { justify-content: flex-end; }
+
+  .df-burger {
+    --line: var(--df-fg);
+    --halo: var(--df-bg);
+    width: 44px;
+    height: 44px;
+    margin-right: -10px; /* 線の右端を本文の右端に揃える */
+    border: 0;
+    background: none;
+    gap: 5px;
+    pointer-events: auto;
+    /* 暗い影ではなく地の色のにじみ。映像の点や線、本文の文字と重なっても線が読める */
+    filter: drop-shadow(0 0 2px var(--halo)) drop-shadow(0 0 5px var(--halo));
+  }
+  .df-burger span { width: 24px; height: 2px; background: var(--line); transition: background 0.2s; }
+  /* 濃色セクションの上では白く、ページと明暗が逆のフッターの上では反転する (home-ui.ts が付け外しする) */
+  .hp-header.is-over-ink .df-burger { --line: var(--hp-on-dark); --halo: var(--hp-ink); }
+  .hp-header.is-over-footer .df-burger { --line: var(--df-bg); --halo: var(--df-fg); }
+  html.hp-intro:not(.hp-intro-reveal) .df-burger { pointer-events: none; }
+
+  /* 帯がないので、移動先はセクションの上端をそのまま画面の上端に合わせる */
+  .hp-section[id] { scroll-margin-top: 0; }
 }
 
 /* お知らせは「日付・タグ」の行と「タイトル」の行に分ける */
