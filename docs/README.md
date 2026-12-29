@@ -2,8 +2,7 @@
 [English](https://naotoizu7010.github.io/en)
 
 <p>
-  <img src="./img/main_profile.jpg" alt="Naoto Oizumi profile photo" width="30%" />
-  <img src="./img/naoto_oizumi_medium_body_白_1-1.PNG" alt="Naoto Oizumi standing photo" width="30%" />
+  <img src="../public/img/stadium_pixel.jpg" alt="大泉直人のピクセルアート" width="30%" />
 </p>
 
 # 基本情報
