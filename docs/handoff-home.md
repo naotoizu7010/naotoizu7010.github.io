@@ -134,4 +134,4 @@ Activities を戻すときは、`HomePage.astro` の2か所のコメントを外
   ヘッダーの見た目がトップと揃っていない。
 - `src/components/DataFlowPage.astro` と `src/components/data-flow/` は残してある。
   トップページからは参照していないが、`/personality` が `data-flow.css` を使っている。
-- `/personality` は準備中の旧ページのまま。トップページからのリンクは外してある。
+- `/personality` は準備中の旧ページのまま。トップページでは Links の「Personality」からだけ移れる。
