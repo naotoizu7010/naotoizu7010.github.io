@@ -1,7 +1,7 @@
 /* お問い合わせフォームの設定。受信側は gas/contact/Code.gs、手順は docs/contact-form.md */
 
 /** GAS のウェブアプリの URL（https://script.google.com/macros/s/.../exec）。空の間は送信できない */
-const deployedEndpoint = '';
+const deployedEndpoint = 'https://script.google.com/macros/s/AKfycbzhtLAmzQvZNiiWks9cqq1nmV0v1i2drJN9gQdgCKPtfWMQkdZYBN_DrkTqc5ciJcZg/exec';
 
 /** ローカルで試すときは、環境変数 PUBLIC_CONTACT_ENDPOINT で送信先を差し替えられる */
 export const contactEndpoint: string = import.meta.env.PUBLIC_CONTACT_ENDPOINT || deployedEndpoint;
