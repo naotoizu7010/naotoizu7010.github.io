@@ -21,12 +21,12 @@ const { pub, lang, award: asAward = false } = Astro.props;
 const t = {
   ja: {
     inJapanese: '',
-    pdfOnRequest: 'PDFはお問い合わせください',
+    pdfOnRequest: { before: 'PDFは', link: 'お問い合わせ', after: 'ください', href: '/contact' },
     pdfAbstract: 'PDF（受賞要旨）',
   },
   en: {
     inJapanese: ' (in Japanese)',
-    pdfOnRequest: 'Please contact me for the PDF',
+    pdfOnRequest: { before: 'Please ', link: 'contact me', after: ' for the PDF', href: '/en/contact' },
     pdfAbstract: 'PDF (Award abstract)',
   },
 }[lang];

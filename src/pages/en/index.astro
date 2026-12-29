@@ -6,6 +6,7 @@
    ---------------------------------------------------------------- */
 import Base from '../../layouts/Base.astro';
 import ThemeSwitch from '../../components/ThemeSwitch.astro';
+import { contactEndpoint } from '../../data/contact.ts';
 import '../../styles/oldhp.css';
 ---
 
@@ -156,6 +157,7 @@ import '../../styles/oldhp.css';
 
     <footer class="cv-foot">
       <h2 class="cv-h2">contact</h2>
+      {contactEndpoint && <p class="oldhp-text"><a href="/en/contact">Contact form</a></p>}
       <p class="oldhp-text">DM on Twitter(X) or Instagram</p>
       <p class="oldhp-text oldhp-more">For research inquiries: naoto-oizumi[at]aist.go.jp</p>
       <p class="cv-foot-back">

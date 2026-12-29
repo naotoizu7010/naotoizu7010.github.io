@@ -170,8 +170,12 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   border-radius: 999px;
+  transition: transform 0.24s, background 0.24s;
 }
 .df-footer-cta:hover { background: var(--df-blue); color: #fff; }
+/* .hp-btn と同じ浮き方 */
+.df-footer-cta:hover,
+.df-footer-sns a:hover { transform: translateY(-2px); }
 .df-footer-cta::after { content: "→"; font-size: 18px; }
 .df-footer-sns h4 {
   font-family: var(--df-mono);
@@ -189,6 +193,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  transition: transform 0.24s, color 0.24s;
 }
 .df-footer-sns a::after { content: "↗"; opacity: 0.55; }
 .df-footer-sns li:nth-child(odd) a:hover { color: var(--df-red); }
@@ -205,6 +210,10 @@
   opacity: 0.55;
 }
 .df-footer-top-link { opacity: 0.7; }
+@media (prefers-reduced-motion: reduce) {
+  .df-footer-cta:hover,
+  .df-footer-sns a:hover { transform: none; }
+}
 
 /* ---------------------------------------------------------------
    Mobile (旧 data-flow/responsive.css の該当分)
