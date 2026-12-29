@@ -1,46 +1,5 @@
 /* /research 専用の追加分。色・余白・行の組み方は cv.css を使う */
 
-/* 上部の「Back to top」と JP / EN の切り替え */
-.pub-topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.pub-lang {
-  display: inline-flex;
-  border: 1px solid var(--cv-line);
-  border-radius: 999px;
-  padding: 2px;
-  cursor: pointer;
-  transition: border-color 0.15s;
-}
-
-.pub-lang:hover {
-  border-color: var(--cv-fg-mute);
-}
-
-.pub-lang span {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  line-height: 1;
-  padding: 6px 12px;
-  border-radius: 999px;
-  color: var(--cv-fg-mute);
-  transition: color 0.15s, background 0.15s;
-}
-
-.pub-lang:hover span:not(.is-current) {
-  color: var(--cv-fg);
-}
-
-.pub-lang .is-current {
-  background: var(--cv-fg);
-  color: var(--cv-bg);
-}
-
 /* 年の切り替え。今選んでいる年を塗りつぶす */
 .pub-years {
   display: flex;

@@ -1,8 +1,9 @@
-<button type="button" class="df-theme-toggle" aria-label="テーマを切り替え">
-  <span class="ico" aria-hidden="true"></span>
-  <span class="df-theme-toggle-label" aria-hidden="true">
-    <span data-theme-option="light">LIGHT</span>
-    <span class="df-theme-toggle-separator">/</span>
-    <span data-theme-option="dark">DARK</span>
-  </span>
+---
+/* トップページと /personality の切り替え。見た目は Research や CV と同じ (styles/cv-switch.css)。
+   動きは scripts/theme.ts が .df-theme-toggle に付ける */
+import ThemeOptions from '../ThemeOptions.astro';
+---
+
+<button type="button" class="df-theme-toggle cv-switch cv-theme" aria-label="テーマを切り替え">
+  <ThemeOptions />
 </button>

@@ -5,6 +5,7 @@
    既存の docs/README.md の情報を構造化して使用。
    ---------------------------------------------------------------- */
 import Base from '../layouts/Base.astro';
+import ThemeSwitch from '../components/ThemeSwitch.astro';
 import { cv } from '../data/content.ts';
 import '../styles/cv.css';
 ---
@@ -12,7 +13,10 @@ import '../styles/cv.css';
 <Base title="CV — 大泉直人 / Naoto Oizumi" description="大泉直人の学歴・職歴。">
   <main class="cv-root">
     <header class="cv-header">
-      <a href="/" class="cv-back">← Back to top</a>
+      <div class="cv-topbar">
+        <a href="/" class="cv-back">← Back to top</a>
+        <ThemeSwitch />
+      </div>
       <h1 class="cv-name">大泉直人 <span lang="en">Naoto Oizumi</span></h1>
       <p class="cv-sub">last update: 2026/5/19</p>
     </header>

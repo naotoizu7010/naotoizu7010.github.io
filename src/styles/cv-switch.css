@@ -1,0 +1,75 @@
+/* ページ上部に置く、ライト/ダーク (太陽と月)・JP / EN の切り替え。
+   ThemeOptions.astro から読み込む。色は cv.css / oldhp.css の --cv-* を使う */
+
+/* トップページには --cv-* がないので、同じ役割の --df-* を割り当てる */
+.df-theme-toggle {
+  --cv-fg: var(--df-fg);
+  --cv-fg-mute: var(--df-fg-mute);
+  --cv-line: var(--df-line);
+  --cv-bg: var(--df-bg);
+}
+
+.cv-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* 「Back to top」のないページでも右端に置く */
+.cv-topbar > .cv-theme {
+  margin-left: auto;
+}
+
+.cv-switches {
+  display: flex;
+  gap: 8px;
+}
+
+.cv-switch {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--cv-line);
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.cv-switch:hover {
+  border-color: var(--cv-fg-mute);
+}
+
+.cv-switch > span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--cv-fg-mute);
+  transition: color 0.15s, background 0.15s;
+}
+
+.cv-switch:hover > span:not(.is-current) {
+  color: var(--cv-fg);
+}
+
+/* 今のモードは html の属性だけで決まるので、読み込み直後もちらつかない */
+.cv-switch > .is-current,
+html:not([data-pre-theme='dark']) .cv-theme > [data-mode='light'],
+html[data-pre-theme='dark'] .cv-theme > [data-mode='dark'] {
+  background: var(--cv-fg);
+  color: var(--cv-bg);
+}
+
+.cv-theme svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

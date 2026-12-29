@@ -5,12 +5,16 @@
    Uses the same text-focused shape as /oldHP and /cv.
    ---------------------------------------------------------------- */
 import Base from '../../layouts/Base.astro';
+import ThemeSwitch from '../../components/ThemeSwitch.astro';
 import '../../styles/oldhp.css';
 ---
 
 <Base title="English — Naoto Oizumi" description="English profile page for Naoto Oizumi based on docs/en.md." lang="en">
   <main class="cv-root oldhp-root">
     <header class="cv-header">
+      <div class="cv-topbar">
+        <ThemeSwitch lang="en" />
+      </div>
       <h1 class="cv-name">Portfolio of 7010</h1>
       <p class="cv-sub">
         <a href="/">Japanese</a>
