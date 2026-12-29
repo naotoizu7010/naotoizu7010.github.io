@@ -34,7 +34,7 @@ const t = {
     yearFilter: '年で絞り込む',
     contact: '連絡先：',
     contactBody: '各 SNS の DM、または naoto-oizumi[at]aist.go.jp',
-    pdfOnRequest: 'PDFはお問い合わせください',
+    pdfOnRequest: { before: 'PDFは', link: 'お問い合わせ', after: 'ください', href: '/contact' },
     pdfAbstract: 'PDF（受賞要旨）',
   },
   en: {
@@ -49,7 +49,7 @@ const t = {
     yearFilter: 'Filter by year',
     contact: 'Contact: ',
     contactBody: 'DM on social media, or naoto-oizumi[at]aist.go.jp',
-    pdfOnRequest: 'Please contact me for the PDF',
+    pdfOnRequest: { before: 'Please ', link: 'contact me', after: ' for the PDF', href: '/contact' },
     pdfAbstract: 'PDF (Award abstract)',
   },
 }[lang];

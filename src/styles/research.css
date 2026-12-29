@@ -271,11 +271,54 @@
 
 /* タップ後にホバー扱いが残って吹き出しが出たままにならないよう、マウスのある環境に限る */
 @media (hover: hover) {
-  .pub-btn:hover + .pub-tip {
+  .pub-btn:hover + .pub-tip,
+  .pub-tip--link:hover {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
   }
+}
+
+/* リンク入りの吹き出し。中のリンクを押せるようにし、キーボードで中へ移っても閉じない */
+.pub-tip--link {
+  pointer-events: auto;
+}
+
+.pub-tip--link:focus-within {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* チップから吹き出しへマウスを移すあいだに閉じないよう、すき間を埋める */
+.pub-tip--link::before {
+  content: '';
+  position: absolute;
+  inset: 100% 0 -9px;
+}
+
+/* 下線はふだん薄い灰色にし、ホバーで下線だけを濃くする。文字の色は変えない */
+.cv-events p .pub-tip--link a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 3px;
+}
+
+.cv-events p .pub-tip--link a:is(:hover, :focus-visible) {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, currentColor 85%, transparent);
+}
+
+/* 指で押しやすいよう、見た目は変えずに押せる範囲だけ広げる */
+.pub-tip--link a {
+  position: relative;
+}
+
+.pub-tip--link a::after {
+  content: '';
+  position: absolute;
+  inset: -12px -4px;
 }
 
 /* お知らせなどから /research/#<id> で飛んできたとき、その業績の背景を2回明滅させて場所を知らせる。
