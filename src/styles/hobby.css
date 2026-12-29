@@ -85,6 +85,9 @@ html.hp-js .hb-rail {
   touch-action: pan-y;
   cursor: grab;
 }
+/* 枠線は、カードを横切らないように、傾いた列のほうに付ける */
+.hb-rail:focus { outline: none; }
+.hb-rail:focus-visible .hb-track { outline: 3px solid #5A7CFF; outline-offset: 14px; }
 html.hp-js .hb-rail.is-dragging { cursor: grabbing; }
 .hb-rail.is-dragging .hb-card { pointer-events: none; }
 

@@ -21,7 +21,8 @@ const C = content;
   <div class="hp-cut hp-cut--top hp-cut--bg" aria-hidden="true"></div>
   <div class="hp-watermark hp-watermark--right" aria-hidden="true">Person</div>
 
-  <div class="hb-rail">
+  {/* tabindex は、キーボードでもカードを送れるようにするため */}
+  <div class="hb-rail" tabindex="0" role="group" aria-label="趣味のカード。左右の矢印キーで送れます">
     <ul class="hb-track">
       {hobbies.map((hobby) => (
         <li class="hb-slot"><HobbyCard hobby={hobby} /></li>

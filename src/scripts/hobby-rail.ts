@@ -2,9 +2,10 @@
    src/scripts/hobby-rail.ts
    トップページの流れるカード (.hb-rail)。
    - カードの列を複製してつなぎ、右から左へ流し続ける
-   - マウスを載せている間と画面の外では止める
+   - マウスを載せている間・キーボードで選んでいる間・画面の外では止める
    - ドラッグ・スワイプ・横スクロールで送れる。ドラッグとスワイプは、離すと勢いを残して元の速さに戻る
-   - prefers-reduced-motion: reduce のときは自動では流さず、ドラッグだけ受け付ける
+   - Tab で列を選ぶと、左右の矢印キーで1枚ずつ送れる
+   - prefers-reduced-motion: reduce のときは自動では流さず、上の操作だけ受け付ける
    ---------------------------------------------------------------- */
 
 const SPEED = 42; // 流れる速さ (px/秒)
@@ -21,6 +22,7 @@ function mountRail(rail: HTMLElement) {
   let lead = 0; // 画面の左外に余分に置いておく幅
   let x = 0; // 流れた量。0 以上 loop 未満
   let v = 0; // 勢い (px/秒、左向きが正)
+  let glide = 0; // 矢印キーで送る残りの量 (px)
 
   const draw = () => {
     if (loop > 0) x = ((x % loop) + loop) % loop;
@@ -46,6 +48,7 @@ function mountRail(rail: HTMLElement) {
   };
 
   let hovering = false;
+  let focused = false;
   let visible = false;
   let drag: { id: number; startX: number; lastX: number; lastT: number; moved: boolean } | null = null;
 
@@ -55,10 +58,12 @@ function mountRail(rail: HTMLElement) {
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
     if (!drag) {
-      const target = hovering || reduced.matches ? 0 : SPEED;
+      const target = hovering || focused || reduced.matches ? 0 : SPEED;
       v += (target - v) * (1 - Math.exp(-dt * 4));
-      if (Math.abs(v) > 0.5) {
-        x += v * dt;
+      const step = Math.abs(glide) < 0.5 ? glide : glide * (1 - Math.exp(-dt * 12));
+      glide -= step;
+      if (step !== 0 || Math.abs(v) > 0.5) {
+        x += v * dt + step;
         draw();
       }
     }
@@ -85,6 +90,7 @@ function mountRail(rail: HTMLElement) {
     if (e.button !== 0 || drag) return;
     drag = { id: e.pointerId, startX: e.clientX, lastX: e.clientX, lastT: e.timeStamp, moved: false };
     v = 0;
+    glide = 0;
   });
   window.addEventListener('pointermove', (e) => {
     if (!drag || e.pointerId !== drag.id) return;
@@ -125,6 +131,27 @@ function mountRail(rail: HTMLElement) {
     },
     { passive: false },
   );
+
+  /* キーボード。マウスで押して選ばれただけのときは止めない */
+  rail.addEventListener('focus', () => {
+    focused = rail.matches(':focus-visible');
+  });
+  rail.addEventListener('blur', () => {
+    focused = false;
+  });
+  rail.addEventListener('keydown', (e) => {
+    if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    focused = true;
+    v = 0;
+    const slot = (loop / originals.length) * (e.key === 'ArrowRight' ? 1 : -1);
+    if (reduced.matches) {
+      x += slot;
+      draw();
+    } else {
+      glide += slot;
+    }
+  });
 
   measure();
   window.addEventListener('resize', measure, { passive: true });
