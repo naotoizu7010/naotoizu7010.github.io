@@ -44,6 +44,7 @@ export const content = {
 
   /* ナビゲーション */
   nav: [
+    { label: 'News', href: '#news' },
     { label: 'About', href: '#about' },
     { label: 'Personality', href: '#personality' },
     { label: 'Links', href: '#links' },
