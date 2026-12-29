@@ -1,0 +1,52 @@
+---
+/* ----------------------------------------------------------------
+   src/pages/news/[...page].astro
+   お知らせの一覧（全件）。10件ごとに /news、/news/2、… と分ける。
+   中身は content.ts の news、外枠の見た目は cv.css を共有。
+   ---------------------------------------------------------------- */
+import Base from '../../layouts/Base.astro';
+import ThemeSwitch from '../../components/ThemeSwitch.astro';
+import NewsAccordion from '../../components/NewsAccordion.astro';
+import { news } from '../../data/news.ts';
+import type { GetStaticPaths, Page } from 'astro';
+import type { NewsItem } from '../../data/types';
+import '../../styles/cv.css';
+import '../../styles/research.css';
+import '../../styles/news.css';
+
+export const getStaticPaths = (({ paginate }) => paginate(news, { pageSize: 10 })) satisfies GetStaticPaths;
+
+const { page } = Astro.props as { page: Page<NewsItem> };
+const pages = Array.from({ length: page.lastPage }, (_, i) => i + 1);
+const suffix = page.currentPage > 1 ? ` (${page.currentPage})` : '';
+---
+
+<Base title={`News${suffix} — 大泉直人 / Naoto Oizumi`} description="大泉直人の受賞・論文・発表などのお知らせ一覧。">
+  <main class="cv-root news-root">
+    <header class="cv-header">
+      <div class="cv-topbar">
+        <a href="/" class="cv-back">← Back to top</a>
+        <div class="cv-switches">
+          <ThemeSwitch lang="ja" />
+        </div>
+      </div>
+      <h1 class="cv-name">News</h1>
+    </header>
+
+    <NewsAccordion items={page.data} />
+
+    {page.lastPage > 1 && (
+      <nav class="news-pager" aria-label="お知らせのページ">
+        {pages.map((n) => (
+          <a href={n === 1 ? '/news' : `/news/${n}`} aria-current={n === page.currentPage ? 'page' : undefined}>{n}</a>
+        ))}
+      </nav>
+    )}
+
+    <footer class="cv-foot">
+      <p class="cv-foot-back">
+        <a href="/">← Back to top</a>
+      </p>
+    </footer>
+  </main>
+</Base>
