@@ -23,6 +23,8 @@ export type {
   TextPart,
 } from './types';
 
+import { contactEndpoint } from './contact.ts';
+
 export const content = {
   name_ja: '大泉直人',
   name_en: 'Naoto Oizumi',
@@ -238,7 +240,7 @@ export const content = {
     big_top: '人の流れを、',
     big_red: 'データで、',
     big_blue: '見てみよう。',
-    cta_label: 'お問い合わせ（準備中）',
+    cta_label: contactEndpoint ? 'お問い合わせ' : 'お問い合わせ（準備中）',
     cta_href: '/contact',
     sns: [
       { label: 'Twitter / X', href: 'https://x.com/naotoizu_7010' },

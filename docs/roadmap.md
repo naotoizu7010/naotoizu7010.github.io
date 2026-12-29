@@ -27,8 +27,8 @@
   - 現在の Coming soon ページから置き換える。
 
 - [ ] Contactページの本実装
-  - フォームにするか、SNSやメール導線にするか決める。
-  - 現在の Coming soon ページから置き換える。
+  - 自作フォーム＋Google Apps Script で作成済み。設置の手順は `docs/contact-form.md` を参照。
+  - 残り: GAS を設置し、URL を `src/data/contact.ts` に入れる。入れるまでは Coming soon ページのまま。
 
 - [ ] 旧URL対応
   - `/profileslide`
