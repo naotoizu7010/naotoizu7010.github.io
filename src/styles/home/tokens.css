@@ -57,8 +57,8 @@
   --df-line-strong: #ECEFFB;
   --df-grid: rgba(236, 239, 251, 0.06);
   --df-dot-opacity: 1.12;
-  /* 上下の白セクション (--df-paper = #101733) と同色にならないよう、地より濃くする */
-  --hp-ink: #060813;
+  /* すぐ上の About (--df-bg = #060814) と同色だと斜めカットが見えないので、面の色にする */
+  --hp-ink: #101733;
 
   --hp-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
   --hp-shadow-hover: 0 24px 56px rgba(0, 0, 0, 0.66);
@@ -88,6 +88,8 @@
 .hp-section--paper { background: var(--df-paper); }
 .hp-section--bg { background: var(--df-bg); }
 .hp-section--ink { background: var(--hp-ink); color: var(--hp-on-dark); }
+/* ダークでは濃色セクションと白セクションが同じ色になるので、続くとき (Links) は地の色に落とす */
+.hp-root[data-theme='dark'] .hp-section--ink + .hp-section--paper { background: var(--df-bg); }
 
 /* 見出しの上に置く「バー + ラベル」 */
 .hp-eyebrow {
