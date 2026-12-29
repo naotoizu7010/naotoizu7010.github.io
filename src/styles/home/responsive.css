@@ -36,6 +36,7 @@
   }
   .hp-news-title { grid-column: 1 / 3; grid-row: 2; }
   .hp-news-arrow { grid-column: 3; grid-row: 1 / 3; }
+  .hp-news-all { padding-right: 7px; }
 }
 
 /* About の幅は、画面ではなく本文の幅 (左右の余白を除いた幅) で切り替える。

@@ -1,60 +1,36 @@
 ---
 /* ----------------------------------------------------------------
    src/components/NewsList.astro
-   お知らせの行（日付 / タグ / タイトル）を新しい順に並べる。
-   トップページ (home/News.astro) と /news で共通に使う。
-   max を渡すと、新しいものからその件数だけ出す。
-   見た目はトップが home/sections.css、/news が news.css。
+   トップページのお知らせの行。新しいものから max 件だけ出す。
+   見た目は home/sections.css。
    ---------------------------------------------------------------- */
-import { content } from '../data/content.ts';
-import type { NewsTag } from '../data/types';
+import NewsRow from './NewsRow.astro';
+import { isExternal, news, newsHref } from '../data/news.ts';
 
 interface Props {
-  max?: number;
+  max: number;
 }
 
-const { max } = Astro.props;
-const items = [...content.news].sort((a, b) => b.date.localeCompare(a.date)).slice(0, max);
-
-const tagColor: Record<NewsTag, string> = {
-  AWARD: 'red',
-  PAPER: 'green',
-  TALK: 'blue',
-  ARTICLE: 'orange',
-  MEDIA: 'teal',
-};
-
-const fmt =(d: string) => d.replaceAll('-', '.');
-const isExternal = (href: string) => /^https?:\/\//.test(href);
+const items = news.slice(0, Astro.props.max);
 ---
 
 <ul class="hp-news-list">
   {items.map((n) => {
-    const body = (
-      <>
-        <time class="hp-news-date" datetime={n.date}>{fmt(n.date)}</time>
-        <span class="hp-news-tags">
-          {n.tags.map((tag) => (
-            <span class={`hp-news-tag hp-news-tag--${tagColor[tag]}`}>{tag}</span>
-          ))}
-        </span>
-        <span class="hp-news-title">{n.title}</span>
-        {n.href && <span class="hp-news-arrow" aria-hidden="true">→</span>}
-      </>
-    );
+    const href = newsHref(n);
     return (
       <li>
-        {n.href ? (
+        {href ? (
           <a
             class="hp-news-row"
-            href={n.href}
-            target={isExternal(n.href) ? '_blank' : undefined}
-            rel={isExternal(n.href) ? 'noopener' : undefined}
+            href={href}
+            target={isExternal(href) ? '_blank' : undefined}
+            rel={isExternal(href) ? 'noopener' : undefined}
           >
-            {body}
+            <NewsRow item={n} />
+            <span class="hp-news-arrow" aria-hidden="true">→</span>
           </a>
         ) : (
-          <div class="hp-news-row">{body}</div>
+          <div class="hp-news-row"><NewsRow item={n} /></div>
         )}
       </li>
     );

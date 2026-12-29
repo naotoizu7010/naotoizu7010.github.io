@@ -23,8 +23,8 @@
   border-top: 1px solid var(--df-line);
 }
 .hp-news-list li { border-bottom: 1px solid var(--df-line); }
-/* 右下の「一覧を見る →」。全件は /news に載せる */
-.hp-news-all { display: flex; justify-content: flex-end; margin-top: 24px; }
+/* 右下の「一覧を見る →」。全件は /news に載せる。右の余白は、丸の中心を各行の → の中心にそろえる分 */
+.hp-news-all { display: flex; justify-content: flex-end; margin-top: 24px; padding-right: 15px; }
 .hp-news-all .hp-more:hover { color: var(--df-red); }
 .hp-news-all .hp-more:hover::after { transform: translateX(2px); }
 
@@ -65,6 +65,11 @@
   line-height: 1.8;
   letter-spacing: 0.02em;
   transition: color 0.24s;
+}
+/* 1行に収まらないときは、title の \n の位置で改行する。前半だけで1行を超える狭さでは、普通に折り返す */
+.hp-news-title { container-type: inline-size; }
+@container (min-width: 342px) {
+  .hp-news-title > span { display: inline-block; }
 }
 .hp-news-arrow {
   font-size: 16px;
