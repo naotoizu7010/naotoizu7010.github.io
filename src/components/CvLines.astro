@@ -1,0 +1,28 @@
+---
+/* CV の長い所属名を、決めた順番で折り返して出す。
+   lines の1要素が1行。入らないときは行の中の要素ごとに、
+   それでも入らなければ要素の中の空白で改行する。
+   { sub } の行は、補足として小さく薄く出す */
+import type { CvLine } from '../data/content.ts';
+
+interface Props {
+  lines: CvLine[];
+}
+
+const { lines } = Astro.props;
+---
+
+{lines.map((line) => (
+  'sub' in line ? (
+    <span class="cv-line cv-line-sub">{line.sub}</span>
+  ) : (
+    <span class="cv-line">
+      {line.map((text, index) => (
+        <>
+          {index > 0 && ' '}
+          <span class="cv-title-part"><span class="cv-line-text">{text}</span></span>
+        </>
+      ))}
+    </span>
+  )
+))}

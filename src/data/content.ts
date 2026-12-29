@@ -252,8 +252,34 @@ export const content = {
   },
 };
 
+/* CV の所属名の1行。sub は小さく薄く出す補足の行（CvLines.astro） */
+export type CvLine = string[] | { sub: string };
+
+/* CV の学歴 */
+type EducationItem = {
+  period: string;
+  title: string;
+  lines?: CvLine[];
+  role?: string;
+  note?: string;
+  noteParts?: { text: string; href?: string }[];
+  advisor?: string;
+  theme?: string;
+  href?: string;
+};
+
+/* 研究室・指導教員・研究テーマ。在籍中の課程の項目に付ける */
+const lab = {
+  noteParts: [
+    { text: '大規模人流データ解析研究室', href: 'http://onishi-lab.jp/' },
+  ],
+  advisor: '大西正輝',
+  theme: '大規模スタジアムにおける人流解析',
+};
+
 /* CV 用データ — /cv ページで使う */
 export const cv = {
+  updated: '2026/12/23',
   basic: [
     { k: '氏名', v: '大泉直人 (Naoto Oizumi)' },
     { k: '居住地', v: '茨城県 つくば市' },
@@ -272,14 +298,10 @@ export const cv = {
       period: '2023.04 -',
       title: '筑波大学 理工学群 社会工学類',
       role: '経営工学主専攻',
-      note: '大西研究室 — 大規模スタジアムにおける人流解析',
-      noteParts: [
-        { text: '大西研究室', href: 'http://onishi-lab.jp/' },
-        { text: ' — 大規模スタジアムにおける人流解析' },
-      ],
       href: 'https://www.sk.tsukuba.ac.jp/College/index.php',
+      ...lab,
     },
-  ],
+  ] as EducationItem[],
   work: [
     {
       period: '2026.02 -',
@@ -308,7 +330,7 @@ export const cv = {
   ],
   affiliations: [
     {
-      name: '大西研究室 (産業技術総合研究所 人工知能研究センター 社会知能研究チーム)',
+      name: '大規模人流データ解析研究室 (産業技術総合研究所 人工知能研究センター 社会知能研究チーム)',
       href: 'http://onishi-lab.jp/',
       note: '連携大学院制度を使っています',
     },
@@ -334,6 +356,56 @@ export const cv = {
     },
   ],
 };
+
+/* 大学院での所属。1要素が1行で、幅が足りないと行の中の要素、空白の順に改行する（CvLines.astro）。
+   \u2060 は改行を禁じる見えない文字。カッコの前後で行が分かれないようにする */
+const graduateSchool = '筑波大学大学院';
+const graduateDivision = '理工情報生命学術院 システム情報工学研究群';
+const graduateProgram = 'サービス工学学位プログラム';
+const graduateCourse = `${graduateProgram} 博士前期課程\u2060（修士）\u20601年`;
+
+/* 大学院進学後の CV。from（日本時間）以降のビルドで cv と入れ替わる。
+   毎日の自動デプロイで切り替わるので、当日の作業は不要。
+   先に見るときは CV_DATE=2027-04-01 npm run build */
+const cvGraduate = {
+  from: '2027-04-01',
+  data: {
+    ...cv,
+    updated: '2027/4/1',
+    basic: cv.basic.map((b) =>
+      b.k === '所属'
+        ? {
+            ...b,
+            v: `${graduateSchool} ${graduateDivision} ${graduateCourse}`,
+            lines: [[graduateSchool], { sub: graduateDivision }, [graduateCourse]] as CvLine[],
+          }
+        : b,
+    ),
+    education: [
+      cv.education[0],
+      {
+        period: '2023.04 - 2027.03',
+        title: '筑波大学 理工学群 社会工学類',
+        role: '経営工学主専攻',
+        href: 'https://www.sk.tsukuba.ac.jp/College/index.php',
+      },
+      {
+        period: '2027.04 -',
+        title: `${graduateSchool} ${graduateDivision} ${graduateProgram}`,
+        lines: [[graduateSchool, graduateDivision], [graduateProgram]],
+        role: '博士前期課程',
+        href: 'https://www.sk.tsukuba.ac.jp/PPS/se/',
+        ...lab,
+      },
+    ] as EducationItem[],
+  },
+};
+
+/* date は 'YYYY-MM-DD'。英語ページ（/en）の切り替えにも使う */
+export const isGraduateAt = (date: string) => date >= cvGraduate.from;
+
+export const cvAt = (date: string) =>
+  isGraduateAt(date) ? cvGraduate.data : cv;
 
 /* 業績データ — /research ページで使う。type ごとの見出しの下に新しい順で並べる */
 export const publications: Publication[] = [

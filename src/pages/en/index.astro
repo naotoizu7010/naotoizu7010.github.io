@@ -7,7 +7,14 @@
 import Base from '../../layouts/Base.astro';
 import ThemeSwitch from '../../components/ThemeSwitch.astro';
 import { contactEndpoint } from '../../data/contact.ts';
+import { isGraduateAt } from '../../data/content.ts';
 import '../../styles/oldhp.css';
+
+// 2027年4月1日（日本時間）以降のビルドで、所属と学歴を大学院の内容に切り替える。
+// CV_DATE を渡すと、その日の内容を先に確認できる（/cv と共通）
+const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' });
+const isGraduate = isGraduateAt(process.env.CV_DATE ?? today);
+const labUrl = 'https://onishi-lab.jp/index-e.html';
 ---
 
 <Base title="English — Naoto Oizumi" description="English profile page for Naoto Oizumi based on docs/en.md." lang="en">
@@ -18,7 +25,7 @@ import '../../styles/oldhp.css';
       </div>
       <h1 class="cv-name">Portfolio of 7010</h1>
       <p class="cv-sub">
-        <a href="/">Japanese</a>
+        <a href="/">Japanese page</a>
       </p>
     </header>
 
@@ -43,7 +50,19 @@ import '../../styles/oldhp.css';
         </div>
         <div class="cv-row">
           <dt>Affiliation</dt>
-          <dd>University of Tsukuba, Senior Student</dd>
+          {isGraduate ? (
+            <dd>
+              University of Tsukuba
+              <span class="en-affiliation-sub">
+                <span class="en-part">Graduate School of Science and Technology,</span>
+                <span class="en-part">Degree Programs in Systems and Information Engineering</span>
+              </span>
+              <span class="en-part">Master's Program in Service Engineering,</span>
+              <span class="en-part">1st Year</span>
+            </dd>
+          ) : (
+            <dd>University of Tsukuba, Senior Student</dd>
+          )}
         </div>
       </dl>
     </section>
@@ -61,16 +80,37 @@ import '../../styles/oldhp.css';
           </div>
         </li>
         <li>
-          <time>2023.04 -</time>
+          <time>{isGraduate ? '2023.04 - 2027.03' : '2023.04 -'}</time>
           <div>
             <h3>
               University of Tsukuba, School of Science and Engineering,
               <a href="https://www.sk.tsukuba.ac.jp/College/en/" target="_blank" rel="noopener">College of Policy and Planning Sciences</a>
             </h3>
-            <p class="cv-role">Major in Management Science and Engineering (<a href="http://onishi-lab.jp/" target="_blank" rel="noopener">Onishi Lab</a>)</p>
-            <p>Crowd Analysis in Large Stadiums</p>
+            {isGraduate ? (
+              <p class="cv-role">Major in Management Science and Engineering</p>
+            ) : (
+              <>
+                <p class="cv-role">Major in Management Science and Engineering (<a href={labUrl} target="_blank" rel="noopener">Onishi Lab</a>)</p>
+                <p>Crowd Analysis in Large Stadiums</p>
+              </>
+            )}
           </div>
         </li>
+        {isGraduate && (
+          <li>
+            <time>2027.04 -</time>
+            <div>
+              <h3>
+                <span class="en-part">University of Tsukuba,</span>
+                <span class="en-part">Graduate School of Science and Technology,</span>
+                <span class="en-part">Degree Programs in Systems and Information Engineering,</span>
+                <a class="en-part" href="https://www.sk.tsukuba.ac.jp/PPS/en/se/" target="_blank" rel="noopener">Master's Program in Service Engineering</a>
+              </h3>
+              <p class="cv-role"><a href={labUrl} target="_blank" rel="noopener">Onishi Lab</a> (Advisor: Masaki Onishi)</p>
+              <p>Crowd Analysis in Large Stadiums</p>
+            </div>
+          </li>
+        )}
       </ul>
     </section>
 
@@ -106,7 +146,7 @@ import '../../styles/oldhp.css';
     <section class="cv-block">
       <h2 class="cv-h2">affiliations</h2>
       <ul class="oldhp-list">
-        <li>Onishi Lab (AIST, Artificial Intelligence Research Center, Social Intelligence Research Team)</li>
+        <li><a href={labUrl} target="_blank" rel="noopener">Onishi Lab</a> (AIST, Artificial Intelligence Research Center, Social Intelligence Research Team)</li>
       </ul>
     </section>
 
