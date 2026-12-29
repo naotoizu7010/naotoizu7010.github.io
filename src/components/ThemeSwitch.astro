@@ -1,0 +1,69 @@
+---
+/* Research・CV・英語トップなど文字中心のページで使う、ライト/ダークの切り替え。
+   html の data-pre-theme を書き換える (最初の値は Base.astro が決める)。
+   保存先はトップページ (scripts/theme.ts) と同じなので、選んだモードはページをまたいで引き継がれる。
+   見た目は cv-switch.css、中のアイコンは ThemeOptions.astro */
+import type { Lang } from '../data/types';
+import ThemeOptions from './ThemeOptions.astro';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'ja' } = Astro.props;
+
+const t = {
+  ja: { toLight: 'ライトモードに切り替え', toDark: 'ダークモードに切り替え' },
+  en: { toLight: 'Switch to light mode', toDark: 'Switch to dark mode' },
+}[lang];
+---
+
+<button
+  type="button"
+  class="cv-switch cv-theme"
+  aria-label={t.toDark}
+  data-to-light={t.toLight}
+  data-to-dark={t.toDark}
+>
+  <ThemeOptions />
+</button>
+
+<script>
+  const KEY = 'df-theme';
+  const html = document.documentElement;
+  const isDark = () => html.getAttribute('data-pre-theme') === 'dark';
+
+  const apply = (theme: string) => {
+    html.setAttribute('data-pre-theme', theme);
+    document.querySelectorAll<HTMLElement>('.cv-theme').forEach((btn) => {
+      const label = (isDark() ? btn.dataset.toLight : btn.dataset.toDark) ?? '';
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+    });
+  };
+
+  apply(isDark() ? 'dark' : 'light');
+
+  document.querySelectorAll('.cv-theme').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = isDark() ? 'light' : 'dark';
+      apply(next);
+      try {
+        localStorage.setItem(KEY, next);
+      } catch {
+        /* localStorage が使えない環境では、このページだけ切り替える */
+      }
+    });
+  });
+
+  // ブラウザの「戻る」で復元されたとき、ほかのページで選んだモードに合わせる
+  window.addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    try {
+      const saved = localStorage.getItem(KEY);
+      if (saved === 'light' || saved === 'dark') apply(saved);
+    } catch {
+      /* noop */
+    }
+  });
+</script>

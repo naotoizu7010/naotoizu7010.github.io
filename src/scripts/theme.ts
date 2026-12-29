@@ -26,11 +26,9 @@ function applyTheme(theme: 'light' | 'dark') {
   document.querySelectorAll<HTMLElement>('.df-root').forEach((root) => {
     root.setAttribute('data-theme', theme);
   });
-  // update all toggle labels
+  // 切り替えボタンのどちらを塗るか (cv-switch.css) と、body の背景 (Base.astro) は html の属性で決まる
+  document.documentElement.setAttribute('data-pre-theme', theme);
   document.querySelectorAll<HTMLElement>('.df-theme-toggle').forEach((btn) => {
-    btn.querySelectorAll<HTMLElement>('[data-theme-option]').forEach((option) => {
-      option.dataset.active = option.dataset.themeOption === theme ? 'true' : 'false';
-    });
     btn.setAttribute(
       'aria-label',
       theme === 'dark' ? 'ライトモードに切り替え' : 'ダークモードに切り替え',
@@ -59,6 +57,11 @@ export function mountTheme() {
     btn.addEventListener('click', toggle);
   });
 }
+
+// ブラウザの「戻る」で復元されたとき、Research や CV で選んだモードに合わせる
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) applyTheme(getInitial());
+});
 
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', mountTheme);

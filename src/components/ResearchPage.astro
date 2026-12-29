@@ -9,6 +9,7 @@
 import Base from '../layouts/Base.astro';
 import DoiButton from './DoiButton.astro';
 import PdfLink from './PdfLink.astro';
+import ThemeSwitch from './ThemeSwitch.astro';
 import { publications } from '../data/content.ts';
 import type { Publication } from '../data/content.ts';
 import type { Lang } from '../data/types';
@@ -87,18 +88,21 @@ const years = [...new Set(sorted.map(yearOf))];
 <Base title={t.title} description={t.description} lang={lang}>
   <main class="cv-root">
     <header class="cv-header">
-      <div class="pub-topbar">
+      <div class="cv-topbar">
         <a href={t.top} class="cv-back">← Back to top</a>
-        {/* トグル全体を1つのリンクにして、どこを押してももう一方の言語へ切り替える */}
-        <a
-          class="pub-lang"
-          href={lang === 'ja' ? '/en/research' : '/research'}
-          hreflang={lang === 'ja' ? 'en' : 'ja'}
-          aria-label={lang === 'ja' ? 'Switch to English' : '日本語に切り替え'}
-        >
-          <span class:list={{ 'is-current': lang === 'ja' }}>JP</span>
-          <span class:list={{ 'is-current': lang === 'en' }}>EN</span>
-        </a>
+        <div class="cv-switches">
+          <ThemeSwitch lang={lang} />
+          {/* トグル全体を1つのリンクにして、どこを押してももう一方の言語へ切り替える */}
+          <a
+            class="cv-switch"
+            href={lang === 'ja' ? '/en/research' : '/research'}
+            hreflang={lang === 'ja' ? 'en' : 'ja'}
+            aria-label={lang === 'ja' ? 'Switch to English' : '日本語に切り替え'}
+          >
+            <span class:list={{ 'is-current': lang === 'ja' }}>JP</span>
+            <span class:list={{ 'is-current': lang === 'en' }}>EN</span>
+          </a>
+        </div>
       </div>
       <h1 class="cv-name">Research</h1>
       <p class="cv-sub">{t.lastUpdate}2026/12/28</p>
