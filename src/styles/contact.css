@@ -1,0 +1,210 @@
+/* /contact 専用の追加分。色・余白は cv.css を使う */
+/* 色は naoto palette の surface・text2・red */
+:root {
+  --contact-field: #ffffff;
+  --contact-border: #6a7286;
+  --contact-error: #e5374b;
+}
+
+html[data-pre-theme='dark'] {
+  --contact-field: #101733;
+  --contact-border: #8691b0;
+  --contact-error: #ff4e62;
+}
+
+.contact-header {
+  margin-bottom: 48px;
+}
+
+.contact-required {
+  margin-left: 10px;
+  font-size: 13px;
+  color: var(--contact-error);
+}
+
+.contact-form {
+  display: grid;
+  gap: 14px;
+  color-scheme: light;
+}
+
+html[data-pre-theme='dark'] .contact-form {
+  color-scheme: dark;
+}
+
+/* display: grid が hidden 属性より優先されるのを防ぐ */
+.contact-form[hidden] {
+  display: none;
+}
+
+.contact-field {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.contact-field > label,
+.contact-field > legend {
+  display: block;
+  margin: 0 0 8px;
+  padding: 0;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+/* 16px 未満だと、iPhone で入力時に画面が拡大される */
+.contact-field > input,
+.contact-field > textarea {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--contact-border);
+  border-radius: 6px;
+  background: var(--contact-field);
+  color: var(--cv-fg);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.contact-field > textarea {
+  min-height: 200px;
+  resize: vertical;
+}
+
+.contact-field > :is(input, textarea):focus-visible,
+.contact-topics input:focus-visible + span,
+.contact-submit:focus-visible {
+  outline: 2px solid var(--cv-link-hover);
+  outline-offset: 2px;
+}
+
+.contact-field > [aria-invalid='true'],
+.contact-topics input[aria-invalid='true'] + span {
+  border-color: var(--contact-error);
+}
+
+/* 用件。研究ページの年の切り替えと同じ丸いボタンで、選んだものを塗りつぶす */
+.contact-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.contact-topics label {
+  position: relative;
+  cursor: pointer;
+}
+
+.contact-topics input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.contact-topics span {
+  display: block;
+  padding: 11px 18px;
+  border: 1px solid var(--contact-border);
+  border-radius: 999px;
+  font-size: 14px;
+  line-height: 1.4;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.contact-topics label:hover span {
+  border-color: var(--cv-fg);
+}
+
+.contact-topics input:checked + span {
+  background: var(--cv-fg);
+  border-color: var(--cv-fg);
+  color: var(--cv-bg);
+}
+
+/* エラーが出てもページがずれないよう、空のときも文字の高さを確保しておく */
+.contact-error,
+.contact-status {
+  margin: 4px 0 0;
+  min-height: 24px;
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--contact-error);
+}
+
+/* エラーの出ない欄（所属）にも同じ余白を入れて、欄の間隔をそろえる */
+.contact-field:not(:has(.contact-error)) {
+  padding-bottom: 28px;
+}
+
+/* 送信に失敗したときの文は、スマホでは2行になる */
+.contact-status {
+  min-height: 48px;
+}
+
+/* 上で確保した高さのぶん、フッターとの間を詰める */
+.contact-form:not([hidden]) ~ .cv-foot {
+  margin-top: 24px;
+}
+
+/* スマホで1行に収まらないとき、語の途中ではなく「、」のあとで改行する */
+.contact-privacy {
+  margin: 0 0 6px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--cv-fg-mute);
+}
+
+.contact-trap {
+  position: absolute;
+  left: -9999px;
+}
+
+.contact-submit {
+  justify-self: start;
+  min-width: 200px;
+  padding: 14px 32px;
+  border-radius: 999px;
+  background: var(--cv-fg);
+  color: var(--cv-bg);
+  font-weight: 700;
+  font-size: 16px;
+  transition: opacity 0.15s;
+}
+
+.contact-submit:hover {
+  opacity: 0.85;
+}
+
+.contact-submit:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.contact-done {
+  outline: none;
+}
+
+.contact-done h2 {
+  margin: 0 0 12px;
+  font-weight: 800;
+  font-size: 22px;
+}
+
+.contact-done p {
+  margin: 0;
+  line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+  .contact-submit {
+    width: 100%;
+  }
+}
