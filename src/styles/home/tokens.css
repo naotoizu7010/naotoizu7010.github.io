@@ -91,7 +91,8 @@
 /* ダークでは濃色セクションと白セクションが同じ色になるので、続くとき (Links) は地の色に落とす */
 .hp-root[data-theme='dark'] .hp-section--ink + .hp-section--paper { background: var(--df-bg); }
 
-/* 見出しの上に置く「バー + ラベル」 */
+/* 見出しの上に置く「バー + ラベル」。背景の透かし文字と重複するため各セクションからは外した。
+   いまは非表示の Mission と Activities だけが使っている */
 .hp-eyebrow {
   display: inline-flex;
   align-items: center;
@@ -114,10 +115,6 @@
   text-transform: uppercase;
   color: var(--df-red);
 }
-.hp-eyebrow--blue::before { background: var(--df-blue); }
-.hp-eyebrow--blue span { color: var(--df-blue); }
-.hp-section--ink .hp-eyebrow::before { background: var(--df-red); }
-.hp-section--ink .hp-eyebrow span { color: rgba(255, 255, 255, 0.8); }
 
 .hp-h2 {
   font-family: var(--df-ja);

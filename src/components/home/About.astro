@@ -11,16 +11,16 @@ const C = content;
 ---
 
 <section class="hp-section hp-section--bg hp-section--wm" id="about">
-  <div class="hp-corner" aria-hidden="true"></div>
+  {/* 色はヘッダーのナビに揃える (奇数番目が赤、偶数番目が青) */}
+  <div class="hp-corner hp-corner--blue" aria-hidden="true"></div>
   {/* 上の白いセクション (News) からの斜めカット。右上の三角 (hp-corner) が
       白い部分にはみ出さないよう、三角より後ろに置いて上に重ねる */}
   <div class="hp-cut hp-cut--top hp-cut--paper" aria-hidden="true"></div>
-  <div class="hp-watermark hp-watermark--left hp-watermark--red" aria-hidden="true">About</div>
+  <div class="hp-watermark hp-watermark--left" aria-hidden="true">About</div>
 
   <div class="hp-container">
     <div class="hp-about-inner">
       <div class="hp-reveal">
-        <span class="hp-eyebrow"><span>01 / About</span></span>
         <h2 class="hp-h2">
           {C.about.heading_ja[0]}<br />{C.about.heading_ja[1]}
         </h2>
@@ -34,7 +34,6 @@ const C = content;
       </div>
 
       <div class="hp-reveal">
-        <span class="hp-eyebrow hp-eyebrow--blue"><span>Profile</span></span>
         <dl class="hp-table">
           {C.about.factoids.map((f) => (
             <div class="hp-row">

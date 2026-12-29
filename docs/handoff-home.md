@@ -86,6 +86,7 @@ Activities を戻すときは、`HomePage.astro` の2か所のコメントを外
 
 - eyebrow のバーとラベル、主要ボタン、ナビの奇数番目のドットは **赤** (`--df-red`)
 - ナビの偶数番目、リンクの強調は **青** (`--df-blue`)
+- セクションの透かし文字と右上の三角は、ナビの色に揃える (News 赤 / About 青 / Links 青。濃色の Personality だけは白)
 - カード (Activities / Links) は **奇数=赤 / 偶数=青** で交互。
   `--hp-accent` を `.hp-cards > .hp-card:nth-child()` で切り替えていて、
   番号・サブタイトル・角の三角・矢印の丸が全部それに追従する。

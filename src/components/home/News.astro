@@ -16,13 +16,13 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
 ---
 
 {items.length > 0 && (
-  <section class="hp-section hp-section--paper hp-news" id="news">
+  <section class="hp-section hp-section--paper hp-section--wm hp-news" id="news">
     <div class="hp-cut hp-cut--top hp-cut--bg" aria-hidden="true"></div>
+    <div class="hp-watermark hp-watermark--right hp-watermark--red" aria-hidden="true">News</div>
 
     <div class="hp-container">
       <div class="hp-news-inner">
         <div class="hp-news-head hp-reveal">
-          <span class="hp-eyebrow"><span>News</span></span>
           <h2 class="hp-h2">お知らせ</h2>
         </div>
 
