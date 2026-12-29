@@ -77,10 +77,8 @@ const award = pub.award;
     </h4>
     <p class="pub-authors">
       {x.authors.map((a, i) => (
-        <>
-          {i > 0 && authorSep(x.authors)}
-          {selfNames.includes(a) ? <strong>{a}</strong> : a}
-        </>
+        // 改行すると著者名と区切りの間に空白が入るため、1行で書く
+        <>{i > 0 && authorSep(x.authors)}{selfNames.includes(a) ? <strong>{a}</strong> : a}</>
       ))}
     </p>
     <p>
