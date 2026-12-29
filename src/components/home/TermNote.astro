@@ -23,6 +23,6 @@ const id = `note-${term}`;
     </svg>
   </button>
   <span class="hp-note-bubble" id={id}>
-    {note.text}<a href={note.href} target="_blank" rel="noopener" aria-label={`${term}について${note.cta}`}>{note.cta}</a>
+    <span class="hp-note-text">{note.text}</span><a href={note.href} target="_blank" rel="noopener" aria-label={`${term}について${note.cta}`}>{note.cta}</a>
   </span>
 </span>
