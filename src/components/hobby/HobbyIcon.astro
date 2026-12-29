@@ -1,0 +1,101 @@
+---
+/* 趣味のアイコン。Lucide の描き方 (24px・線幅2・単色) に揃える。
+   tv / bike / soup / target / chart-line / book-open は Lucide (ISC License)、
+   サッカーボール・グローブ・テニスボール・バイク・ゴルフの旗は同じ描き方で起こしたもの */
+import type { HobbySlug } from '../../data/hobbies.ts';
+
+interface Props {
+  slug: HobbySlug;
+}
+
+const { slug } = Astro.props;
+---
+
+<svg
+  class="hb-icon"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {slug === 'soccer' && (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="m12 7.8 4 2.9-1.5 4.7h-5L8 10.7Z" />
+      <path d="M12 7.8V2.2M16 10.7l5.4-1.8M14.5 15.4l3.4 4.6M9.5 15.4 6.1 20M8 10.7 2.6 8.9" />
+    </>
+  )}
+  {slug === 'watching' && (
+    <>
+      <path d="m17 2-5 5-5-5" />
+      <rect x="2" y="7" width="20" height="15" rx="2" />
+    </>
+  )}
+  {slug === 'golf' && (
+    <>
+      <path d="M11 18V2l8 4-8 4" />
+      <path d="M7 15.500c-2.400.6-4 1.700-4 3 0 1.900 4 3.500 9 3.500s9-1.600 9-3.500c0-1.300-1.600-2.400-4-3" />
+    </>
+  )}
+  {slug === 'boxing' && (
+    <>
+      <path d="M8 16v-1.4C5.8 13.6 4.5 11.8 4.5 9.3 4.5 5.3 7.6 3 11.7 3s7.8 2.200 7.800 6.300v1.200c0 1.900-.9 3.300-2.500 4.200V16" />
+      <path d="M8.500 9h5a2 2 0 0 1 0 4H11" />
+      <rect x="7" y="16" width="11" height="5" rx="1" />
+    </>
+  )}
+  {slug === 'tennis' && (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M5.500 4.500a10.500 10.500 0 0 1 0 15M18.500 4.500a10.500 10.500 0 0 0 0 15" />
+    </>
+  )}
+  {slug === 'ramen' && (
+    <>
+      <path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z" />
+      <path d="M7 21h10" />
+      <path d="M19.500 12 22 6" />
+      <path d="M16.250 3c.27.1.8.53.75 1.360-.06.83-.93 1.200-1 2.020-.05.78.34 1.240.73 1.620" />
+      <path d="M11.250 3c.27.1.8.53.74 1.360-.05.83-.93 1.200-.98 2.020-.06.78.33 1.240.72 1.620" />
+      <path d="M6.250 3c.27.1.8.53.75 1.360-.06.83-.93 1.200-1 2.020-.05.78.34 1.240.74 1.620" />
+    </>
+  )}
+  {slug === 'motorcycle' && (
+    <>
+      <circle cx="5" cy="16.500" r="3.500" />
+      <circle cx="19" cy="16.500" r="3.500" />
+      <path d="M5 16.500 8 11h7.500l-3 5.500Z" />
+      <path d="M13 5h2.500L19 16.500M8 11 6.500 8.500H3" />
+    </>
+  )}
+  {slug === 'cycling' && (
+    <>
+      <circle cx="18.500" cy="17.500" r="3.500" />
+      <circle cx="5.500" cy="17.500" r="3.500" />
+      <circle cx="15" cy="5" r="1" />
+      <path d="M12 17.500V14l-3-3 4-3 2 3h2" />
+    </>
+  )}
+  {slug === 'darts' && (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <circle cx="12" cy="12" r="6" />
+      <circle cx="12" cy="12" r="2" />
+    </>
+  )}
+  {slug === 'investing' && (
+    <>
+      <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+      <path d="m19 9-5 5-4-4-3 3" />
+    </>
+  )}
+  {slug === 'wikipedia' && (
+    <>
+      <path d="M12 7v14" />
+      <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+    </>
+  )}
+</svg>

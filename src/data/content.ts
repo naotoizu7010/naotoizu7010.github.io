@@ -182,6 +182,7 @@ export const content = {
     heading: '人柄',
     lead: '趣味がたくさん。',
     body: '',
+    // bites は旧トップページ (components/data-flow/) と /personality が使う。トップの趣味カードは hobbies.ts
     bites: [
       { emoji: '⚽', text: 'サッカー' },
       { emoji: '🥊', text: 'ボクシング観戦' },
