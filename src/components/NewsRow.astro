@@ -20,6 +20,20 @@ const tagColor: Record<NewsTag, string> = {
   MEDIA: 'teal',
   RELEASE: 'purple',
 };
+
+// タイトルを単語で区切る。/news で開いたとき、改行位置を変えずに単語ごとに太字を重ねるため (news.css)。
+// 助詞などのひらがなと、行頭に来てはいけない記号は前の語に、開きかっこは次の語に付ける
+const segmenter = new Intl.Segmenter('ja', { granularity: 'word' });
+const splitWords = (text: string) => {
+  const words: string[] = [];
+  for (const { segment } of segmenter.segment(text)) {
+    const prev = words.at(-1);
+    const joins = prev !== undefined && (/^[\p{sc=Hiragana}、。，．・！？」』）】ー－\s]+$/u.test(segment) || /[「『（【]$/.test(prev));
+    if (joins) words[words.length - 1] += segment;
+    else words.push(segment);
+  }
+  return words;
+};
 ---
 
 <time class="hp-news-date" datetime={item.date}>{item.date.replaceAll('-', '.')}</time>
@@ -28,4 +42,4 @@ const tagColor: Record<NewsTag, string> = {
     <span class={`hp-news-tag hp-news-tag--${tagColor[tag]}`}>{tag}</span>
   ))}
 </span>
-<span class="hp-news-title">{item.title.split('\n').map((part) => <span>{part}</span>)}</span>
+<span class="hp-news-title">{item.title.split('\n').map((part) => <span>{splitWords(part).map((word) => <span class="hp-news-word" data-word={word}>{word}</span>)}</span>)}</span>

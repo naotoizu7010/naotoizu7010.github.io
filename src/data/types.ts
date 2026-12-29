@@ -59,7 +59,8 @@ export type NewsItem = {
   date: string;
   tags: NewsTag[]; // 複数付けられる。並べた順に表示する
   title: string; // 1行に収まらないときに改行したい位置に \n を入れる。収まる幅では1行のまま
-  // 詳細は次の3つのうち1つを指定する。どれもなければ文字だけの行になる
+  // 詳細は次の3つのどれかを指定する。どれもなければ文字だけの行になる。
+  // research と article は両方書いてもよく、記事の下に業績が出る
   research?: string; // Research ページのアンカー。'gisa2026' で業績、'award-gisa2026' で受賞を開いて見せる
   article?: NewsArticle; // その場で読む記事
   href?: string; // 詳細を出さず、リンクだけにするとき。外部リンクは新しいタブで開く

@@ -23,6 +23,13 @@ html[data-pre-theme='dark'] {
   max-width: 960px;
 }
 
+/* 一覧の最後の罫線がそのまま区切りになる。フッターの線も出すと空の行に見えるので消し、線のぶん空いていた余白を詰める */
+.news-root .cv-foot {
+  margin-top: 40px;
+  padding-top: 0;
+  border-top: 0;
+}
+
 .hp-news-list {
   margin: 0;
   padding: 0;
@@ -154,6 +161,30 @@ summary.hp-news-row:focus-visible {
   transform: rotate(180deg);
 }
 
+/* 開いているあいだはタイトルを太字にして、本文の見出しに見せる。
+   太字は文字幅が違い、font-weight を変えるだけだと開閉で改行位置がずれる。
+   そこで配置は細字のまま変えず、細字を透明にして、単語ごとに太字を同じ場所へ重ねる */
+.news-item .hp-news-word {
+  position: relative;
+  white-space: nowrap;
+}
+
+.news-item[open]:not(.is-closing) .hp-news-word {
+  color: transparent;
+}
+
+.news-item[open]:not(.is-closing) .hp-news-word::after {
+  content: attr(data-word);
+  content: attr(data-word) / '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  font-weight: 700;
+  line-height: normal; /* 細字とベースラインをそろえる */
+  color: var(--cv-fg);
+}
+
 /* PC では詳細の左端を、行のタイトルの左端にそろえる (12 + 88 + 16 + 76 + 16) */
 .news-detail-inner {
   padding: 12px 48px 32px 208px;
@@ -162,6 +193,11 @@ summary.hp-news-row:focus-visible {
 .news-article {
   display: grid;
   gap: 16px;
+}
+
+/* 記事の下に業績を続けるときの間隔 */
+.news-article + .pub-list {
+  margin-top: 28px;
 }
 
 .news-article p {

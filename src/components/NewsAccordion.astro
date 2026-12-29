@@ -4,6 +4,7 @@
    /news のお知らせの行。押すと下に開いて詳細を出す。
    - research … Research ページの該当する業績・受賞だけを出す
    - article  … その場で読む記事（文章・画像・リンク）
+   両方あるときは、記事の下に業績を出す。
    どちらもなく href だけのものは、これまでどおり矢印つきのリンクにする。
    <details> なので JS がなくても開閉できる。JS は開閉の動きだけを足す。
    見た目は news.css。
@@ -48,11 +49,6 @@ const splitSource = (text: string) => text.split(/(?=（[^（）]*）$)/);
             </summary>
             <div class="news-detail">
               <div class="news-detail-inner">
-                {entry && (
-                  <div class="cv-events pub-list">
-                    <PubEntry pub={entry.pub} lang="ja" award={entry.award} />
-                  </div>
-                )}
                 {n.article && (
                   <div class="news-article">
                     {n.article.body.map((block) =>
@@ -76,6 +72,11 @@ const splitSource = (text: string) => text.split(/(?=（[^（）]*）$)/);
                         {n.article.image.caption && <figcaption>{n.article.image.caption}</figcaption>}
                       </figure>
                     )}
+                  </div>
+                )}
+                {entry && (
+                  <div class="cv-events pub-list">
+                    <PubEntry pub={entry.pub} lang="ja" award={entry.award} />
                   </div>
                 )}
               </div>
