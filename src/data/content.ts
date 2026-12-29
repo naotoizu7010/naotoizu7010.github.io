@@ -50,28 +50,26 @@ export const content = {
     { label: 'Links', href: '#links' },
   ] satisfies NavItem[],
 
-  /* News — ヒーロー直下のお知らせ。新しいものを上に足す。トップには先頭から5件まで出す */
+  /* News — ヒーロー直下のお知らせ。新しいものを上に足す。トップには新しい3件だけを出し、全件は /news に載せる。
+     /news で開いたときの詳細は、research（業績）か article（記事）で指定する。書き方は types.ts の NewsItem */
   news: [
     {
       date: '2026-12-22',
-      tag: 'PAPER',
-      accent: 'green',
-      title: '地理情報システム学会大会優秀発表賞の受賞要旨が『GIS－理論と応用』34巻3号に公開されました',
-      href: '/research/#award-gisa2026',
+      tags: ['PAPER'],
+      title: '地理情報システム学会大会優秀発表賞の受賞要旨が\n『GIS－理論と応用』34巻3号に公開されました',
+      research: 'award-gisa2026',
     },
     {
       date: '2026-11-01',
-      tag: 'AWARD',
-      accent: 'red',
-      title: '第35回地理情報システム学会学術研究発表大会で大会優秀発表賞を受賞しました',
-      href: '/research/#award-gisa2026',
+      tags: ['AWARD'],
+      title: '第35回地理情報システム学会学術研究発表大会で、\n大会優秀発表賞を受賞しました',
+      research: 'award-gisa2026',
     },
     {
       date: '2026-10-31',
-      tag: 'TALK',
-      accent: 'blue',
-      title: '第35回地理情報システム学会学術研究発表大会で、Jリーグ来場者の行動分析について発表しました',
-      href: '/research/#gisa2026',
+      tags: ['TALK'],
+      title: '第35回地理情報システム学会学術研究発表大会で、\nJリーグ来場者の行動分析について発表しました',
+      research: 'gisa2026',
     },
   ] satisfies NewsItem[],
 
@@ -96,9 +94,9 @@ export const content = {
       },
       {
         k: '研究室',
-        v: '大西研究室 (産業技術総合研究所 連携大学院)',
+        v: '大規模人流データ解析研究室 (産業技術総合研究所 連携大学院)',
         vParts: [
-          { text: '大西研究室', href: 'http://onishi-lab.jp/' },
+          { text: '大規模人流データ解析研究室', href: 'http://onishi-lab.jp/' },
           { text: ' ', tone: 'gap' },
           {
             text: '産業技術総合研究所',

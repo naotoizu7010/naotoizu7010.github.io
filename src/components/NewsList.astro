@@ -1,0 +1,38 @@
+---
+/* ----------------------------------------------------------------
+   src/components/NewsList.astro
+   トップページのお知らせの行。新しいものから max 件だけ出す。
+   見た目は home/sections.css。
+   ---------------------------------------------------------------- */
+import NewsRow from './NewsRow.astro';
+import { isExternal, news, newsHref } from '../data/news.ts';
+
+interface Props {
+  max: number;
+}
+
+const items = news.slice(0, Astro.props.max);
+---
+
+<ul class="hp-news-list">
+  {items.map((n) => {
+    const href = newsHref(n);
+    return (
+      <li>
+        {href ? (
+          <a
+            class="hp-news-row"
+            href={href}
+            target={isExternal(href) ? '_blank' : undefined}
+            rel={isExternal(href) ? 'noopener' : undefined}
+          >
+            <NewsRow item={n} />
+            <span class="hp-news-arrow" aria-hidden="true">→</span>
+          </a>
+        ) : (
+          <div class="hp-news-row"><NewsRow item={n} /></div>
+        )}
+      </li>
+    );
+  })}
+</ul>

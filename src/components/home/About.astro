@@ -1,10 +1,11 @@
 ---
 /* ----------------------------------------------------------------
    src/components/home/About.astro
-   左に紹介文とCTA、右に基本情報。
+   左に見出しと似顔絵、右に基本情報。
    旧トップページと同じく、基本情報はAboutの中に置く。
    ---------------------------------------------------------------- */
 import { content } from '../../data/content.ts';
+import ImageSlot from '../ImageSlot.astro';
 import TermNote from './TermNote.astro';
 
 const C = content;
@@ -24,12 +25,8 @@ const C = content;
         <h2 class="hp-h2">
           {C.about.heading_ja[0]}<br />{C.about.heading_ja[1]}
         </h2>
-        <p class="hp-lead">{C.about.lead}</p>
-        <p class="hp-lead">{C.about.body}</p>
-
-        <div class="hp-highlight hp-about-highlight">
-          <div class="k">大事にしていること</div>
-          <div class="v">何事にも興味を持つこと。好奇心を満たし続けること。</div>
+        <div class="hp-about-photo">
+          <ImageSlot src="/img/stadium_pixel.jpg" alt="大泉直人のピクセルアート" width={400} height={400} />
         </div>
       </div>
 

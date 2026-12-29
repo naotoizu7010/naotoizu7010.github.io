@@ -14,7 +14,7 @@
 | # | セクション | 背景 | ファイル |
 | --- | --- | --- | --- |
 | 1 | ヒーロー | 地の色 (グリッド + ドット) | `src/components/home/Hero.astro` |
-| — | News (お知らせ) | 白 | `src/components/home/News.astro` (中身は `content.ts` の `news`。0件なら出ない) |
+| — | News (お知らせ) | 白 | `src/components/home/News.astro` (中身は `content.ts` の `news`。新しい3件だけを出し、全件は `/news`。0件なら出ない) |
 | — | ~~Mission (My Theme)~~ | 白 | `src/components/home/Mission.astro` **← 非表示中** |
 | 2 | About + 基本情報 | 薄グレー | `src/components/home/About.astro` |
 | — | ~~Activities~~ | 白 | `src/components/home/Activities.astro` **← 非表示** |

@@ -1,0 +1,120 @@
+---
+/* ----------------------------------------------------------------
+   src/components/PubEntry.astro
+   業績1件の中身（題名・著者・会議・ボタン）。award を付けると受賞としての見せ方になる。
+   Research ページの一覧と、/news で開いた詳細で共通に使う。
+   見た目は cv.css の .cv-events と research.css の .pub-list。
+   ---------------------------------------------------------------- */
+import DoiButton from './DoiButton.astro';
+import PdfLink from './PdfLink.astro';
+import type { Publication } from '../data/content.ts';
+import type { Lang } from '../data/types';
+
+interface Props {
+  pub: Publication;
+  lang: Lang;
+  award?: boolean;
+}
+
+const { pub, lang, award: asAward = false } = Astro.props;
+
+const t = {
+  ja: {
+    inJapanese: '',
+    pdfOnRequest: { before: 'PDFは', link: 'お問い合わせ', after: 'ください', href: '/contact' },
+    pdfAbstract: 'PDF（受賞要旨）',
+  },
+  en: {
+    inJapanese: ' (in Japanese)',
+    pdfOnRequest: { before: 'Please ', link: 'contact me', after: ' for the PDF', href: '/en/contact' },
+    pdfAbstract: 'PDF (Award abstract)',
+  },
+}[lang];
+
+const selfNames = ['大泉直人', 'Naoto Oizumi'];
+// 英語の業績は半角カンマ、日本語の業績は全角カンマで著者を区切る
+const authorSep = (authors: string[]) => (/^[\x00-\x7F]+$/.test(authors.join('')) ? ', ' : '，');
+
+// 日本語ページで ja がない業績（英語の業績）は en の表記を使う
+const x = lang === 'ja' ? pub.ja ?? pub.en : pub.en;
+const note = pub.inJapanese ? t.inJapanese : '';
+const award = pub.award;
+---
+
+{asAward && award ? (
+  <div>
+    <h4>
+      {award.href ? (
+        <a href={award.href} target="_blank" rel="noopener">{award[lang]}</a>
+      ) : (
+        award[lang]
+      )}
+    </h4>
+    <p class="pub-award-venue">{x.venue.split(',')[0]}</p>
+    {lang === 'en' ? (
+      <p>“{x.title}{x.subtitle && <><br />{x.subtitle}</>}”</p>
+    ) : (
+      <p>「{x.title}{x.subtitle && <><br />{x.subtitle}</>}」</p>
+    )}
+    {award.abstract && (
+      <>
+        <p class="pub-award-abstract">{award.abstract[lang]}</p>
+        <p class="pub-actions">
+          {award.abstract.pdf && <PdfLink href={award.abstract.pdf} />}
+          <DoiButton doi={award.abstract.doi} lang={lang} />
+          {award.abstract.jstage && (
+            <a class="pub-btn" href={award.abstract.jstage} target="_blank" rel="noopener">J-STAGE</a>
+          )}
+        </p>
+      </>
+    )}
+  </div>
+) : (
+  <div>
+    <h4>
+      {x.title}
+      {x.subtitle && <><br />{x.subtitle}</>}
+    </h4>
+    <p class="pub-authors">
+      {x.authors.map((a, i) => (
+        <>
+          {i > 0 && authorSep(x.authors)}
+          {selfNames.includes(a) ? <strong>{a}</strong> : a}
+        </>
+      ))}
+    </p>
+    <p>
+      {x.venue}{note}
+      <br />
+      {x.period}{x.place && `${lang === 'en' ? ', ' : '，'}${x.place}`}
+    </p>
+    {pub.award && (
+      <p class="pub-award">
+        {pub.award.href ? (
+          <a href={pub.award.href} target="_blank" rel="noopener">{pub.award[lang]}</a>
+        ) : (
+          pub.award[lang]
+        )}
+      </p>
+    )}
+    {(pub.pdf || pub.pdfOnRequest || pub.award?.abstract?.pdf || pub.jstage || pub.doi) && (
+      <p class="pub-actions">
+        {(pub.pdf || pub.pdfOnRequest) && <PdfLink href={pub.pdf} note={t.pdfOnRequest} />}
+        {pub.award?.abstract?.pdf && (
+          <PdfLink href={pub.award.abstract.pdf} label={t.pdfAbstract} />
+        )}
+        {pub.jstage && (
+          <a class="pub-btn" href={pub.jstage} target="_blank" rel="noopener">J-STAGE</a>
+        )}
+        {pub.doi && <DoiButton doi={pub.doi} lang={lang} />}
+      </p>
+    )}
+    {pub.links && (
+      <p class="pub-links">
+        {pub.links.map((l) => (
+          <a href={l.href} target="_blank" rel="noopener">{l[lang]}</a>
+        ))}
+      </p>
+    )}
+  </div>
+)}

@@ -1,0 +1,30 @@
+---
+/* ----------------------------------------------------------------
+   src/components/NewsRow.astro
+   お知らせ1行の中身（日付 / タグ / タイトル）。
+   トップの NewsList.astro と、/news の NewsAccordion.astro で共通に使う。
+   ---------------------------------------------------------------- */
+import type { NewsItem, NewsTag } from '../data/types';
+
+interface Props {
+  item: NewsItem;
+}
+
+const { item } = Astro.props;
+
+const tagColor: Record<NewsTag, string> = {
+  AWARD: 'red',
+  PAPER: 'green',
+  TALK: 'blue',
+  ARTICLE: 'orange',
+  MEDIA: 'teal',
+};
+---
+
+<time class="hp-news-date" datetime={item.date}>{item.date.replaceAll('-', '.')}</time>
+<span class="hp-news-tags">
+  {item.tags.map((tag) => (
+    <span class={`hp-news-tag hp-news-tag--${tagColor[tag]}`}>{tag}</span>
+  ))}
+</span>
+<span class="hp-news-title">{item.title.split('\n').map((part) => <span>{part}</span>)}</span>

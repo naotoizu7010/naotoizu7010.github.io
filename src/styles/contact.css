@@ -176,11 +176,12 @@ html[data-pre-theme='dark'] .contact-form {
   color: var(--cv-bg);
   font-weight: 700;
   font-size: 16px;
-  transition: opacity 0.15s;
+  transition: transform 0.24s, opacity 0.15s;
 }
 
-.contact-submit:hover {
-  opacity: 0.85;
+/* トップページのボタン（.hp-btn）と同じ浮き方。押せない間は動かさない */
+.contact-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
 }
 
 .contact-submit:disabled {
@@ -206,5 +207,11 @@ html[data-pre-theme='dark'] .contact-form {
 @media (max-width: 600px) {
   .contact-submit {
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-submit:hover:not(:disabled) {
+    transform: none;
   }
 }
