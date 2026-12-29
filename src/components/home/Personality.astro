@@ -8,7 +8,8 @@ import { content } from '../../data/content.ts';
 const C = content;
 ---
 
-<section class="hp-section hp-section--ink hp-section--wm" id="personality">
+{/* 見出しは置かない。読み上げ用の名前だけ付ける */}
+<section class="hp-section hp-section--ink hp-section--wm" id="personality" aria-label={C.personality.heading}>
   {/* 上の About (薄グレー) からの斜めカット */}
   <div class="hp-cut hp-cut--top hp-cut--bg" aria-hidden="true"></div>
   <div class="hp-watermark hp-watermark--right" aria-hidden="true">Person</div>
@@ -16,13 +17,9 @@ const C = content;
   <div class="hp-container">
     <div class="hp-pers-inner">
       <div class="hp-reveal">
-        <span class="hp-eyebrow"><span>02 / Personality</span></span>
-        <h2 class="hp-h2">{C.personality.heading}</h2>
-        <div class="hp-pers-actions">
-          <a class="hp-btn hp-btn--onink" href="/personality">
-            もっと人柄を知る（準備中）<span class="hp-arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
+        <a class="hp-btn hp-btn--onink" href="/personality">
+          もっと人柄を知る（準備中）<span class="hp-arrow" aria-hidden="true">→</span>
+        </a>
       </div>
 
       <div class="hp-pers-bites hp-reveal">

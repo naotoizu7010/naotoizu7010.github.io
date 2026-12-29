@@ -2,6 +2,7 @@
 import '../styles/coming-soon.css';
 
 interface Props {
+  lang?: 'ja' | 'en'; // en では日本語の見出しを出さない
   titleJa?: string;
   titleEn?: string;
   body: string;
@@ -11,6 +12,7 @@ interface Props {
 }
 
 const {
+  lang = 'ja',
   titleJa = '準備中です。',
   titleEn = 'Coming soon.',
   body,
@@ -27,13 +29,13 @@ const {
 >
   <div class="cs-card">
     <h1 class="cs-title">
-      <span class="cs-title-jp">{titleJa}</span>
+      {lang === 'ja' && <span class="cs-title-jp">{titleJa}</span>}
       <span class="cs-title-en">{titleEn}</span>
     </h1>
     <p class="cs-body">{body}</p>
     <p class="cs-redirect">
       <span class="cs-redirect-dot"></span>
-      <span id="redirect-count">{redirectSeconds}</span> 秒後にトップへ移動します
+      {lang === 'en' && 'Moving to the top page in '}<span id="redirect-count">{redirectSeconds}</span>{lang === 'en' ? ' s' : ' 秒後にトップへ移動します'}
     </p>
     <a href={redirectHref} class="cs-cta">{ctaLabel}</a>
   </div>

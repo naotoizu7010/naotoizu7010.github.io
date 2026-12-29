@@ -1,0 +1,140 @@
+---
+/* ----------------------------------------------------------------
+   src/components/NewsAccordion.astro
+   /news のお知らせの行。押すと下に開いて詳細を出す。
+   - research … Research ページの該当する業績・受賞だけを出す
+   - article  … その場で読む記事（文章・画像・リンク）
+   どちらもなく href だけのものは、これまでどおり矢印つきのリンクにする。
+   <details> なので JS がなくても開閉できる。JS は開閉の動きだけを足す。
+   見た目は news.css。
+   ---------------------------------------------------------------- */
+import NewsRow from './NewsRow.astro';
+import PubEntry from './PubEntry.astro';
+import { publications } from '../data/content.ts';
+import { isExternal } from '../data/news.ts';
+import type { NewsItem } from '../data/types';
+
+interface Props {
+  items: NewsItem[];
+}
+
+const { items } = Astro.props;
+
+// 'gisa2026' は業績、'award-gisa2026' はその受賞を指す（Research ページのアンカーと同じ）
+const findPub = (anchor: string) => {
+  const award = anchor.startsWith('award-');
+  const id = award ? anchor.slice('award-'.length) : anchor;
+  const pub = publications.find((p) => p.id === id);
+  if (!pub || (award && !pub.award)) throw new Error(`お知らせの research: '${anchor}' に当たる業績がありません`);
+  return { pub, award };
+};
+---
+
+<ul class="hp-news-list">
+  {items.map((n) => {
+    const entry = n.research ? findPub(n.research) : undefined;
+    return (
+      <li>
+        {entry || n.article ? (
+          <details class="news-item" id={n.article?.id}>
+            <summary class="hp-news-row">
+              <NewsRow item={n} />
+              <svg class="news-toggle" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <div class="news-detail">
+              <div class="news-detail-inner">
+                {entry && (
+                  <div class="cv-events pub-list">
+                    <PubEntry pub={entry.pub} lang="ja" award={entry.award} />
+                  </div>
+                )}
+                {n.article && (
+                  <div class="news-article">
+                    {n.article.body.map((text) => <p>{text}</p>)}
+                    {n.article.image && (
+                      <figure>
+                        <img src={n.article.image.src} alt={n.article.image.alt} loading="lazy" />
+                        {n.article.image.caption && <figcaption>{n.article.image.caption}</figcaption>}
+                      </figure>
+                    )}
+                    {n.article.links && (
+                      <p class="news-article-links">
+                        {n.article.links.map((l) => (
+                          <a
+                            href={l.href}
+                            target={isExternal(l.href) ? '_blank' : undefined}
+                            rel={isExternal(l.href) ? 'noopener' : undefined}
+                          >
+                            {l.text}
+                          </a>
+                        ))}
+                      </p>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+          </details>
+        ) : n.href ? (
+          <a
+            class="hp-news-row"
+            href={n.href}
+            target={isExternal(n.href) ? '_blank' : undefined}
+            rel={isExternal(n.href) ? 'noopener' : undefined}
+          >
+            <NewsRow item={n} />
+            <span class="hp-news-arrow" aria-hidden="true">→</span>
+          </a>
+        ) : (
+          <div class="hp-news-row"><NewsRow item={n} /></div>
+        )}
+      </li>
+    );
+  })}
+</ul>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll<HTMLDetailsElement>('.news-item').forEach((item) => {
+    const summary = item.querySelector<HTMLElement>('summary')!;
+    const detail = item.querySelector<HTMLElement>('.news-detail')!;
+    let anim: Animation | undefined;
+
+    summary.addEventListener('click', (e) => {
+      if (reduce.matches) return; // 動きを減らす設定では、標準の開閉のまま
+      e.preventDefault();
+      // 途中で押し直したときは、今の高さから逆向きに動かす
+      const opening = !item.open || item.classList.contains('is-closing');
+      const from = item.open ? detail.offsetHeight : 0;
+      anim?.cancel();
+      item.open = true;
+      item.classList.toggle('is-closing', !opening);
+      const to = opening ? detail.scrollHeight : 0;
+      detail.style.overflow = 'hidden';
+      anim = detail.animate(
+        { height: [`${from}px`, `${to}px`], opacity: opening ? [from ? 1 : 0, 1] : [1, 0] },
+        { duration: opening ? 360 : 260, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+      );
+      anim.onfinish = () => {
+        item.open = opening;
+        item.classList.remove('is-closing');
+        detail.style.overflow = ''; // 開いたあとは、DOI などの吹き出しが切れないように戻す
+      };
+    });
+  });
+
+  // /news/#<id> で来たら、その記事を開いて見せる
+  const openByHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const item = id && document.getElementById(id);
+    if (item instanceof HTMLDetailsElement) {
+      item.open = true;
+      item.scrollIntoView();
+    }
+  };
+  openByHash();
+  window.addEventListener('hashchange', openByHash);
+</script>

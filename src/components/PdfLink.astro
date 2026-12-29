@@ -4,12 +4,13 @@
 interface Props {
   href?: string;
   label?: string;
-  note?: string; // href がないときの案内（例:「PDFはお問い合わせください」）
+  // href がないときの案内。link の部分だけを問い合わせページへのリンクにする
+  note?: { before: string; link: string; after: string; href: string };
 }
 
 const { href, label = 'PDF', note } = Astro.props;
 const Tag = href ? 'a' : 'button';
-const attrs = href ? { href, target: '_blank', rel: 'noopener' } : { type: 'button', 'data-pdf-note': '' };
+const attrs = href ? { href, target: '_blank', rel: 'noopener' } : { type: 'button', 'data-pdf-note': '', 'aria-expanded': 'false' };
 ---
 
 <span class="pub-tip-box">
@@ -23,17 +24,22 @@ const attrs = href ? { href, target: '_blank', rel: 'noopener' } : { type: 'butt
       <path d="M16 17H8"></path>
     </svg>
   </Tag>
-  {!href && note && <span class="pub-tip" role="status">{note}</span>}
+  {!href && note && (
+    <span class="pub-tip pub-tip--link">{note.before}<a href={note.href}>{note.link}</a>{note.after}</span>
+  )}
 </span>
 
 <script>
-  // ホバーのないスマホでも案内を読めるよう、押したときにもしばらく出す
+  // ホバーのないスマホでは、押して開閉する。中のリンクを押せるよう、外側を押すまで開いたままにする
   document.querySelectorAll<HTMLButtonElement>('[data-pdf-note]').forEach((btn) => {
-    let timer: number | undefined;
-    btn.addEventListener('click', () => {
-      btn.parentElement?.classList.add('is-notice');
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => btn.parentElement?.classList.remove('is-notice'), 2400);
+    const box = btn.parentElement!;
+    const setOpen = (open: boolean) => {
+      box.classList.toggle('is-notice', open);
+      btn.setAttribute('aria-expanded', String(open));
+    };
+    btn.addEventListener('click', () => setOpen(!box.classList.contains('is-notice')));
+    document.addEventListener('pointerdown', (e) => {
+      if (!box.contains(e.target as Node)) setOpen(false);
     });
   });
 </script>
