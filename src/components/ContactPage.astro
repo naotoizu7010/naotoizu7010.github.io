@@ -32,6 +32,7 @@ const t = {
     email: 'メールアドレス',
     topic: '用件',
     message: '本文',
+    privacy: '入力された情報は、お問い合わせの対応にのみ利用いたします。',
     trap: 'この欄は空のままにしてください',
     noscript: '送信には JavaScript が必要です。SNS の DM からもご連絡いただけます。',
     doneTitle: '送信しました',
@@ -67,6 +68,7 @@ const t = {
     email: 'Email',
     topic: 'Topic',
     message: 'Message',
+    privacy: 'The information you enter will be used only to respond to your inquiry.',
     trap: 'Please leave this field empty',
     noscript: 'JavaScript is required to send this form. You can also reach me by DM on social media.',
     doneTitle: 'Message sent',
@@ -196,6 +198,8 @@ const redirectSeconds = 5;
         <div class="contact-trap" aria-hidden="true">
           <label>{t.trap}<input name="trap" type="text" tabindex="-1" autocomplete="off" /></label>
         </div>
+
+        <p class="contact-privacy">{t.privacy}</p>
 
         {/* 必須項目がすべて埋まると、contact-form.ts が押せるようにする */}
         <button type="submit" class="contact-submit" disabled>{t.script.submit}</button>

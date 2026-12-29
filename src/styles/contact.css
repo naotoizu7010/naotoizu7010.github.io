@@ -152,6 +152,16 @@ html[data-pre-theme='dark'] .contact-form {
   margin-top: 24px;
 }
 
+/* スマホで1行に収まらないとき、語の途中ではなく「、」のあとで改行する */
+.contact-privacy {
+  margin: 0 0 6px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--cv-fg-mute);
+}
+
 .contact-trap {
   position: absolute;
   left: -9999px;
