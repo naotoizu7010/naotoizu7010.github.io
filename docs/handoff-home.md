@@ -29,6 +29,16 @@ Activities を戻すときは、`HomePage.astro` の2か所のコメントを外
 フッターは旧トップページ (data-flow 版) の markup をそのまま使っている。
 背景のグリッド・流れる曲線・ドットのアニメーションも旧版のまま (`src/scripts/data-flow-bg.ts`)。
 
+## Personality の流れるカード
+
+斜めに立てた趣味のカードが右から左へ流れ続ける。カードは押しても移動しない。
+
+- 趣味の名前と並び順: `src/data/hobbies.ts`
+- 絵とアイコン: `src/components/hobby/HobbyArt.astro` / `HobbyIcon.astro`
+- 色・傾き・大きさ: `src/styles/hobby.css`。カードには naoto palette の7色と無彩色を使っている
+- 流れる速さ・ドラッグ: `src/scripts/hobby-rail.ts` の `SPEED` など
+- 趣味を足すときは、`hobbies.ts`・`HobbyArt.astro`・`HobbyIcon.astro`・`hobby.css` の4か所に足す
+
 ## ローディングとオープニング
 
 最初に開いたときは、ローディング画面 → 動画を全画面で再生 → 引きの途中（7.2秒）でヘッダーと見出しを出す。
@@ -124,3 +134,4 @@ Activities を戻すときは、`HomePage.astro` の2か所のコメントを外
   ヘッダーの見た目がトップと揃っていない。
 - `src/components/DataFlowPage.astro` と `src/components/data-flow/` は残してある。
   トップページからは参照していないが、`/personality` が `data-flow.css` を使っている。
+- `/personality` は準備中の旧ページのまま。トップページからのリンクは外してある。

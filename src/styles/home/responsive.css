@@ -16,7 +16,6 @@
   .hp-head--split { flex-direction: column; align-items: flex-start; gap: 20px; }
   .hp-head--split .hp-head-lead { text-align: left; max-width: none; }
 
-  .hp-pers-inner,
   .hp-news-inner {
     grid-template-columns: 1fr;
   }

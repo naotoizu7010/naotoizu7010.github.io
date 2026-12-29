@@ -1,0 +1,266 @@
+---
+/* 趣味の絵。輪郭線のない平らな面で描く。
+   スポーツ観戦・ボクシング・バイク・ゴルフ・サイクリングは人のいる場面、
+   サッカー・テニス・ダーツなどはコートや盤面を真上から見た図にする。
+   色は styles/hobby.css の --hb-* を使う:
+   地 = --hb-bg、線 = --hb-line、線の間を埋める面 = --hb-tint。
+   人や乗り物に直接書いている色は naoto palette の値 (肌は橙の G-4) */
+import type { HobbySlug } from '../../data/hobbies.ts';
+
+interface Props {
+  slug: HobbySlug;
+}
+
+const { slug } = Astro.props;
+
+/* ダーツボードの1区画。r1 から r2 まで、i 番目 (20等分、真上が0) の扇形 */
+const sector = (i: number, r1: number, r2: number) => {
+  const p = (r: number, k: number) => {
+    const a = ((k - 0.5) * 18 - 90) * (Math.PI / 180);
+    return `${(120 + r * Math.cos(a)).toFixed(2)} ${(120 + r * Math.sin(a)).toFixed(2)}`;
+  };
+  return `M${p(r1, i)}L${p(r2, i)}A${r2} ${r2} 0 0 1 ${p(r2, i + 1)}L${p(r1, i + 1)}A${r1} ${r1} 0 0 0 ${p(r1, i)}Z`;
+};
+const evens = Array.from({ length: 10 }, (_, i) => i * 2);
+const odds = evens.map((i) => i + 1);
+
+/* 百科事典のページ [x, y]。上から順にリンクをたどっていく */
+const pages = [[22, 24], [138, 20], [84, 96], [172, 112], [30, 168], [136, 188]];
+---
+
+<svg
+  class="hb-art"
+  viewBox="0 0 240 240"
+  preserveAspectRatio="xMidYMid slice"
+  fill="none"
+  stroke="var(--hb-line)"
+  stroke-width="3"
+  aria-hidden="true"
+>
+  {slug === 'soccer' && (
+    <>
+      <g fill="var(--hb-tint)" stroke="none">
+        <path d="M0 0h40v240H0zM80 0h40v240H80zM160 0h40v240h-40z" />
+      </g>
+      <path d="M-10 22h260M-10 218h260M120 22v196" />
+      <circle cx="120" cy="120" r="46" />
+      <path d="M-10 66h48v108h-48M250 66h-48v108h48" />
+      <path d="M38 100a26 26 0 0 1 0 40M202 100a26 26 0 0 0 0 40" />
+      <circle cx="120" cy="120" r="8" fill="var(--hb-line)" stroke="none" />
+    </>
+  )}
+
+  {slug === 'watching' && (
+    <g stroke-linecap="round" stroke-linejoin="round">
+      {/* 部屋を右後ろの斜め上から見た図。奥行きの線はすべて同じ傾き (skewY -20度) に揃える */}
+      <path d="M0 152 240 65v175H0z" fill="var(--hb-tint)" stroke="none" />
+      <g transform="translate(6 56) skewY(-20) scale(0.74)">
+        {/* テレビ台 */}
+        <path d="M34 146h172v30H34z" fill="#0A0F1F" stroke="none" />
+        <path d="M34 146l-14 -10h172l14 10z" fill="#6A7286" stroke="none" />
+        {/* テレビ。バスケの中継: 客席 → 床 → ゴール → ボール → シュートする人 */}
+        <rect x="14" y="16" width="200" height="124" rx="6" fill="#0A0F1F" stroke="none" />
+        <path d="M22 24h184v108H22z" fill="#859EF6" stroke="none" />
+        <path d="M22 94h184v38H22z" fill="#FCA96B" stroke="none" />
+        <path d="M22 108h184" />
+        <path d="M188 94V54" stroke="#0A0F1F" stroke-width="5" stroke-linecap="butt" />
+        <path d="M172 34h26v26h-26z" fill="#FFFFFF" stroke="#0A0F1F" />
+        <path d="M150 58h22" stroke="#E5374B" stroke-width="5" />
+        <path d="M152 62l4 16h10l4-16" stroke-width="2" />
+        <circle cx="116" cy="42" r="9" fill="#FA6C00" stroke="none" />
+        <path d="M70 76 66 92 54 100M70 76 80 90 74 104" stroke="#FDC398" stroke-width="7" />
+        <path d="M70 58v18" stroke="#E5374B" stroke-width="15" />
+        <path d="M74 56 90 40" stroke="#FDC398" stroke-width="6" />
+        <circle cx="68" cy="41" r="7" fill="#0A0F1F" stroke="none" />
+      </g>
+      {/* ソファで両手を上げて観ている人。左後ろから見るので、左の頬と耳だけ見える */}
+      <path d="M190 172 212 150 210 120" stroke="#FFFFFF" stroke-width="15" />
+      <path d="M210 122v-9" stroke="#FDC398" stroke-width="13" />
+      <path d="M144 240v-44q2-16 22-22t28 4l8 62Z" fill="#FFFFFF" stroke="none" />
+      <path d="M166 160v18" stroke="#FDC398" stroke-width="14" />
+      <circle cx="164" cy="146" r="20" fill="#FDC398" stroke="none" />
+      <path d="M145 138q2-16 20-17 20 1 21 24 0 20-16 22-8-2-9-13l-6-2-2-12Z" fill="#0A0F1F" stroke="none" />
+      <circle cx="157" cy="150" r="5" fill="#FDC398" stroke="none" />
+      <path d="M152 192 126 180 120 150" stroke="#FFFFFF" stroke-width="15" />
+      <path d="M120 152l-1-9" stroke="#FDC398" stroke-width="13" />
+      {/* ソファ: 肘掛けの側面 → 背もたれの上面 → 背面 */}
+      <path d="M62 214 98 227v13H62Z" fill="#977C00" stroke="none" />
+      <path d="M84 211 226 159.300 240 164.400V169L98 220.600Z" fill="#F1DB81" stroke="none" />
+      <path d="M98 220.600 240 169v71H98Z" fill="#E8C330" stroke="none" />
+    </g>
+  )}
+
+  {slug === 'boxing' && (
+    <g stroke-linecap="round" stroke-linejoin="round">
+      {/* リングの床・ロープ・コーナー */}
+      <path d="M0 196h240v44H0z" fill="#FADBDF" stroke="none" />
+      <path d="M0 196h240" stroke-width="6" />
+      <path d="M0 100h240M0 130h240M0 160h240" stroke-width="4" opacity="0.75" />
+      <path d="M206 86h18v112h-18z" fill="#0A0F1F" stroke="none" />
+      {/* 構えている人: 前に出した奥の腕 → 脚 → 靴 → パンツ → 胴 → 頭 → あごを守る手前の腕 */}
+      <path d="M112 94 142 108 160 84" stroke="#FDC398" stroke-width="13" />
+      <path d="M157 88 163 80" stroke="#DDE2EC" stroke-width="17" />
+      <circle cx="169" cy="69" r="15" fill="#DDE2EC" stroke="none" />
+      <path d="M92 144 74 174 58 206M104 144 128 172 130 206" stroke="#FDC398" stroke-width="16" />
+      <path d="M61 200 56 213h12M130 198v15h13" stroke="#0A0F1F" stroke-width="14" />
+      <path d="M94 142 80 166M100 142 122 165" stroke="#0A0F1F" stroke-width="29" />
+      <path d="M96 128 102 94" stroke="#FDC398" stroke-width="33" />
+      <circle cx="116" cy="60" r="18" fill="#FDC398" stroke="none" />
+      <path d="M98 64q-4-26 19-26 17 0 19 15-15 4-26 0-2 9-12 11Z" fill="#0A0F1F" stroke="none" />
+      <path d="M92 98 100 126 124 98" stroke="#FCA96B" stroke-width="14" />
+      <path d="M121 102 127 95" stroke-width="18" />
+      <circle cx="134" cy="83" r="16" fill="#FFFFFF" stroke="none" />
+    </g>
+  )}
+
+  {slug === 'tennis' && (
+    <>
+      <rect x="52" y="14" width="136" height="212" fill="var(--hb-tint)" stroke="none" />
+      <path d="M52 14h136v212H52zM70 14v212M170 14v212M70 64h100M70 176h100M120 64v112M120 14v7M120 226v-7" />
+      <path d="M40 120h160" stroke-width="5" />
+      <circle cx="150" cy="44" r="9" fill="var(--hb-pop)" stroke="none" />
+      <path d="M96 204Q112 116 145 58" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round" />
+    </>
+  )}
+
+  {slug === 'ramen' && (
+    <>
+      <circle cx="120" cy="120" r="98" fill="var(--hb-line)" stroke="none" />
+      <circle cx="120" cy="120" r="84" fill="var(--hb-soup)" stroke="none" />
+      <g stroke="var(--hb-pop)" stroke-width="5" stroke-linecap="round">
+        <path d="M50 134c18-16 32 12 50-2s32 12 50-2 28 8 38 0" />
+        <path d="M54 150c18-16 32 12 50-2s32 12 50-2 20 6 30 0" />
+        <path d="M64 166c16-14 30 12 46-2s30 12 46-2 12 4 18 0" />
+        <path d="M80 182c12-12 26 10 40-2s22 8 34 0" />
+      </g>
+      <rect x="126" y="46" width="42" height="56" rx="2" transform="rotate(16 147 74)" fill="#0A0F1F" stroke="none" />
+      <g stroke="none">
+        <ellipse cx="86" cy="92" rx="25" ry="20" transform="rotate(-24 86 92)" fill="var(--hb-line)" />
+        <circle cx="86" cy="92" r="11" fill="var(--hb-bg)" />
+        <circle cx="136" cy="124" r="17" fill="var(--hb-line)" />
+      </g>
+      <path d="M136 124c0-5 7-4 7 1s-8 8-13 3-2-14 6-14" stroke="var(--hb-swirl)" stroke-linecap="round" />
+      <path d="M176 236 236 88M192 240 246 106" stroke="#0A0F1F" stroke-width="6" stroke-linecap="round" />
+    </>
+  )}
+
+  {slug === 'motorcycle' && (
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 196h240v44H0z" fill="var(--hb-tint)" stroke="none" />
+      <path d="M-6 220h250" stroke="var(--hb-pop)" stroke-width="5" stroke-dasharray="26 18" stroke-linecap="butt" />
+      <path d="M-4 70h44M-4 96h26M-4 134h18" stroke-width="4" opacity="0.6" />
+      {/* 車体 */}
+      <g stroke="#0A0F1F" stroke-width="13"><circle cx="58" cy="168" r="27" /><circle cx="188" cy="168" r="27" /></g>
+      <g stroke="#DDE2EC"><circle cx="58" cy="168" r="17" /><circle cx="188" cy="168" r="17" /></g>
+      <path d="M58 168 112 156" stroke="#DDE2EC" stroke-width="9" />
+      <path d="M188 168 166 112" stroke="#DDE2EC" stroke-width="8" />
+      <path d="M100 130h56l-8 52h-44Z" fill="#0A0F1F" stroke="none" />
+      <path d="M104 180 62 184" stroke="#DDE2EC" stroke-width="9" />
+      <g fill="#E5374B" stroke="none">
+        <path d="M34 100 104 116 112 136 88 134 50 114Z" />
+        <path d="M104 124q10-24 44-20l22-8 24 22-14 14-14 40-54 12 18-34Z" />
+      </g>
+      <path d="M162 98q0-16-8-24 20 4 32 34Z" fill="#DAE2FC" stroke="none" />
+      <path d="M184 114l8 6-10 8Z" fill="#FFFFFF" stroke="none" />
+      {/* 乗る人: 胴 → 脚 → 腕 → ヘルメット */}
+      <path d="M90 100 134 70" stroke-width="29" />
+      <path d="M88 104 130 128 104 160" stroke-width="18" />
+      <path d="M102 164h16" stroke="#0A0F1F" stroke-width="12" />
+      <path d="M136 76 142 104 164 106" stroke-width="13" />
+      <path d="M162 106h6" stroke="#0A0F1F" stroke-width="13" />
+      {/* フルフェイスのヘルメット: 帽体 → 後ろの整流板 → 帯 → シールド → 反射 */}
+      <g transform="rotate(10 158 54)" stroke="none">
+        <path d="M134 56q0-26 26-27 20 0 25 20l4 15q1 9-8 11l-22 3q-18 0-23-10-2-5-2-12Z" fill="#E5374B" />
+        <path d="M140 38 126 40l9 16Z" fill="#E5374B" />
+        <path d="M137 45q6-14 22-16 14 0 21 9-20-3-43 7Z" fill="#FFFFFF" />
+        <path d="M185 47l4 15-22 1q-8-2-8-9 0-7 9-8Z" fill="#0A0F1F" />
+        <path d="M168 50l13-.500.800 3-14 .500Z" fill="#859EF6" />
+      </g>
+    </g>
+  )}
+
+  {slug === 'golf' && (
+    <g stroke-linecap="round" stroke-linejoin="round">
+      {/* 林・フェアウェイ・グリーンの旗 */}
+      <path d="M-10 160q14-34 38-22 16-26 42-8 22-20 44 4 24-18 44 4 26-16 42 6 28-10 50 16v20H-10Z" fill="#3C9029" stroke="none" />
+      <path d="M0 158q120-16 240 0v82H0z" fill="var(--hb-tint)" stroke="none" />
+      <ellipse cx="204" cy="184" rx="50" ry="13" fill="#ABDF9C" stroke="none" />
+      <path d="M206 184v-78" stroke-width="4" />
+      <path d="M206 106l28 11-28 11Z" fill="#E5374B" stroke="none" />
+      {/* 打球 */}
+      <path d="M138 206Q160 66 212 40" stroke-width="3" stroke-dasharray="1 9" />
+      <circle cx="218" cy="36" r="7" fill="#FFFFFF" stroke="none" />
+      {/* 振り抜いた人: クラブ → 奥の腕 → 脚 → 胴 → 頭 → 手前の腕 */}
+      <path d="M128 50 44 84" stroke="#0A0F1F" stroke-width="4" />
+      <path d="M44 84l-4 12" stroke="#0A0F1F" stroke-width="10" />
+      <path d="M94 138 86 174 64 204M102 138 112 206" stroke="#0A0F1F" stroke-width="18" />
+      <path d="M62 212l-6-4M112 213h14" stroke-width="10" />
+      <path d="M98 134 96 100" stroke="#E5374B" stroke-width="32" />
+      <circle cx="98" cy="62" r="16" fill="#FDC398" stroke="none" />
+      <path d="M81 60q0-19 18-19 16 0 17 15l14 3-1 4H82Z" fill="#FFFFFF" stroke="none" />
+      <path d="M90 98 124 86" stroke="#E5374B" stroke-width="13" />
+      <path d="M124 86 138 74 130 52" stroke="#FDC398" stroke-width="10" />
+    </g>
+  )}
+
+  {slug === 'cycling' && (
+    <g stroke-linecap="round" stroke-linejoin="round">
+      {/* 筑波山と霞ヶ浦 */}
+      <circle cx="38" cy="46" r="17" fill="var(--hb-pop)" stroke="none" />
+      <path d="M-10 140 44 104 78 74 92 84 104 70 146 108 200 126 250 140Z" fill="#077C75" stroke="none" />
+      <path d="M0 138h240v44H0z" fill="#92E1DC" stroke="none" />
+      <path d="M6 152h26M206 150h24M216 164h30M-4 168h26" />
+      <path d="M0 180h240v60H0z" fill="#014641" stroke="none" />
+      <path d="M0 220h240" stroke-dasharray="22 16" />
+      {/* 奥の脚 → 車体 → 手前の脚 → 胴 → 腕 → 頭 */}
+      <g stroke="#0A0F1F" stroke-width="6"><circle cx="66" cy="172" r="33" /><circle cx="178" cy="172" r="33" /></g>
+      <path d="M100 104 142 112 114 148" stroke="#0A0F1F" stroke-width="16" />
+      <path d="M134 124 116 150" stroke="#FDC398" stroke-width="10" />
+      <path d="M66 172 98 120 154 120 114 174 66 172M98 120l16 54M150 108l28 64" stroke="#E5374B" stroke-width="5" />
+      <path d="M88 110h22M150 108l20-2q10 2 6 12l-8 6" stroke="#0A0F1F" stroke-width="6" />
+      <path d="M114 174l6 18" stroke="#0A0F1F" stroke-width="5" />
+      <path d="M100 100 134 134" stroke="#0A0F1F" stroke-width="18" />
+      <path d="M132 138 122 182" stroke="#FDC398" stroke-width="11" />
+      <path d="M120 189h16" stroke-width="10" />
+      <path d="M102 94 140 70" stroke-width="26" />
+      <path d="M142 74 150 96" stroke-width="12" />
+      <path d="M150 97 168 107" stroke="#FDC398" stroke-width="9" />
+      <circle cx="164" cy="54" r="13" fill="#FDC398" stroke="none" />
+      <path d="M146 54q0-20 20-20 16 2 18 14l-20 2q-8 8-18 4Z" fill="#E5374B" stroke="none" />
+    </g>
+  )}
+
+  {slug === 'darts' && (
+    <>
+      <circle cx="120" cy="120" r="106" fill="var(--hb-deep)" stroke="none" />
+      <g stroke="none">
+        {evens.map((i) => <path d={sector(i, 14, 92)} fill="var(--hb-line)" />)}
+        {odds.map((i) => <path d={`${sector(i, 86, 92)}${sector(i, 50, 56)}`} fill="var(--hb-line)" />)}
+        {evens.map((i) => <path d={`${sector(i, 86, 92)}${sector(i, 50, 56)}`} fill="var(--hb-bg)" />)}
+      </g>
+      <circle cx="120" cy="120" r="14" fill="var(--hb-bg)" />
+      <circle cx="120" cy="120" r="5" fill="var(--hb-line)" stroke="none" />
+    </>
+  )}
+
+  {slug === 'investing' && (
+    <>
+      <path d="M0 48h240M0 96h240M0 144h240M0 192h240" stroke-width="1.500" opacity="0.4" />
+      <path d="M-4 198 26 186l24 10 28-30 26 12 30-42 24 16 28-46 24 14 38-62v186H-4Z" fill="var(--hb-tint)" stroke="none" />
+      <path d="M-4 198 26 186l24 10 28-30 26 12 30-42 24 16 28-46 24 14 38-62" stroke-width="6" stroke-linejoin="round" />
+    </>
+  )}
+
+  {slug === 'wikipedia' && (
+    <>
+      <path d="M62 52 178 48 124 124 212 140 70 196 176 216" stroke-width="2.500" stroke-dasharray="7 6" />
+      {pages.map(([x, y], i) => (
+        <g>
+          <rect x={x} y={y} width="80" height="56" rx="4" fill="var(--hb-tint)" />
+          <path d={`M${x + 12} ${y + 16}h${i % 2 ? 30 : 40}`} stroke-width="5" />
+          <path d={`M${x + 12} ${y + 29}h56M${x + 12} ${y + 40}h${i % 2 ? 48 : 36}`} stroke-width="2" />
+        </g>
+      ))}
+    </>
+  )}
+</svg>

@@ -1,0 +1,137 @@
+/* ===============================================================
+   src/styles/hobby.css
+   トップページの流れる趣味カード。
+   色は naoto palette の値。ダークは html の data-pre-theme で切り替わる。
+=============================================================== */
+
+/* ---------------------------------------------------------------
+   カードの色
+   --------------------------------------------------------------- */
+.hb-card {
+  --hb-line: #FFFFFF;
+  --hb-tint: color-mix(in srgb, var(--hb-line) 16%, var(--hb-bg));
+  --hb-deep: color-mix(in srgb, #0A0F1F 55%, var(--hb-bg));
+  --hb-pop: #E8C330;
+}
+.hb-soccer { --hb-bg: #40B620; }
+.hb-watching { --hb-bg: #344998; --hb-tint: #283978; }
+.hb-boxing { --hb-bg: #E5374B; }
+.hb-tennis { --hb-bg: #2A56F0; }
+.hb-ramen { --hb-bg: #FA6C00; --hb-soup: #AF4A01; --hb-swirl: #E5374B; }
+.hb-motorcycle { --hb-bg: #6A7286; --hb-tint: #26304A; }
+.hb-golf { --hb-bg: #859EF6; --hb-tint: #66C54C; }
+.hb-cycling { --hb-bg: #02B8AD; }
+.hb-darts { --hb-bg: #BA30E8; }
+.hb-investing { --hb-bg: #E8C330; --hb-line: #0A0F1F; }
+.hb-wikipedia { --hb-bg: #DDE2EC; --hb-line: #0A0F1F; --hb-tint: #FFFFFF; }
+
+/* ---------------------------------------------------------------
+   カード本体
+   --------------------------------------------------------------- */
+.hb-card {
+  --hb-paper: #FFFFFF;
+  --hb-fg: #0A0F1F;
+  /* 厚みの色。カードの色を暗くしたもの */
+  --hb-edge: color-mix(in srgb, #0A0F1F 38%, var(--hb-bg));
+
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-radius: 10px;
+  background: var(--hb-paper);
+  color: var(--hb-fg);
+  user-select: none;
+}
+html[data-pre-theme='dark'] .hb-card {
+  --hb-paper: #060814;
+  --hb-fg: #ECEFFB;
+}
+.hb-art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 10px 10px 0 0;
+  background: var(--hb-bg);
+}
+.hb-text { flex: 1; padding: 14px 16px; }
+.hb-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.hb-icon { flex: none; width: 22px; height: 22px; }
+
+/* ---------------------------------------------------------------
+   流れるカード (トップページ)。動きは scripts/hobby-rail.ts。
+   JS が使えないときは、横スクロールできるただの列になる
+   --------------------------------------------------------------- */
+.hb-rail {
+  --card: 236px;
+  --gap: 16px;
+  --slope: -3.4deg; /* セクション上端の斜めカットと同じ傾き */
+  position: relative;
+  z-index: 2;
+  padding: 32px 0 24px;
+  overflow-x: auto;
+}
+html.hp-js .hb-rail {
+  padding-bottom: 4px;
+  overflow: visible;
+  touch-action: pan-y;
+  cursor: grab;
+}
+/* 枠線は、カードを横切らないように、傾いた列のほうに付ける */
+.hb-rail:focus { outline: none; }
+.hb-rail:focus-visible .hb-track { outline: 3px solid #5A7CFF; outline-offset: 14px; }
+html.hp-js .hb-rail.is-dragging { cursor: grabbing; }
+.hb-rail.is-dragging .hb-card { pointer-events: none; }
+
+.hb-track {
+  display: flex;
+  width: max-content;
+}
+/* JS なしの列は枠の中でスクロールするので、傾けると下が切れる */
+html.hp-js .hb-track {
+  transform: rotateZ(var(--slope)) translate3d(var(--x, 0px), 0, 0);
+  transform-origin: 50vw 50%;
+}
+.hb-slot {
+  flex: none;
+  display: flex;
+  width: var(--card);
+  margin-right: var(--gap);
+}
+.hb-slot:hover { position: relative; z-index: 1; }
+/* 奥行きはカードごとに持たせる。列で共有すると、広い画面の端でカードがつぶれ、
+   重なったカードの厚みが欠ける */
+.hb-rail .hb-card {
+  transform: perspective(760px) rotateX(8deg) rotateY(32deg);
+  /* 手前に来る左の辺に厚みをつける */
+  box-shadow:
+    -1px 0 0 var(--hb-edge), -2px 0 0 var(--hb-edge), -3px 0 0 var(--hb-edge),
+    -4px 0 0 var(--hb-edge), -5px 0 0 var(--hb-edge), -6px 0 0 var(--hb-edge),
+    -7px 0 0 var(--hb-edge), 18px 28px 40px rgba(0, 0, 0, 0.42);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* 触れたカードは正面を向いて手前に出る */
+@media (hover: hover) {
+  .hb-slot:hover .hb-card { transform: perspective(760px) rotateZ(calc(var(--slope) * -1)) translateZ(56px); }
+}
+
+/* 下の余白。画面が広いほど列の左端が下がるので、その分だけ広げる */
+#personality { padding-bottom: max(60px, 3vw + 28px); }
+
+@media (max-width: 620px) {
+  .hb-rail { --card: 188px; --gap: 8px; --slope: -5.8deg; padding: 32px 0 8px; }
+  .hb-rail .hb-text { padding: 12px 12px 12px; }
+  .hb-rail .hb-name { font-size: 14px; gap: 6px; }
+  .hb-rail .hb-icon { width: 18px; height: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hb-rail .hb-card { transition: none; }
+}

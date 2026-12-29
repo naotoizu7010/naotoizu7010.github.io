@@ -1,0 +1,19 @@
+---
+/* 趣味のカード1枚。見た目は styles/hobby.css */
+import type { Hobby } from '../../data/hobbies.ts';
+import HobbyArt from './HobbyArt.astro';
+import HobbyIcon from './HobbyIcon.astro';
+
+interface Props {
+  hobby: Hobby;
+}
+
+const { hobby } = Astro.props;
+---
+
+<div class:list={['hb-card', `hb-${hobby.slug}`]}>
+  <HobbyArt slug={hobby.slug} />
+  <div class="hb-text">
+    <span class="hb-name"><HobbyIcon slug={hobby.slug} />{hobby.name}</span>
+  </div>
+</div>

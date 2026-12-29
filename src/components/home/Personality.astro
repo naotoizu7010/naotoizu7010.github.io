@@ -1,9 +1,16 @@
 ---
 /* ----------------------------------------------------------------
    src/components/home/Personality.astro
-   濃色の帯セクション。趣味をピルで並べる。
+   濃色の帯セクション。斜めに立てた趣味のカードを、右から左へ流し続ける。
+   - 中身: src/data/hobbies.ts
+   - 見た目: src/styles/hobby.css
+   - 動き: src/scripts/hobby-rail.ts。読み込みは HomePage.astro で行う。ここに <script> を置くと
+     Links との間に挟まり、ダークで Links の地の色を変える指定 (tokens.css) が効かなくなる
    ---------------------------------------------------------------- */
 import { content } from '../../data/content.ts';
+import { hobbies } from '../../data/hobbies.ts';
+import HobbyCard from '../hobby/HobbyCard.astro';
+import '../../styles/hobby.css';
 
 const C = content;
 ---
@@ -14,22 +21,12 @@ const C = content;
   <div class="hp-cut hp-cut--top hp-cut--bg" aria-hidden="true"></div>
   <div class="hp-watermark hp-watermark--right" aria-hidden="true">Person</div>
 
-  <div class="hp-container">
-    <div class="hp-pers-inner">
-      <div class="hp-reveal">
-        <a class="hp-btn hp-btn--onink" href="/personality">
-          もっと人柄を知る（準備中）<span class="hp-arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
-
-      <div class="hp-pers-bites hp-reveal">
-        {C.personality.bites.map((b) => (
-          <span class="hp-bite">
-            <span class="emo">{b.emoji}</span>
-            <span>{b.text}</span>
-          </span>
-        ))}
-      </div>
-    </div>
+  {/* tabindex は、キーボードでもカードを送れるようにするため */}
+  <div class="hb-rail" tabindex="0" role="group" aria-label="趣味のカード。左右の矢印キーで送れます">
+    <ul class="hb-track">
+      {hobbies.map((hobby) => (
+        <li class="hb-slot"><HobbyCard hobby={hobby} /></li>
+      ))}
+    </ul>
   </div>
 </section>
