@@ -12,6 +12,6 @@
     "husky": "^5.0.0-alpha.6"
   },
   "dependencies": {
-    "astro": "^6.3.3"
+    "astro": "^7.5.4"
   }
 }
