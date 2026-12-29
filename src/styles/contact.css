@@ -137,7 +137,7 @@ html[data-pre-theme='dark'] .contact-form {
   color: var(--contact-error);
 }
 
-/* エラーの出ない欄（所属）にも同じ余白を入れて、欄の間隔をそろえる */
+/* エラーの出ない欄（所属・件名）にも同じ余白を入れて、欄の間隔をそろえる */
 .contact-field:not(:has(.contact-error)) {
   padding-bottom: 28px;
 }
