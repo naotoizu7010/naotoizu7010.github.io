@@ -59,6 +59,7 @@
 .hp-news-tag--green { border-color: var(--df-green); color: var(--df-green); }
 .hp-news-tag--orange { border-color: var(--df-orange); color: var(--df-orange); }
 .hp-news-tag--teal { border-color: var(--df-teal); color: var(--df-teal); }
+.hp-news-tag--purple { border-color: var(--df-purple); color: var(--df-purple); }
 .hp-news-title {
   font-family: var(--df-ja);
   font-size: 14.5px;

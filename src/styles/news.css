@@ -5,6 +5,7 @@
   --news-red: #e5374b;
   --news-blue: #2a56f0;
   --news-green: #40b620;
+  --news-purple: #ba30e8;
   /* 橙と青緑はダークでも同じ値 */
   --news-orange: #fa6c00;
   --news-teal: #02b8ad;
@@ -14,6 +15,7 @@ html[data-pre-theme='dark'] {
   --news-red: #ff4e62;
   --news-blue: #5a7cff;
   --news-green: #66c54c;
+  --news-purple: #c653f0;
 }
 
 /* 日付・タグ・タイトルが横に並ぶので、Research や CV (760px) より広くとる */
@@ -78,6 +80,7 @@ a.hp-news-row:hover {
 .hp-news-tag--green { border-color: var(--news-green); color: var(--news-green); }
 .hp-news-tag--orange { border-color: var(--news-orange); color: var(--news-orange); }
 .hp-news-tag--teal { border-color: var(--news-teal); color: var(--news-teal); }
+.hp-news-tag--purple { border-color: var(--news-purple); color: var(--news-purple); }
 
 .hp-news-title {
   font-family: 'Noto Sans JP', sans-serif;
@@ -168,6 +171,11 @@ summary.hp-news-row:focus-visible {
   color: var(--cv-fg);
 }
 
+/* 本文の \n で改行する */
+.news-article-text {
+  white-space: pre-line;
+}
+
 .news-article figure {
   margin: 0;
 }
@@ -187,17 +195,30 @@ summary.hp-news-row:focus-visible {
   color: var(--cv-fg-mute);
 }
 
+/* リンクだけの段落は、1行に1つずつ並べる */
 .news-article .news-article-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
+  display: grid;
+  justify-items: start;
+  gap: 4px;
 }
 
-.news-article-links a {
+.news-article p a {
   color: var(--cv-link-hover);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+  /* 下線は文字より控えめにし、ホバーで文字と同じ色にする (cv.css のリンクと同じ) */
+  text-decoration-color: color-mix(in srgb, var(--cv-fg-mute) 48%, transparent);
+  transition: text-decoration-color 0.15s;
+}
+
+.news-article p a:hover {
+  text-decoration-color: var(--cv-link-hover);
+}
+
+/* 末尾の（媒体名）は途中で切らない */
+.news-link-source {
+  white-space: nowrap;
 }
 
 /* --- ページ番号。今のページを塗りつぶす (research.css の年の切り替えと同じ見た目) --- */

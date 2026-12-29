@@ -42,14 +42,16 @@ export type LinkItem = {
 };
 
 /* お知らせのタグ。色はタグごとに決まっていて、components/NewsRow.astro の tagColor で割り当てる */
-export type NewsTag = 'AWARD' | 'PAPER' | 'TALK' | 'ARTICLE' | 'MEDIA';
+export type NewsTag = 'AWARD' | 'PAPER' | 'TALK' | 'ARTICLE' | 'MEDIA' | 'RELEASE';
+
+/* 記事の1段落。文章は文字列で書く（\n で改行）。links は1行に1つずつ並べて出す */
+export type NewsBlock = string | { links: { text: string; href: string }[] };
 
 /* /news で開いて読む記事 */
 export type NewsArticle = {
   id: string; // /news/#<id> でこの記事を開いた状態にするアンカー。英数字とハイフンで付ける
-  body: string[]; // 1要素が1段落
+  body: NewsBlock[]; // 1要素が1段落
   image?: { src: string; alt: string; caption?: string }; // 画像は public/img に置き、'/img/…' で指定する
-  links?: { text: string; href: string }[];
 };
 
 /* お知らせ1件分。date は 'YYYY-MM-DD' で、新しい順に並べるのに使う */

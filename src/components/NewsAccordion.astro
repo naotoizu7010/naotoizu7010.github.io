@@ -28,6 +28,9 @@ const findPub = (anchor: string) => {
   if (!pub || (award && !pub.award)) throw new Error(`お知らせの research: '${anchor}' に当たる業績がありません`);
   return { pub, award };
 };
+
+// リンクの文言を、本体と末尾の「（媒体名）」に分ける。媒体名は途中で改行させず、まとめて次の行に送る
+const splitSource = (text: string) => text.split(/(?=（[^（）]*）$)/);
 ---
 
 <ul class="hp-news-list">
@@ -52,25 +55,26 @@ const findPub = (anchor: string) => {
                 )}
                 {n.article && (
                   <div class="news-article">
-                    {n.article.body.map((text) => <p>{text}</p>)}
+                    {n.article.body.map((block) =>
+                      typeof block === 'string' ? (
+                        <p class="news-article-text">{block}</p>
+                      ) : (
+                        <p class="news-article-links">
+                          {block.links.map((l) => (
+                            <a
+                              href={l.href}
+                              target={isExternal(l.href) ? '_blank' : undefined}
+                              rel={isExternal(l.href) ? 'noopener' : undefined}
+                            >{splitSource(l.text).map((part, i) => (i ? <span class="news-link-source">{part}</span> : part))}</a>
+                          ))}
+                        </p>
+                      ),
+                    )}
                     {n.article.image && (
                       <figure>
                         <img src={n.article.image.src} alt={n.article.image.alt} loading="lazy" />
                         {n.article.image.caption && <figcaption>{n.article.image.caption}</figcaption>}
                       </figure>
-                    )}
-                    {n.article.links && (
-                      <p class="news-article-links">
-                        {n.article.links.map((l) => (
-                          <a
-                            href={l.href}
-                            target={isExternal(l.href) ? '_blank' : undefined}
-                            rel={isExternal(l.href) ? 'noopener' : undefined}
-                          >
-                            {l.text}
-                          </a>
-                        ))}
-                      </p>
                     )}
                   </div>
                 )}
