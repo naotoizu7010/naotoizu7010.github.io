@@ -31,6 +31,7 @@ const t = {
     affiliation: '所属',
     email: 'メールアドレス',
     topic: '用件',
+    subject: '件名',
     message: '本文',
     privacy: '入力された情報は、お問い合わせの対応にのみ利用いたします。',
     trap: 'この欄は空のままにしてください',
@@ -67,6 +68,7 @@ const t = {
     affiliation: 'Affiliation',
     email: 'Email',
     topic: 'Topic',
+    subject: 'Subject',
     message: 'Message',
     privacy: 'The information you enter will be used only to respond to your inquiry.',
     trap: 'Please leave this field empty',
@@ -181,6 +183,17 @@ const redirectSeconds = 5;
             <p class="contact-error" id="contact-topic-error"></p>
           </fieldset>
         )}
+
+        <div class="contact-field">
+          <label for="contact-subject">{t.subject}</label>
+          <input
+            id="contact-subject"
+            name="subject"
+            type="text"
+            autocomplete="off"
+            maxlength={contactLimits.subject}
+          />
+        </div>
 
         <div class="contact-field">
           <label for="contact-message">{t.message}<span class="contact-required">{t.required}</span></label>

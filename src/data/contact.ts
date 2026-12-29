@@ -13,7 +13,7 @@ export const contactTopics = [
   { ja: 'サッカー・スタジアム', en: 'Football / Stadiums' },
   { ja: 'その他', en: 'Other' },
 ];
-export const contactLimits = { name: 100, affiliation: 200, email: 254, message: 4000 };
+export const contactLimits = { name: 100, affiliation: 200, email: 254, subject: 100, message: 4000 };
 
 /** 用件の選択肢を画面に出すか。いまは出していない */
 export const showContactTopic: boolean = false;

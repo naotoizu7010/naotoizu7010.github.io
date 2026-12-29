@@ -8,17 +8,17 @@
  */
 
 const SHEET_NAME = 'お問い合わせ';
-const HEADERS = ['受信日時', 'お名前', '所属', 'メールアドレス', '用件', '本文', '通知メール'];
+const HEADERS = ['受信日時', 'お名前', '所属', 'メールアドレス', '用件', '件名', '本文', '通知メール'];
 
 // src/data/contact.ts と揃える。用件は画面に出していない間、空で届く
 const TOPICS = ['研究・共同研究', '取材・講演', 'サッカー・スタジアム', 'その他'];
-const LIMITS = { name: 100, affiliation: 200, email: 254, message: 4000 };
+const LIMITS = { name: 100, affiliation: 200, email: 254, subject: 100, message: 4000 };
 
 // 1時間に受け付ける件数。いたずらでメールの送信枠を使い切られないようにする
 const MAX_PER_HOUR = 20;
 
 // シートの列幅 (px)。HEADERS と同じ順
-const COLUMN_WIDTHS = [170, 150, 210, 230, 130, 520, 100];
+const COLUMN_WIDTHS = [170, 150, 210, 230, 130, 240, 520, 100];
 
 // シートの配色 (naoto palette)
 const COLORS = {
@@ -78,8 +78,8 @@ function formatSheet() {
     .build();
   sheet.setConditionalFormatRules([
     rule('お名前', '=$B2<>""', COLORS.name),
-    rule('通知メール', '=$G2="送信済み"', COLORS.sent),
-    rule('通知メール', '=$G2="未送信"', COLORS.unsent),
+    rule('通知メール', '=$H2="送信済み"', COLORS.sent),
+    rule('通知メール', '=$H2="未送信"', COLORS.unsent),
   ]);
 
   // 用件は画面に出していない間ずっと空なので、列を隠す
@@ -119,6 +119,7 @@ function doPost(e) {
         asText_(input.affiliation),
         asText_(input.email),
         input.topic,
+        asText_(input.subject),
         asText_(input.message),
         '未送信',
       ]);
@@ -159,6 +160,7 @@ function parse_(e) {
     affiliation: str(data.affiliation).replace(/\s+/g, ' '),
     email: str(data.email),
     topic: str(data.topic),
+    subject: str(data.subject).replace(/\s+/g, ' '),
     message: str(data.message),
   };
 
@@ -169,7 +171,8 @@ function parse_(e) {
   if (input.email.length > LIMITS.email || !/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/.test(input.email)) return null;
   if (input.affiliation.length > LIMITS.affiliation) return null;
   if (input.topic && TOPICS.indexOf(input.topic) === -1) return null;
-  if (!input.message || input.message.length > LIMITS.message) return null;
+  if (input.subject.length > LIMITS.subject) return null;
+  if (!input.message ||input.message.length > LIMITS.message) return null;
   return input;
 }
 
@@ -177,12 +180,14 @@ function notify_(input) {
   MailApp.sendEmail({
     to: getRecipient_(),
     replyTo: input.email,
-    subject: '【サイト】' + (input.topic || 'お問い合わせ') + '：' + input.name + 'さま',
+    // 件名は任意なので、空ならお名前で見分けられるようにする
+    subject: '【お問い合わせ】' + (input.subject || input.name + ' 様'),
     body: [
       'お名前：' + input.name,
       '所属：' + (input.affiliation || '（未記入）'),
       'メールアドレス：' + input.email,
       ...(input.topic ? ['用件：' + input.topic] : []),
+      '件名：' + (input.subject || '（未記入）'),
       '',
       input.message,
       '',
@@ -204,6 +209,13 @@ function getSheet_() {
     sheet = book.insertSheet(SHEET_NAME);
     sheet.appendRow(HEADERS);
     sheet.setFrozenRows(1);
+  }
+  // 「件名」の列がない以前のシートには、「本文」の前に列を足す。記録済みの行は1列ずれるだけで残る
+  const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  if (headers.indexOf('件名') === -1) {
+    const position = HEADERS.indexOf('件名') + 1;
+    sheet.insertColumnBefore(position);
+    sheet.getRange(1, position).setValue('件名');
   }
   return sheet;
 }
