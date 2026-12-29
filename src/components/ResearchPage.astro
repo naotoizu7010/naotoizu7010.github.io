@@ -48,7 +48,7 @@ const t = {
     allYears: 'All',
     yearFilter: 'Filter by year',
     contact: 'Contact form',
-    pdfOnRequest: { before: 'Please ', link: 'contact me', after: ' for the PDF', href: '/contact' },
+    pdfOnRequest: { before: 'Please ', link: 'contact me', after: ' for the PDF', href: '/en/contact' },
     pdfAbstract: 'PDF (Award abstract)',
   },
 }[lang];
@@ -224,7 +224,7 @@ const years = [...new Set(sorted.map(yearOf))];
 
     <footer class="cv-foot">
       <p class="cv-foot-contact">
-        <a href="/contact">{t.contact}</a>
+        <a href={t.pdfOnRequest.href}>{t.contact}</a>
       </p>
       <p class="cv-foot-back">
         <a href={t.top}>← Back to top</a>
