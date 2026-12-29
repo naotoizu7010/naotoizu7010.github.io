@@ -1,0 +1,158 @@
+/* ===============================================================
+   src/styles/home/intro.css
+   ヒーローの背景（動画と、その代わりの静止画）と、ローディング・オープニング演出。
+   クラスの意味は components/home/Intro.astro を参照。
+=============================================================== */
+
+.hp-root {
+  /* スマホのブラウザのバーの裏まで含めた高さ。svh にすると、バーの裏に下のお知らせが見えてしまう */
+  --hp-hero-h: max(100vh, 560px);
+  --hp-hero-h: max(100lvh, 560px);
+  --hp-stage-image: url('/hero/still-pc-light.jpg');
+}
+/* iPhone の Safari は、lvh でも画面の下端まで約 55px 足りず、バーの裏にお知らせが見える。余裕をみて足す */
+@media (hover: none) and (pointer: coarse) {
+  .hp-root { --hp-hero-h: max(100lvh + 80px, 560px); }
+}
+.hp-root[data-theme='dark'] { --hp-stage-image: url('/hero/still-pc-dark.jpg'); }
+@media (max-aspect-ratio: 3/4) {
+  .hp-root { --hp-stage-image: url('/hero/still-sp-light.jpg'); }
+  .hp-root[data-theme='dark'] { --hp-stage-image: url('/hero/still-sp-dark.jpg'); }
+}
+
+/* 背景の舞台。ページ背景のグリッドとドットを覆い、ヒーローの文字の後ろに来る */
+.hp-intro-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--hp-hero-h);
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--df-bg) var(--hp-stage-image) center / cover no-repeat;
+}
+.hp-intro-stage video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.hp-intro-stage video.is-ready { opacity: 1; }
+/* 2周目からは寄りのカットも見出しの後ろを流れるので、文字の側だけ地の色を重ねて読めるようにする */
+.hp-intro-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--df-bg) 88%, transparent) 25%,
+    transparent 62%
+  );
+  transition: opacity 1.4s ease;
+}
+@media (max-aspect-ratio: 3/4) {
+  .hp-intro-stage::after {
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--df-bg) 88%, transparent) 30%,
+      transparent 46%
+    );
+  }
+}
+html.hp-intro:not(.hp-intro-reveal) .hp-intro-stage::after { opacity: 0; }
+
+/* ヒーローは背景と見出しだけ。文字は、スタジアムのない側に置く（PC は左、スマホは上） */
+.df-hero {
+  min-height: var(--hp-hero-h);
+  display: grid;
+  align-items: center;
+  padding: var(--hp-header-h) 0 0;
+}
+@media (max-aspect-ratio: 3/4) {
+  .df-hero {
+    align-items: start;
+    padding-top: calc(var(--hp-header-h) + 9svh);
+  }
+}
+
+/* --- ローディング --- */
+.hp-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  background: var(--df-bg);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0s 0.6s;
+}
+html.hp-loading .hp-loader { opacity: 1; visibility: visible; transition: none; }
+.hp-loader canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* 人の流れが回る輪の真ん中に置く */
+.hp-loader span {
+  position: relative;
+  font-family: var(--df-mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--df-fg);
+}
+
+/* --- 再生中 --- */
+/* 動画の外にページ背景の格子や点が見えないようにする */
+html.hp-intro:not(.hp-intro-reveal) .hp-root::before,
+html.hp-intro:not(.hp-intro-reveal) :is(.df-page-papers, .df-page-bg-flows, .df-page-bg-dots) { display: none; }
+html.hp-intro:not(.hp-intro-reveal) .hp-intro-stage { background-image: none; }
+
+/* 半透明の間も本文が舞台より前に来るようにする */
+html.hp-intro .hp-root > main,
+html.hp-intro .hp-root > footer {
+  position: relative;
+  z-index: 2;
+}
+/* 本文は、カメラが止まりかけたところで下から少し上がって出る */
+html.hp-intro .hp-header,
+html.hp-intro .hp-root > main,
+html.hp-intro .hp-root > footer {
+  transition: opacity 1.1s ease;
+}
+html.hp-intro .df-hero-title {
+  transition: opacity 0.9s ease, transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+html.hp-intro:not(.hp-intro-reveal) .hp-header,
+html.hp-intro:not(.hp-intro-reveal) .hp-root > main,
+html.hp-intro:not(.hp-intro-reveal) .hp-root > footer {
+  opacity: 0;
+  pointer-events: none;
+}
+html.hp-intro:not(.hp-intro-reveal) .df-hero-title {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.hp-intro-skip {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  position: fixed;
+  right: clamp(12px, 3vw, 40px);
+  bottom: clamp(16px, 3vw, 36px);
+  z-index: 90;
+  height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--df-fg);
+  font-family: var(--df-display);
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.hp-intro-skip:hover { color: var(--df-red); }
+html.hp-intro:not(.hp-intro-reveal) .hp-intro-skip { display: inline-flex; }/* 人の点と重なっても読めるように、地の色を敷く */
+html.hp-loading .hp-intro-skip { background: var(--df-bg); border-radius: 999px; }

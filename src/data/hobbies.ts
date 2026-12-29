@@ -9,7 +9,7 @@
 export const hobbies = [
   { slug: 'soccer', name: 'サッカー' },
   { slug: 'watching', name: 'スポーツ観戦' },
-  { slug: 'boxing', name: '格闘技' },
+  { slug: 'boxing', name: 'ボクシング' },
   { slug: 'tennis', name: '硬式テニス' },
   { slug: 'ramen', name: 'ラーメン巡り' },
   { slug: 'motorcycle', name: 'バイク' },

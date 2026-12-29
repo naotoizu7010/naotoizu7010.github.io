@@ -18,9 +18,12 @@ interface Props {
 const {
   title,
   description = '大泉直人のポートフォリオ。スタジアムの人流とAIの社会実装を研究しています。',
-  ogImage = '/img/main_profile.jpg',
+  ogImage = '/img/stadium_pixel.jpg',
   lang = 'ja',
 } = Astro.props;
+
+const fonts =
+  'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap';
 
 const site = Astro.site ?? 'https://naotoizu7010.github.io';
 const canonical = new URL(Astro.url.pathname, site).toString();
@@ -47,6 +50,10 @@ const absoluteOgImage = new URL(ogImage, site).toString();
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={absoluteOgImage} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- フォントの CSS は大きいので、待たずに表示する。media を後から替えると、描画を止めずに読み込める -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={fonts} media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href={fonts} /></noscript>
     <slot name="head" />
 
     <!-- FOUC 防止: テーマだけ先に決めて html 属性として適用 -->

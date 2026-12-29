@@ -1,0 +1,102 @@
+---
+/* ----------------------------------------------------------------
+   src/components/home/Intro.astro
+   ヒーローの背景の動画（スタジアムから人が帰っていく様子）と、その前のローディング画面。
+   進行は scripts/hero-video.ts、ローディングの絵は scripts/loader-flow.ts が受け持つ。
+   回線が遅くてもすぐ何か見えるように、読み込みは
+     HTML（ローディングの見た目と動きを含む）→ hero-video.ts → 動画
+   の順にする。ローディングを HTML の外のファイルに頼らせないこと。
+   動画は1周 17.9秒で、頭に戻って繰り返す。
+     0〜2秒 スタンドの中 / 〜4 出口 / 〜6 全景 / 〜8.5 引き / 〜17.9 引いた位置
+
+   最初に開いたとき: ローディング → 動画を全画面で再生 → 引きの途中で本文を出す
+   2周目からは、本文の後ろで流れる。
+
+   <html> に付くクラス:
+     hp-loading      … ローディング画面を出している
+     hp-intro        … 1周目の、本文を出すまでとその直後。本文を隠す
+     hp-intro-reveal … 本文を出し始めた
+   どれも付いていない状態が、ふだんの表示。
+
+   - 同じタブで一度見た / #付きの URL → 本文と静止画をすぐ出し、読めしだい引いた位置から流す
+   - 動きを減らす設定 / データ節約 / 自動再生できない / 読み込めない → 静止画だけ
+   - 読み込みが長引いたら、本文と静止画を先に出す
+   - JS が動かない環境でも、クラスが付かないので本文と静止画はそのまま見える
+   確認用に ?intro を付けると、一度見たあとでもローディングから流れる。
+   ?intro=3 のように番号を付けると、そのカットから始まる。
+   ---------------------------------------------------------------- */
+---
+
+<div class="hp-intro-stage" id="hp-intro-stage" aria-hidden="true"></div>
+<div class="hp-loader" id="hp-loader" role="status">
+  <canvas aria-hidden="true"></canvas>
+  <span>Loading</span>
+</div>
+<button class="hp-intro-skip" id="hp-intro-skip" type="button" aria-label="オープニングをスキップ">
+  <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor" aria-hidden="true">
+    <path d="M0 0l7 5.5L0 11zM7.5 0l7 5.5-7 5.5z"></path>
+  </svg>
+  Skip
+</button>
+
+<!-- 本文が一瞬見えるのを防ぐための判断だけを、バンドルせずにここで行う -->
+<script is:inline>
+  (function () {
+    var html = document.documentElement;
+    var mq = function (q) {
+      return window.matchMedia && window.matchMedia(q).matches;
+    };
+    // theme.ts が動くまで明るい地が見えるのを防ぐ
+    var root = document.getElementById('hp-intro-stage').closest('.df-root');
+    root.setAttribute('data-theme', html.getAttribute('data-pre-theme') === 'dark' ? 'dark' : 'light');
+
+    var saveData = navigator.connection && navigator.connection.saveData;
+    if (mq('(prefers-reduced-motion: reduce)') || saveData || !window.IntersectionObserver) return;
+
+    var seen = false;
+    try {
+      seen = sessionStorage.getItem('hp-intro-seen') === '1';
+    } catch (e) {}
+    var boot = {
+      opening: !location.hash && (!seen || /[?&]intro\b/.test(location.search)),
+      // 画面の形とテーマに合う動画を1本だけ読む
+      src: function () {
+        var device = mq('(max-aspect-ratio: 3/4)') ? 'sp' : 'pc';
+        return '/hero/opening-' + device + '-' + root.getAttribute('data-theme') + '.mp4';
+      },
+      load: function () {
+        var v = document.createElement('video');
+        v.muted = v.playsInline = v.loop = true;
+        v.setAttribute('muted', '');
+        v.setAttribute('playsinline', '');
+        v.disablePictureInPicture = true;
+        v.preload = 'auto';
+        v.src = boot.src();
+        v.load();
+        return v;
+      },
+    };
+    window.__hpHero = boot;
+    if (!boot.opening) return;
+    html.classList.add('hp-intro', 'hp-loading');
+    // hero-video.ts が届かないときも、本文は必ず出す（届いたら、あちらが引き継ぐ）
+    boot.bail = function () {
+      if (boot.mounted) return;
+      boot.opening = false;
+      html.classList.remove('hp-intro', 'hp-loading');
+      if (boot.stopFlow) boot.stopFlow();
+    };
+    boot.timer = setTimeout(boot.bail, 30000);
+    document.getElementById('hp-intro-skip').addEventListener('click', boot.bail);
+  })();
+</script>
+
+<!-- ローディングの絵。小さいので、ビルドすると HTML の中に入る（別ファイルにならない） -->
+<script>
+  import { startLoaderFlow } from '../../scripts/loader-flow';
+  const boot = (window as any).__hpHero;
+  if (boot?.opening) {
+    boot.shownAt = performance.now();
+    boot.stopFlow = startLoaderFlow(document.querySelector<HTMLCanvasElement>('#hp-loader canvas')!);
+  }
+</script>

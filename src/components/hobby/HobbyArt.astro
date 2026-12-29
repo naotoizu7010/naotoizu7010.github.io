@@ -1,6 +1,6 @@
 ---
 /* 趣味の絵。輪郭線のない平らな面で描く。
-   スポーツ観戦・格闘技・バイク・ゴルフ・サイクリングは人のいる場面、
+   スポーツ観戦・ボクシング・バイク・ゴルフ・サイクリングは人のいる場面、
    サッカー・テニス・ダーツなどはコートや盤面を真上から見た図にする。
    色は styles/hobby.css の --hb-* を使う:
    地 = --hb-bg、線 = --hb-line、線の間を埋める面 = --hb-tint。
@@ -52,32 +52,41 @@ const pages = [[22, 24], [138, 20], [84, 96], [172, 112], [30, 168], [136, 188]]
 
   {slug === 'watching' && (
     <g stroke-linecap="round" stroke-linejoin="round">
-      {/* 床とテレビ台 */}
-      <path d="M0 176h240v64H0z" fill="var(--hb-tint)" stroke="none" />
-      <path d="M40 158h160v18H40z" fill="#0A0F1F" stroke="none" />
-      {/* テレビ。バスケの中継: 客席 → 床 → ゴール → ボール → シュートする人 */}
-      <rect x="20" y="20" width="200" height="128" rx="6" fill="#0A0F1F" stroke="none" />
-      <path d="M120 146v14" stroke="#0A0F1F" stroke-width="20" stroke-linecap="butt" />
-      <path d="M28 28h184v112H28z" fill="#859EF6" stroke="none" />
-      <path d="M28 98h184v42H28z" fill="#FCA96B" stroke="none" />
-      <path d="M28 112h184" />
-      <path d="M194 98V56" stroke="#0A0F1F" stroke-width="5" stroke-linecap="butt" />
-      <path d="M176 38h26v26h-26z" fill="#FFFFFF" stroke="#0A0F1F" />
-      <path d="M154 62h22" stroke="#E5374B" stroke-width="5" />
-      <path d="M156 66l4 16h10l4-16" stroke-width="2" />
-      <circle cx="126" cy="44" r="9" fill="#FA6C00" stroke="none" />
-      <path d="M78 78 74 94 62 102M78 78 88 92 82 106" stroke="#FDC398" stroke-width="7" />
-      <path d="M78 60v18" stroke="#E5374B" stroke-width="15" />
-      <path d="M82 58 98 42" stroke="#FDC398" stroke-width="6" />
-      <circle cx="76" cy="43" r="7" fill="#0A0F1F" stroke="none" />
-      {/* ソファで両手を上げて観ている人 (後ろ姿) */}
-      <path d="M100 194 78 172 74 144M140 194 162 172 166 144" stroke="#FFFFFF" stroke-width="15" />
-      <path d="M74 146v-8M166 146v-8" stroke="#FDC398" stroke-width="13" />
-      <path d="M96 240v-38q0-18 24-18t24 18v38Z" fill="#FFFFFF" stroke="none" />
-      <path d="M120 172v14" stroke="#FDC398" stroke-width="13" />
-      <circle cx="120" cy="158" r="20" fill="#0A0F1F" stroke="none" />
-      <path d="M26 240v-24q0-12 12-12h164q12 0 12 12v24Z" fill="#E8C330" stroke="none" />
-      <path d="M8 240v-16q0-10 11-10t11 10v16ZM210 240v-16q0-10 11-10t11 10v16Z" fill="#BF9F1B" stroke="none" />
+      {/* 部屋を右後ろの斜め上から見た図。奥行きの線はすべて同じ傾き (skewY -20度) に揃える */}
+      <path d="M0 152 240 65v175H0z" fill="var(--hb-tint)" stroke="none" />
+      <g transform="translate(6 56) skewY(-20) scale(0.74)">
+        {/* テレビ台 */}
+        <path d="M34 146h172v30H34z" fill="#0A0F1F" stroke="none" />
+        <path d="M34 146l-14 -10h172l14 10z" fill="#6A7286" stroke="none" />
+        {/* テレビ。バスケの中継: 客席 → 床 → ゴール → ボール → シュートする人 */}
+        <rect x="14" y="16" width="200" height="124" rx="6" fill="#0A0F1F" stroke="none" />
+        <path d="M22 24h184v108H22z" fill="#859EF6" stroke="none" />
+        <path d="M22 94h184v38H22z" fill="#FCA96B" stroke="none" />
+        <path d="M22 108h184" />
+        <path d="M188 94V54" stroke="#0A0F1F" stroke-width="5" stroke-linecap="butt" />
+        <path d="M172 34h26v26h-26z" fill="#FFFFFF" stroke="#0A0F1F" />
+        <path d="M150 58h22" stroke="#E5374B" stroke-width="5" />
+        <path d="M152 62l4 16h10l4-16" stroke-width="2" />
+        <circle cx="116" cy="42" r="9" fill="#FA6C00" stroke="none" />
+        <path d="M70 76 66 92 54 100M70 76 80 90 74 104" stroke="#FDC398" stroke-width="7" />
+        <path d="M70 58v18" stroke="#E5374B" stroke-width="15" />
+        <path d="M74 56 90 40" stroke="#FDC398" stroke-width="6" />
+        <circle cx="68" cy="41" r="7" fill="#0A0F1F" stroke="none" />
+      </g>
+      {/* ソファで両手を上げて観ている人。左後ろから見るので、左の頬と耳だけ見える */}
+      <path d="M190 172 212 150 210 120" stroke="#FFFFFF" stroke-width="15" />
+      <path d="M210 122v-9" stroke="#FDC398" stroke-width="13" />
+      <path d="M144 240v-44q2-16 22-22t28 4l8 62Z" fill="#FFFFFF" stroke="none" />
+      <path d="M166 160v18" stroke="#FDC398" stroke-width="14" />
+      <circle cx="164" cy="146" r="20" fill="#FDC398" stroke="none" />
+      <path d="M145 138q2-16 20-17 20 1 21 24 0 20-16 22-8-2-9-13l-6-2-2-12Z" fill="#0A0F1F" stroke="none" />
+      <circle cx="157" cy="150" r="5" fill="#FDC398" stroke="none" />
+      <path d="M152 192 126 180 120 150" stroke="#FFFFFF" stroke-width="15" />
+      <path d="M120 152l-1-9" stroke="#FDC398" stroke-width="13" />
+      {/* ソファ: 肘掛けの側面 → 背もたれの上面 → 背面 */}
+      <path d="M62 214 98 227v13H62Z" fill="#977C00" stroke="none" />
+      <path d="M84 211 226 159.300 240 164.400V169L98 220.600Z" fill="#F1DB81" stroke="none" />
+      <path d="M98 220.600 240 169v71H98Z" fill="#E8C330" stroke="none" />
     </g>
   )}
 
@@ -163,8 +172,14 @@ const pages = [[22, 24], [138, 20], [84, 96], [172, 112], [30, 168], [136, 188]]
       <path d="M102 164h16" stroke="#0A0F1F" stroke-width="12" />
       <path d="M136 76 142 104 164 106" stroke-width="13" />
       <path d="M162 106h6" stroke="#0A0F1F" stroke-width="13" />
-      <circle cx="158" cy="56" r="20" fill="var(--hb-pop)" stroke="none" />
-      <path d="M160 48h16q3 8-1 16l-15-2Z" fill="#0A0F1F" stroke="none" />
+      {/* フルフェイスのヘルメット: 帽体 → 後ろの整流板 → 帯 → シールド → 反射 */}
+      <g transform="rotate(10 158 54)" stroke="none">
+        <path d="M134 56q0-26 26-27 20 0 25 20l4 15q1 9-8 11l-22 3q-18 0-23-10-2-5-2-12Z" fill="#E5374B" />
+        <path d="M140 38 126 40l9 16Z" fill="#E5374B" />
+        <path d="M137 45q6-14 22-16 14 0 21 9-20-3-43 7Z" fill="#FFFFFF" />
+        <path d="M185 47l4 15-22 1q-8-2-8-9 0-7 9-8Z" fill="#0A0F1F" />
+        <path d="M168 50l13-.500.800 3-14 .500Z" fill="#859EF6" />
+      </g>
     </g>
   )}
 
@@ -185,7 +200,6 @@ const pages = [[22, 24], [138, 20], [84, 96], [172, 112], [30, 168], [136, 188]]
       <path d="M94 138 86 174 64 204M102 138 112 206" stroke="#0A0F1F" stroke-width="18" />
       <path d="M62 212l-6-4M112 213h14" stroke-width="10" />
       <path d="M98 134 96 100" stroke="#E5374B" stroke-width="32" />
-      <path d="M82 138h32" stroke-width="6" />
       <circle cx="98" cy="62" r="16" fill="#FDC398" stroke="none" />
       <path d="M81 60q0-19 18-19 16 0 17 15l14 3-1 4H82Z" fill="#FFFFFF" stroke="none" />
       <path d="M90 98 124 86" stroke="#E5374B" stroke-width="13" />
