@@ -87,10 +87,13 @@ function mount(form: HTMLFormElement) {
 
     const body = JSON.stringify({ ...Object.fromEntries(new FormData(form)), id });
     sending = true;
+    // 送信中に書き直した内容が、送られないまま消えるのを防ぐ
+    form.inert = true;
     updateButton();
     button.textContent = text.sending;
     const error = await send(form.dataset.endpoint ?? '', body);
     sending = false;
+    form.inert = false;
     updateButton();
     button.textContent = text.submit;
 
