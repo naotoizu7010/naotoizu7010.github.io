@@ -32,8 +32,7 @@ const t = {
     lastUpdate: '最終更新：',
     allYears: 'すべて',
     yearFilter: '年で絞り込む',
-    contact: '連絡先：',
-    contactBody: '各 SNS の DM、または naoto-oizumi[at]aist.go.jp',
+    contact: 'お問い合わせフォーム',
     pdfOnRequest: { before: 'PDFは', link: 'お問い合わせ', after: 'ください', href: '/contact' },
     pdfAbstract: 'PDF（受賞要旨）',
   },
@@ -47,8 +46,7 @@ const t = {
     lastUpdate: 'last update: ',
     allYears: 'All',
     yearFilter: 'Filter by year',
-    contact: 'Contact: ',
-    contactBody: 'DM on social media, or naoto-oizumi[at]aist.go.jp',
+    contact: 'Contact form',
     pdfOnRequest: { before: 'Please ', link: 'contact me', after: ' for the PDF', href: '/contact' },
     pdfAbstract: 'PDF (Award abstract)',
   },
@@ -221,10 +219,8 @@ const years = [...new Set(sorted.map(yearOf))];
     )}
 
     <footer class="cv-foot">
-      <p>
-        {t.contact}
-        <br class="cv-mobile-break" />
-        {t.contactBody}
+      <p class="cv-foot-contact">
+        <a href="/contact">{t.contact}</a>
       </p>
       <p class="cv-foot-back">
         <a href={t.top}>← Back to top</a>
